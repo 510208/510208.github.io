@@ -24,8 +24,7 @@ type WakaTimeData = {
 async function fetchWakaTimeData(): Promise<WakaTimeData | null> {
   try {
     // 開發環境使用 Vite proxy，生產環境直接呼叫 API
-    const apiUrl =
-      "https://api.samhacker.xyz/wakatime_sh?path=/api/v1/users/SamHacker/all_time_since_today";
+    const apiUrl = "https://api.samhacker.xyz/wakatime_sh";
 
     console.debug("Fetching WakaTime data from:", apiUrl);
 
