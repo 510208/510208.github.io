@@ -6,6 +6,7 @@ import { DashboardCard, DashboardCardSkeleton } from "./DashboardCard";
 
 export function DashboardGrid() {
   const [dashboardItems, setDashboardItems] = useState<DashboardFeature[]>([]);
+  const dashboardItemsCount = dashboardItems.length;
   const [loading, setLoading] = useState(true);
 
   const hexToRgba = (hex: string, alpha: number) => {
@@ -41,7 +42,7 @@ export function DashboardGrid() {
   if (loading) {
     return (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((i) => (
+        {Array.from({ length: 7 }, (_, i) => i).map((i) => (
           <DashboardCardSkeleton key={i} />
         ))}
       </div>
