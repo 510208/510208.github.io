@@ -1,143 +1,228 @@
 ---
 import config from "@shConfig";
-import { Separator } from "@ui/separator";
 import { Image } from "astro:assets";
-
 import backgroundImage from "@/assets/core/footer_bg.png";
-import a11yBadge from "@/assets/core/badges/a11y_moda_aa-verified.png";
-
+import a11yBadge from "@/assets/core/footer/accessibility.svg?url";
 import Logo from "@/assets/core/samhacker.svg";
+import FooterMarquee from "./FooterMarquee.astro";
+import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
+
+const year = new Date().getFullYear();
 ---
 
-<footer
-  class="relative min-h-100 w-full border-t-1 border-stone-800 bg-stone-950 px-6 pt-4 lg:px-8"
-  transition:name="footer"
->
-  <!-- 背景圖 -->
+<FooterMarquee />
+
+<footer class="site-footer" transition:name="footer">
   <Image
     src={backgroundImage}
     alt=""
-    class="pointer-events-none absolute top-0 left-0 h-full w-full object-cover object-top opacity-30 select-none"
+    aria-hidden="true"
+    class="footer-background"
   />
-
-  <div class="z-10 mx-auto max-w-7xl py-12">
-    <div>
-      <div class="flex justify-between gap-10">
-        <div class="mb-4 h-fit w-full lg:mb-10">
-          <div class="mb-6">
-            <Logo
-              id="sh-footer-logo"
-              aria-hidden
-              class="mx-auto max-w-100 opacity-100 transition-opacity duration-100 will-change-auto hover:opacity-80 md:mx-0"
-            />
-            <p class="sr-only">SamHacker的個人網站</p>
-          </div>
-          <p class="hidden max-w-sm text-stone-300 md:block">
-            Hi there!
-            <br />
-            I'm SamHacker, a passionate developer dedicated to crafting innovative
-            solutions and sharing knowledge with the community.
-            <br />
-            Feel free to explore my projects and get in touch!
-          </p>
-        </div>
-
-        <div class="mb-10 hidden gap-8 md:flex">
-          <!-- 導航 -->
-          <div class="w-50">
-            <h3 class="text-xl font-semibold">本站連結</h3>
-            <Separator className="mb-4" />
-            <div class="flex flex-col gap-2">
-              {
-                config.navBar.links.map((link) => (
-                  <a
-                    href={link.href}
-                    title={link.title}
-                    aria-label={link.title}
-                    class="flex items-center gap-2 text-gray-400 transition-colors hover:text-white"
-                  >
-                    <link.icon size={16} class="mr-2" />
-                    {link.title}
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- 聯絡方式 -->
-          <div class="hidden w-50 xl:block">
-            <h3 class="text-xl font-semibold">聯絡我</h3>
-            <Separator className="mb-4" />
-            <div
-              class="grid w-fit grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4"
-            >
-              {
-                config.socialLinks.map((link) => (
-                  <a
-                    href={link.href}
-                    class="flex items-center gap-2 text-gray-400 transition-colors hover:text-white"
-                  >
-                    <link.icon size={22} />
-                  </a>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <Separator className="mb-10" />
-
-      <div class="flex items-center justify-between gap-6 md:flex-row">
-        <div class="flex flex-col gap-1">
-          <p class="text-sm text-gray-400">
-            &copy; <span id="sh-footer-year">2025</span> SamHacker. All rights reserved.
-          </p>
-          <a href="https://icp.gov.moe/?keyword=20269810" target="_blank"
-            >萌ICP備20269810號</a
-          >
-        </div>
-
-        <a
-          href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
-          title="無障礙網站"
-          class="mt-2"
+  <div class="footer-content">
+    <div class="footer-columns">
+      <div class="footer-intro">
+        <a href="/" class="footer-brand" aria-label="SamHacker，首頁"
+          ><Logo aria-hidden="true" /></a
         >
-          <Image
-            src={a11yBadge}
-            width="88"
-            height="31"
-            alt="通過AA無障礙網頁檢測"
-            class="z-20 border-none opacity-100"
-          />
+        <p class="footer-quote">
+          正因為曾經淋過雨，<br />才會想為他人撐一把傘。
+        </p>
+      </div>
+      <nav aria-labelledby="footer-links-title">
+        <h2 id="footer-links-title">本站連結</h2>
+        <div class="footer-links">
+          {
+            navigationLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={
+                  isCurrentPage(Astro.url.pathname, link.href)
+                    ? "page"
+                    : undefined
+                }
+              >
+                <link.icon size={16} aria-hidden="true" />
+                <>
+                  <span lang="en">{link.title}</span>
+                  <span class="sr-only">（{link.alt}）</span>
+                </>
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+      <nav aria-labelledby="footer-social-title">
+        <h2 id="footer-social-title">聯絡我</h2>
+        <div class="footer-social">
+          {
+            config.socialLinks.map((link) => (
+              <a href={link.href} aria-label={link.title} title={link.title}>
+                <link.icon size={22} aria-hidden="true" />
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <p class="text-sm text-gray-400">
+          &copy; {year} SamHacker. All rights reserved.
+        </p>
+        <a
+          href="https://icp.gov.moe/?keyword=20269810"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icp-link"
+        >
+          萌ICP備20269810號<span class="sr-only">（另開新視窗）</span>
         </a>
       </div>
+      <a
+        href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
+        class="accessibility-badge"
+      >
+        <img
+          src={a11yBadge}
+          width="89"
+          height="31"
+          alt="通過 AA 無障礙網頁檢測，查看認證資訊"
+        />
+      </a>
     </div>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const yearSpan = document.getElementById("sh-footer-year");
-        if (yearSpan) {
-          const currentYear = new Date().getFullYear();
-          yearSpan.textContent = currentYear.toString();
-          console.log("Footer year updated to:", currentYear);
-        }
-      });
-    </script>
   </div>
 </footer>
-
-<script>
-  import { gsap } from "gsap";
-  import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-
-  gsap.registerPlugin(DrawSVGPlugin);
-
-  const paths = document.querySelectorAll("#sh-footer-logo path");
-
-  document.addEventListener("DOMContentLoaded", () => {
-    gsap.set(paths, { drawSVG: "0% 0%" });
-
-    gsap.to(paths, { drawSVG: "0% 100%", duration: 1, ease: "power1.inOut" });
-  });
-</script>
+<style>
+  .site-footer {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    background: #0c0a09;
+    padding: 16px 32px 0;
+  }
+  .footer-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .footer-content {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 0;
+  }
+  .footer-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px 200px;
+    gap: 32px;
+    padding-bottom: 40px;
+  }
+  .footer-brand {
+    display: block;
+    width: min(400px, 100%);
+  }
+  .footer-brand :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .footer-quote {
+    margin-top: 20px;
+    font-family: "LXGW Heart Serif CL", "Noto Serif TC", serif;
+    font-size: 24px;
+    line-height: 1.8;
+    color: #d6d3d1;
+  }
+  h2 {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    border-bottom: 1px solid #57534d;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    color: #a6a09b;
+  }
+  .footer-social {
+    display: grid;
+    grid-template-columns: repeat(4, 26px);
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    min-height: 26px;
+    color: #a6a09b;
+  }
+  .footer-bottom {
+    border-top: 1px solid #57534d;
+    padding-top: 40px;
+    padding-right: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .icp-link {
+    display: inline-block;
+    margin-top: 4px;
+    min-height: 24px;
+  }
+  .accessibility-badge {
+    flex-shrink: 0;
+  }
+  a:hover {
+    color: #fafaf9;
+  }
+  a:focus-visible {
+    outline: 2px solid #fafaf9;
+    outline-offset: 4px;
+  }
+  a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 899px) {
+    .footer-columns {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-intro {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 479px) {
+    .site-footer {
+      padding-inline: 24px;
+    }
+    .footer-columns {
+      gap: 24px 16px;
+    }
+    .footer-social {
+      grid-template-columns: repeat(3, 26px);
+    }
+    .footer-bottom {
+      padding-right: 48px;
+    }
+    .footer-quote {
+      font-size: 20px;
+    }
+  }
+</style>
