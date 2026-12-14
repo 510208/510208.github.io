@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cardParts } from "../../variants";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"h3">;
+const { class: className, ...props } = Astro.props;
+---
+<h3 {...props} data-slot="card-title" class={cn(cardParts.title, className)}>
+  <slot />
+</h3>

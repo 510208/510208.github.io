@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { badgeVariants } from "../../variants";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"span"> & VariantProps<typeof badgeVariants>;
+const { class: className, variant, size, ...props } = Astro.props;
+---
+<span {...props} data-slot="badge" class={cn(badgeVariants({ variant, size }), className)}>
+  <slot />
+</span>

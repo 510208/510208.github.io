@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cardParts } from "../../variants";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"div">;
+const { class: className, ...props } = Astro.props;
+---
+<div {...props} data-slot="card-footer" class={cn(cardParts.footer, className)}>
+  <slot />
+</div>

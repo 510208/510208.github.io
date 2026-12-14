@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { buttonVariants } from "../../variants";
+import { cn } from "@/lib/utils";
+
+type Props = (HTMLAttributes<"button"> & Omit<HTMLAttributes<"a">, "type">) &
+  VariantProps<typeof buttonVariants> & { href?: string; disabled?: boolean };
+const { class: className, variant, size, shape, href, disabled, ...props } = Astro.props;
+// 停用連結移除 href，避免鍵盤或滑鼠仍能導向目的頁。
+const isLink = href !== undefined;
+const Tag = isLink ? "a" : "button";
+---
+<Tag
+  {...props}
+  data-slot="button"
+  class={cn(buttonVariants({ variant, size, shape }), className)}
+  href={isLink && !disabled ? href : undefined}
+  type={isLink ? undefined : (Astro.props.type ?? "button")}
+  disabled={!isLink ? disabled : undefined}
+  role={isLink && disabled ? "link" : undefined}
+  aria-disabled={disabled || undefined}
+  tabindex={isLink && disabled ? -1 : props.tabindex}
+>
+  <slot />
+</Tag>

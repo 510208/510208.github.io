@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "./Button.astro";
+type Props = Omit<ComponentProps<typeof Button>, "size" | "aria-label"> & {
+  "aria-label": string;
+  size?: "default" | "sm" | "lg";
+};
+const { size = "default", ...props } = Astro.props;
+if (!props["aria-label"]?.trim()) throw new Error("圖示按鈕必須提供可存取名稱");
+---
+<Button {...props} size={size === "default" ? "icon" : `icon-${size}`}>
+  <slot />
+</Button>

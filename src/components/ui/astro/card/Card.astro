@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { VariantProps } from "class-variance-authority";
+import { cardVariants } from "../../variants";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"div"> & VariantProps<typeof cardVariants>;
+const { class: className, bordered, flush, ...props } = Astro.props;
+---
+<div {...props} data-slot="card" class={cn(cardVariants({ bordered, flush }), className)}>
+  <slot />
+</div>
