@@ -12,29 +12,36 @@ const phrases = [
 ---
 
 <section
-  class="footer-marquee"
+  class="footer-marquee group/marquee relative bg-stone-950 py-7 [&_[hidden]]:hidden"
   aria-label="SamHacker 的隨想"
   data-footer-marquee
 >
+  <!-- 輔助科技只讀取一輪文案，視覺副本用於無縫循環。 -->
   <p class="sr-only">{phrases.join("。")}</p>
-  <div class="marquee-viewport" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-copy">
+  <div class="overflow-hidden" aria-hidden="true">
+    <div
+      class="marquee-track flex w-max items-center group-data-static/marquee:w-full [.no-js_&]:w-full"
+    >
+      <div
+        class="marquee-copy flex w-max items-center gap-4 pr-4 group-data-static/marquee:w-full group-data-static/marquee:flex-wrap group-data-static/marquee:justify-center group-data-static/marquee:px-6 [.no-js_&]:w-full [.no-js_&]:flex-wrap [.no-js_&]:justify-center [.no-js_&]:px-6"
+      >
         {
           phrases.map((phrase) => (
             <>
-              <>
-                <span>{phrase}</span>
-                <Separator class="marquee-separator" />
-              </>
+              <span class="[font-family:var(--font-lxgw),serif] text-[32px] leading-12 tracking-[6.4px] whitespace-nowrap text-stone-400 group-data-static/marquee:[overflow-wrap:anywhere] group-data-static/marquee:whitespace-normal sm:text-5xl sm:leading-[67px] sm:tracking-[9.6px] [.no-js_&]:[overflow-wrap:anywhere] [.no-js_&]:whitespace-normal">
+                {phrase}
+              </span>
+              <Separator class="shrink-0" />
             </>
           ))
         }
       </div>
     </div>
   </div>
+
+  <!-- 滑鼠移入或鍵盤聚焦時顯示操作；保留鍵盤操作。 -->
   <IconButton
-    class="marquee-toggle"
+    class="marquee-toggle pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 opacity-0 transition-opacity duration-200 group-focus-within/marquee:pointer-events-auto group-focus-within/marquee:opacity-100 group-data-hovered/marquee:pointer-events-auto group-data-hovered/marquee:opacity-100 motion-reduce:transition-none"
     variant="outline"
     aria-label="暫停跑馬燈"
     aria-pressed="false"
@@ -44,201 +51,6 @@ const phrases = [
     <span data-play-icon hidden><Play aria-hidden="true" /></span>
   </IconButton>
 </section>
-<style>
-  .footer-marquee {
-    position: relative;
-    background: #0c0a09;
-    padding-block: 28px;
-  }
-  .marquee-viewport {
-    overflow: hidden;
-  }
-  .marquee-track,
-  .marquee-copy {
-    display: flex;
-    width: max-content;
-    align-items: center;
-  }
-  .marquee-copy {
-    gap: 16px;
-    padding-right: 16px;
-  }
-  .marquee-copy span {
-    font-family: "LXGW Heart Serif CL", "Noto Serif TC", serif;
-    font-size: 48px;
-    line-height: 67px;
-    letter-spacing: 9.6px;
-    white-space: nowrap;
-    color: #a6a09b;
-  }
-  .marquee-separator {
-    flex-shrink: 0;
-  }
-  .footer-marquee :global(.marquee-toggle) {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-  .footer-marquee :global([hidden]) {
-    display: none;
-  }
-  .footer-marquee[data-static] .marquee-track,
-  :global(.no-js) .marquee-track {
-    width: 100%;
-  }
-  .footer-marquee[data-static] .marquee-copy,
-  :global(.no-js) .marquee-copy {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 0 24px;
-  }
-  .footer-marquee[data-static] .marquee-copy span,
-  :global(.no-js) .marquee-copy span {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 639px) {
-    .marquee-copy span {
-      font-size: 32px;
-      line-height: 48px;
-      letter-spacing: 6.4px;
-    }
-  }
-</style>
 <script>
-  import gsap from "gsap";
-  function initMarquee() {
-    const root = document.querySelector<HTMLElement>("[data-footer-marquee]");
-    const track = root?.querySelector<HTMLElement>(".marquee-track");
-    const original = track?.querySelector<HTMLElement>(".marquee-copy");
-    const toggle = root?.querySelector<HTMLButtonElement>(".marquee-toggle");
-
-    if (!root || !track || !original || !toggle || root.dataset.ready) return;
-
-    root.dataset.ready = "true";
-
-    const abort = new AbortController();
-    const options = { signal: abort.signal };
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    let tween: gsap.core.Tween | undefined;
-    let userPaused = false;
-    let hovering = false;
-    let visible = true;
-    let frame = 0;
-
-    const sync = () => {
-      tween?.paused(userPaused || hovering || !visible || document.hidden);
-      toggle.setAttribute("aria-pressed", String(userPaused));
-      toggle.setAttribute(
-        "aria-label",
-        userPaused ? "播放跑馬燈" : "暫停跑馬燈",
-      );
-      root
-        .querySelector("[data-pause-icon]")
-        ?.toggleAttribute("hidden", userPaused);
-      root
-        .querySelector("[data-play-icon]")
-        ?.toggleAttribute("hidden", !userPaused);
-    };
-
-    const rebuild = () => {
-      tween?.kill();
-
-      track.querySelectorAll("[data-clone]").forEach((node) => node.remove());
-
-      gsap.set(track, { x: 0 });
-
-      root.toggleAttribute("data-static", reduced.matches);
-
-      toggle.hidden = reduced.matches;
-
-      if (reduced.matches) return;
-
-      // 複製完整一輪並以實際寬度循環，字型載入或視窗改變後重新量測。
-      const width = original.getBoundingClientRect().width;
-      if (!width) return;
-
-      const copies = Math.ceil(root.clientWidth / width) + 1;
-
-      for (let index = 0; index < copies; index++) {
-        const clone = original.cloneNode(true) as HTMLElement;
-        clone.dataset.clone = "true";
-        clone.setAttribute("aria-hidden", "true");
-        track.append(clone);
-      }
-      tween = gsap.to(track, {
-        x: -width,
-        duration: width / 45,
-        ease: "none",
-        repeat: -1,
-      });
-      sync();
-    };
-
-    toggle.addEventListener(
-      "click",
-      () => {
-        userPaused = !userPaused;
-        sync();
-      },
-      options,
-    );
-
-    root.addEventListener(
-      "mouseenter",
-      () => {
-        hovering = true;
-        sync();
-      },
-      options,
-    );
-
-    root.addEventListener(
-      "mouseleave",
-      () => {
-        hovering = false;
-        sync();
-      },
-      options,
-    );
-
-    document.addEventListener("visibilitychange", sync, options);
-    reduced.addEventListener("change", rebuild, options);
-
-    const resize = new ResizeObserver(() => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(rebuild);
-    });
-
-    resize.observe(root);
-
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-
-    intersection.observe(root);
-    document.fonts.ready.then(() => {
-      if (!abort.signal.aborted) rebuild();
-    });
-
-    rebuild();
-
-    document.addEventListener(
-      "astro:before-swap",
-      () => {
-        abort.abort();
-        tween?.kill();
-        resize.disconnect();
-        intersection.disconnect();
-        cancelAnimationFrame(frame);
-      },
-      { once: true },
-    );
-  }
-  initMarquee();
-  document.addEventListener("astro:page-load", initMarquee);
+  import "@/scripts/navigation/footer-marquee";
 </script>

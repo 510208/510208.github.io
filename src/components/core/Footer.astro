@@ -12,26 +12,39 @@ const year = new Date().getFullYear();
 
 <FooterMarquee />
 
-<footer class="site-footer" transition:name="footer">
+<footer
+  class="site-footer relative min-h-100 w-full bg-stone-950 px-8 pt-4 max-[480px]:px-6 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
+  transition:name="footer"
+>
   <Image
     src={backgroundImage}
     alt=""
     aria-hidden="true"
-    class="footer-background"
+    class="pointer-events-none absolute inset-0 size-full object-cover object-top opacity-30"
   />
-  <div class="footer-content">
-    <div class="footer-columns">
-      <div class="footer-intro">
-        <a href="/" class="footer-brand" aria-label="SamHacker，首頁"
-          ><Logo aria-hidden="true" /></a
+  <!-- 頁尾主內容 -->
+  <div data-footer-content class="relative mx-auto max-w-7xl py-12">
+    <div
+      class="grid grid-cols-[minmax(0,1fr)_200px_200px] gap-8 pb-10 max-[900px]:grid-cols-2 max-[480px]:gap-x-4 max-[480px]:gap-y-6 [&_h2]:border-b [&_h2]:border-stone-600 [&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold"
+    >
+      <div class="max-[900px]:col-span-full">
+        <a
+          href="/"
+          class="block w-full max-w-100 [&_svg]:h-auto [&_svg]:w-full"
+          aria-label="SamHacker，首頁"><Logo aria-hidden="true" /></a
         >
-        <p class="footer-quote">
+        <p
+          class="mt-5 [font-family:var(--font-lxgw),serif] text-2xl leading-[1.8] text-stone-300 max-[480px]:text-xl"
+        >
           正因為曾經淋過雨，<br />才會想為他人撐一把傘。
         </p>
       </div>
+      <!-- 站內導覽 -->
       <nav aria-labelledby="footer-links-title">
         <h2 id="footer-links-title">本站連結</h2>
-        <div class="footer-links">
+        <div
+          class="flex flex-col gap-2 pt-4 [&_a]:flex [&_a]:min-h-6 [&_a]:items-center [&_a]:gap-2 [&_a]:text-stone-400"
+        >
           {
             navigationLinks.map((link) => (
               <a
@@ -52,9 +65,12 @@ const year = new Date().getFullYear();
           }
         </div>
       </nav>
+      <!-- 社群與聯絡方式 -->
       <nav aria-labelledby="footer-social-title">
         <h2 id="footer-social-title">聯絡我</h2>
-        <div class="footer-social">
+        <div
+          class="grid grid-cols-[repeat(4,26px)] gap-2 pt-4 max-[480px]:grid-cols-[repeat(3,26px)] [&_a]:flex [&_a]:min-h-[26px] [&_a]:min-w-[26px] [&_a]:items-center [&_a]:justify-center [&_a]:text-stone-400"
+        >
           {
             config.socialLinks.map((link) => (
               <a href={link.href} aria-label={link.title} title={link.title}>
@@ -65,7 +81,10 @@ const year = new Date().getFullYear();
         </div>
       </nav>
     </div>
-    <div class="footer-bottom">
+    <!-- 版權與無障礙標章 -->
+    <div
+      class="flex flex-wrap items-center justify-between gap-6 border-t border-stone-600 pt-10 pr-20 max-[480px]:pr-12"
+    >
       <div>
         <p class="text-sm text-gray-400">
           &copy; {year} SamHacker. All rights reserved.
@@ -74,14 +93,14 @@ const year = new Date().getFullYear();
           href="https://icp.gov.moe/?keyword=20269810"
           target="_blank"
           rel="noopener noreferrer"
-          class="icp-link"
+          class="mt-1 inline-block min-h-6"
         >
           萌ICP備20269810號<span class="sr-only">（另開新視窗）</span>
         </a>
       </div>
       <a
         href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
-        class="accessibility-badge"
+        class="shrink-0"
       >
         <img
           src={a11yBadge}
@@ -93,136 +112,3 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
-<style>
-  .site-footer {
-    position: relative;
-    width: 100%;
-    min-height: 400px;
-    background: #0c0a09;
-    padding: 16px 32px 0;
-  }
-  .footer-background {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    opacity: 0.3;
-    pointer-events: none;
-  }
-  .footer-content {
-    position: relative;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 48px 0;
-  }
-  .footer-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px 200px;
-    gap: 32px;
-    padding-bottom: 40px;
-  }
-  .footer-brand {
-    display: block;
-    width: min(400px, 100%);
-  }
-  .footer-brand :global(svg) {
-    width: 100%;
-    height: auto;
-  }
-  .footer-quote {
-    margin-top: 20px;
-    font-family: "LXGW Heart Serif CL", "Noto Serif TC", serif;
-    font-size: 24px;
-    line-height: 1.8;
-    color: #d6d3d1;
-  }
-  h2 {
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 600;
-    border-bottom: 1px solid #57534d;
-  }
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding-top: 16px;
-  }
-  .footer-links a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 24px;
-    color: #a6a09b;
-  }
-  .footer-social {
-    display: grid;
-    grid-template-columns: repeat(4, 26px);
-    gap: 8px;
-    padding-top: 16px;
-  }
-  .footer-social a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 26px;
-    min-height: 26px;
-    color: #a6a09b;
-  }
-  .footer-bottom {
-    border-top: 1px solid #57534d;
-    padding-top: 40px;
-    padding-right: 80px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .icp-link {
-    display: inline-block;
-    margin-top: 4px;
-    min-height: 24px;
-  }
-  .accessibility-badge {
-    flex-shrink: 0;
-  }
-  a:hover {
-    color: #fafaf9;
-  }
-  a:focus-visible {
-    outline: 2px solid #fafaf9;
-    outline-offset: 4px;
-  }
-  a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  @media (max-width: 899px) {
-    .footer-columns {
-      grid-template-columns: 1fr 1fr;
-    }
-    .footer-intro {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (max-width: 479px) {
-    .site-footer {
-      padding-inline: 24px;
-    }
-    .footer-columns {
-      gap: 24px 16px;
-    }
-    .footer-social {
-      grid-template-columns: repeat(3, 26px);
-    }
-    .footer-bottom {
-      padding-right: 48px;
-    }
-    .footer-quote {
-      font-size: 20px;
-    }
-  }
-</style>

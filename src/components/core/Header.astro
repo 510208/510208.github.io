@@ -5,14 +5,27 @@ import Logo from "@/assets/core/samhacker.svg";
 import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
 ---
 
-<header class="site-header" transition:name="header">
-  <nav aria-label="主要導覽" class="header-bar">
-    <a href="/" class="brand" aria-label="SamHacker，首頁">
+<header
+  class="site-header fixed top-4.5 left-1/2 z-50 w-[min(1278px,calc(100%-32px))] -translate-x-1/2 rounded-[10px] bg-stone-900/50 backdrop-blur-[25px] [-webkit-backdrop-filter:blur(25px)] max-height-too-small:absolute [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50"
+  transition:name="header"
+>
+  <nav
+    aria-label="主要導覽"
+    class="header-bar relative flex min-h-14 items-center justify-between rounded-[10px] border border-stone-800 px-2.5 py-[9px]"
+  >
+    <!-- 品牌與主導覽 -->
+    <a
+      href="/"
+      class="brand flex shrink-0 items-center gap-2 [&_img]:rounded-[10px]"
+      aria-label="SamHacker，首頁"
+    >
       <img src="/favicon.png" width="36" height="36" alt="" />
       <Logo aria-hidden="true" class="h-6 w-auto" />
     </a>
-    <div class="header-actions">
-      <div class="desktop-links">
+    <div class="flex items-center gap-2">
+      <div
+        class="hidden items-center gap-1 pr-4 xl:flex [&_a]:flex [&_a]:min-h-6 [&_a]:items-center [&_a]:px-4 [&_a]:text-sm [&_a]:font-medium [&_a]:uppercase [&_a]:underline-offset-4 [&_a[aria-current=page]]:underline"
+      >
         {
           navigationLinks.map((link, index) => (
             <>
@@ -59,82 +72,7 @@ import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
     </div>
   </nav>
 </header>
-<style>
-  .site-header {
-    position: fixed;
-    top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(1278px, calc(100% - 32px));
-    z-index: 50;
-  }
 
-  .header-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 56px;
-    padding: 9px 10px;
-    border: 1px solid #292524;
-    border-radius: 10px;
-    background: #1c191780;
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .brand img {
-    border-radius: 10px;
-  }
-
-  .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .desktop-links {
-    display: none;
-    align-items: center;
-    gap: 4px;
-    padding-right: 16px;
-  }
-
-  .desktop-links a {
-    display: flex;
-    align-items: center;
-    min-height: 24px;
-    padding: 0 16px;
-    font-size: 14px;
-    font-weight: 500;
-    text-transform: uppercase;
-  }
-
-  a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-
-  a:focus-visible {
-    outline: 2px solid #fafaf9;
-    outline-offset: 4px;
-  }
-
-  @media (min-width: 1280px) {
-    .desktop-links {
-      display: flex;
-    }
-  }
-
-  @media (max-height: 500px) {
-    .site-header {
-      position: absolute;
-    }
-  }
-</style>
+<script>
+  import "@/scripts/navigation/chrome-transitions";
+</script>
