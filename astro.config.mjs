@@ -64,6 +64,19 @@ export default defineConfig({
           style: 'normal'
         }]
       }
+    },
+    {
+      provider: fontProviders.local(),
+      name: "LXGW Heart Serif CL",
+      cssVariable: "--font-lxgw",
+      subsets: ['latin'],
+      options: {
+        variants: [{
+          src: ['./src/assets/fonts/LXGWHeartSerifCL-footer.woff2'],
+          weight: 'normal',
+          style: 'normal'
+        }]
+      }
     }
   ],
 
