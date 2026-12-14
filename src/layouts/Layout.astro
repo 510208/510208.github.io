@@ -6,7 +6,6 @@ import MobileFloatMenu from "@components/core/MobileFloatMenu.astro";
 
 import "@styles/global.css";
 
-import ToTop from "@components/common/ToTop.astro";
 import OgLayout from "./OgLayout.astro";
 
 const baseUrl = Astro.site;
@@ -108,7 +107,7 @@ import { Font } from "astro:assets";
     <!-- #endregion -->
   </head>
 
-  <body class="dark">
+  <body id="page-top" tabindex="-1" class="dark">
     <a
       href="#main-content"
       class="skip-link fixed top-4 left-4 z-100 px-10 py-5">跳至主要內容</a
@@ -134,8 +133,6 @@ import { Font } from "astro:assets";
     </main>
     <MobileFloatMenu current={pagePath} />
     <Footer />
-
-    <ToTop />
 
     <!-- #region Google Tag Manager (noscript) -->
     <noscript>
