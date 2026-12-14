@@ -3,7 +3,9 @@ import IconButton from "@/components/ui/astro/button/IconButton.astro";
 import { ArrowUp } from "@lucide/astro";
 ---
 
-<div class="to-top-control flex flex-col items-center gap-3">
+<div
+  class="to-top-control invisible flex flex-col items-center gap-3 opacity-0 [.no-js_&]:visible [.no-js_&]:opacity-100"
+>
   <span
     class="pointer-events-none hidden rotate-180 text-2xl tracking-[4.8px] text-stone-400 [writing-mode:vertical-rl] xl:block max-height-too-small:hidden"
     aria-hidden="true"
@@ -12,6 +14,7 @@ import { ArrowUp } from "@lucide/astro";
   </span>
   <IconButton
     id="to-top-button"
+    data-tooltip="回到頁面頂端"
     href="#page-top"
     variant="outline"
     size="lg"
@@ -22,26 +25,5 @@ import { ArrowUp } from "@lucide/astro";
 </div>
 
 <script>
-  function initToTop() {
-    const link = document.getElementById("to-top-button");
-
-    if (!link || link.dataset.ready) return;
-
-    link.dataset.ready = "true";
-
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      // 先轉移焦點，讓鍵盤使用者不會停留在頁尾的操作列。
-      document.getElementById("page-top")?.focus({ preventScroll: true });
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "instant"
-          : "smooth",
-      });
-    });
-  }
-
-  initToTop();
-  document.addEventListener("astro:page-load", initToTop);
+  import "@/scripts/navigation/to-top";
 </script>

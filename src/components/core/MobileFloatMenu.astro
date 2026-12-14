@@ -21,6 +21,7 @@ const { current } = Astro.props;
       class="flex size-[50px] cursor-pointer list-none items-center justify-center rounded-full border border-stone-800 bg-stone-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-50 [&::-webkit-details-marker]:hidden"
       aria-label="展開網站導覽"
       aria-controls="mobile-navigation-links"
+      data-tooltip="網站導覽"
     >
       <LayoutTemplate
         class="group-open/navigation:hidden"
@@ -45,7 +46,7 @@ const { current } = Astro.props;
             variant="ghost"
             size="lg"
             aria-label={`${link.title}（${link.alt}）`}
-            title={link.alt}
+            data-tooltip={link.alt}
             aria-current={
               isCurrentPage(current, link.href) ? "page" : undefined
             }
@@ -61,4 +62,5 @@ const { current } = Astro.props;
 
 <script>
   import "@/scripts/navigation/mobile-navigation";
+  import "@/scripts/navigation/tooltips";
 </script>
