@@ -68,7 +68,7 @@ export default defineConfig({
     {
       provider: fontProviders.local(),
       name: "LXGW Heart Serif CL",
-      cssVariable: "--font-lxgw",
+      cssVariable: "--font-lxgw-heart",
       subsets: ['latin'],
       options: {
         variants: [{

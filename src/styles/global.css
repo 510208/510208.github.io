@@ -61,6 +61,8 @@
   --font-mono: var(--font-maple), "Fira Code", monospace;
   --font-display: var(--font-inter), var(--font-noto), sans-serif;
   --font-funny: var(--font-chenyuluoyan), var(--font-noto), sans-serif;
+  --font-lxgw:
+    var(--font-lxgw-heart), var(--font-inter), var(--font-noto), sans-serif;
 }
 
 :root {
@@ -137,8 +139,9 @@ body {
   @apply bg-gradient-to-b from-white to-transparent bg-clip-text text-transparent;
 }
 
+/* 換頁由 GSAP 統一處理，避免支援原生轉場的瀏覽器重複播放。 */
 @view-transition {
-  navigation: auto;
+  navigation: none;
 }
 
 /*
