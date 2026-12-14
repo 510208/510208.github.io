@@ -42,13 +42,13 @@ export default function BlogCard({
 
   const card = (
     <Card
-      className={`min-h-110 gap-3 overflow-hidden rounded-[14px] border border-white/10 p-0 backdrop-blur-[10px] transition-all group-focus-visible:border-white/30 hover:border-white/20 ${
-        isLoading ? "bg-neutral-800" : "bg-neutral-900"
+      className={`min-h-110 gap-3 overflow-hidden rounded-2xl p-0 backdrop-blur-[10px] transition-all group-focus-visible:border-white/30 hover:border-white/20 ${
+        isLoading ? "bg-neutral-800" : "bg-stone-900"
       } relative flex h-full flex-col`}
     >
       {/* 背景圖層 */}
       {!isLoading && heroImage && (
-        <div className="absolute inset-0 z-0 overflow-hidden rounded-[14px]">
+        <div className="absolute inset-0 z-0 overflow-hidden rounded-2xl">
           <img
             src={heroImage}
             alt=""
@@ -122,7 +122,7 @@ export default function BlogCard({
   return (
     <a
       href={href}
-      className="group block h-full cursor-pointer rounded-[14px] text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      className="group block h-full cursor-pointer rounded-2xl text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       {card}
     </a>

@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { type DashboardFeature } from "@/lib/dashboard/types";
+import { Card } from "@ui/card";
 import { Skeleton } from "@ui/skeleton";
 
 // 提取數字部分用於動畫
@@ -88,8 +89,8 @@ function DashboardCard({
       title={linkAccessibleText}
       aria-label={linkAccessibleText}
     >
-      <div
-        className="group overflow-hidden rounded-lg border border-stone-700 bg-stone-800/50 px-2 py-8 shadow-lg backdrop-blur-md transition-all duration-200 hover:-translate-y-2 hover:bg-stone-700"
+      <Card
+        className="group overflow-hidden px-5 py-4 transition-transform duration-200 hover:-translate-y-2"
         style={{
           background: `radial-gradient(at bottom right, ${hexToRgba(item.color.primary, 0.3)} 0%, rgba(255,255,255,0.1) 30%)`,
         }}
@@ -114,20 +115,20 @@ function DashboardCard({
             {item.title}
           </h2>
         </div>
-      </div>
+      </Card>
     </a>
   );
 }
 
 function DashboardCardSkeleton() {
   return (
-    <div className="rounded-lg border border-stone-700 bg-stone-800/50 p-4 px-2 py-10 shadow-lg backdrop-blur-md">
+    <Card className="px-5 py-4">
       <div className="mb-4 flex justify-center gap-1 tracking-widest">
         <Skeleton className="h-6 w-6 rounded-full" />
         <Skeleton className="h-6 w-32" />
       </div>
       <Skeleton className="mx-auto h-10 w-48" />
-    </div>
+    </Card>
   );
 }
 

@@ -1,7 +1,7 @@
 ---
 import { cn } from "@lib/utils";
-import { Button } from "@ui/button.tsx";
-import { ArrowUp } from "lucide-react";
+import Button from "@/components/ui/astro/button/Button.astro";
+import { ArrowUp } from "@lucide/astro";
 
 const className = Astro.props.class;
 ---
@@ -10,14 +10,14 @@ const className = Astro.props.class;
   id="to-top-button"
   aria-label="Back to top"
   variant={"ghost"}
-  className={cn(
+  class={cn(
     // 固定在右側
     "invisible fixed right-6 bottom-24 flex origin-center -rotate-90 items-center justify-center rounded-lg opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 data-[show=true]:visible data-[show=true]:opacity-100 lg:right-30 lg:bottom-40",
     className,
   )}
   style={{ zIndex: 50 }}
 >
-  <ArrowUp className="rotate-90 text-white" size={20} />
+  <ArrowUp class="rotate-90 text-white" size={20} />
   <span class="ml-4 hidden text-xs tracking-[0.3em] uppercase lg:block">
     Back to top
   </span>

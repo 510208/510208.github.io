@@ -1,5 +1,5 @@
 ---
-import { Card } from "@components/ui/card";
+import Card from "@/components/ui/astro/card/Card.astro";
 import type { SvgComponent } from "astro/types";
 
 interface Props {
@@ -27,7 +27,7 @@ const {
   class="sh-project-card sh-small-card block h-full rounded-xl text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 >
   <Card
-    className="relative flex h-full min-h-[280px] w-full cursor-pointer justify-end overflow-hidden bg-[#272728]/60 p-0 backdrop-blur-xs"
+    class="relative flex h-full min-h-[280px] w-full cursor-pointer justify-end overflow-hidden bg-[#272728]/60 p-0 backdrop-blur-xs"
   >
     <div class="sh-small-bg-img absolute -right-14 -bottom-10">
       {BackgroundImage && <BackgroundImage class="z-0 object-cover" />}

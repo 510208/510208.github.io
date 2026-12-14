@@ -1,8 +1,7 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
 import BigProjectGrid from "@/components/page/Projects/BigProjectGrid.astro";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import Button from "@/components/ui/astro/button/Button.astro";
 
 import CfBotLogo from "@/assets/pages/projects/logos/cfbot.svg";
 import CfBotBg from "@/assets/pages/projects/thumbnails/cfbot.svg";
@@ -13,7 +12,7 @@ import BrowserHomepageBg from "@/assets/pages/projects/thumbnails/browser-homepa
 import "@styles/content.css";
 import SmallProjectCard from "@/components/page/Projects/SmallProjectCard.astro";
 
-import { FolderBookmark } from "lucide-react";
+import { FolderBookmark } from "@lucide/astro";
 ---
 
 <PageLayout
@@ -64,16 +63,10 @@ import { FolderBookmark } from "lucide-react";
         查看更多內容！
       </p>
 
-      <a
-        href="/projects/list"
-        class={cn(
-          buttonVariants({ variant: "default" }),
-          "flex items-center gap-2 px-6! text-black!",
-        )}
-      >
+      <Button href="/projects/list">
         <FolderBookmark />
         查看更多專案
-      </a>
+      </Button>
     </div>
   </div>
 </PageLayout>

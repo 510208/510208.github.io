@@ -1,5 +1,5 @@
 ---
-import { Card } from "@/components/ui/card";
+import Card from "@/components/ui/astro/card/Card.astro";
 import { Image } from "astro:assets";
 
 interface Config {
@@ -33,7 +33,7 @@ const { id, title, description, descriptionColorClass, link, bgImg, config } =
   data-config={JSON.stringify(config)}
 >
   <Card
-    className="relative h-full min-h-[280px] w-full cursor-pointer justify-center overflow-hidden px-8 lg:py-13 lg:pr-50 lg:pl-[50px]"
+    class="relative h-full min-h-[280px] w-full cursor-pointer justify-center overflow-hidden px-8 lg:py-13 lg:pr-50 lg:pl-[50px]"
     id={id}
   >
     <div

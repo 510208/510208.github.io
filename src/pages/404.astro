@@ -1,5 +1,6 @@
 ---
-import { Button } from "@ui/button";
+import Button from "@/components/ui/astro/button/Button.astro";
+import IconButton from "@/components/ui/astro/button/IconButton.astro";
 
 import Layout from "@/layouts/Layout.astro";
 import { Newspaper, Undo2 } from "@lucide/astro";
@@ -24,18 +25,16 @@ import { Newspaper, Undo2 } from "@lucide/astro";
       好吧，看起來你要找的東西目前還不在這裡...
     </p>
     <div class="flex gap-4">
-      <a href="/">
-        <Button size="lg"><Undo2 />返回首頁</Button>
-      </a>
-      <a
+      <Button href="/" size="lg"><Undo2 />返回首頁</Button>
+      <IconButton
+        variant="outline"
+        size="lg"
         href="https://blog.samhacker.xyz"
         title="前往 SamHacker 部落格"
         aria-label="前往 SamHacker 部落格"
       >
-        <Button variant="outline" size="icon-lg">
-          <Newspaper />
-        </Button>
-      </a>
+        <Newspaper />
+      </IconButton>
     </div>
   </div>
 </Layout>

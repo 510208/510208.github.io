@@ -1,10 +1,8 @@
 ---
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import Card from "@/components/ui/astro/card/Card.astro";
+import CardDescription from "@/components/ui/astro/card/CardDescription.astro";
+import CardHeader from "@/components/ui/astro/card/CardHeader.astro";
+import CardTitle from "@/components/ui/astro/card/CardTitle.astro";
 import { cn } from "@/lib/utils";
 import type { ImageMetadata } from "astro";
 
@@ -29,7 +27,7 @@ const imageUrl = getImageUrl(thumbnail);
 ---
 
 <Card
-  className={cn(
+  class={cn(
     "sh-equipments-card group overflow-hidden bg-stone-900/40",
     className,
   )}
@@ -48,7 +46,7 @@ const imageUrl = getImageUrl(thumbnail);
   </div>
 
   <CardHeader>
-    <CardTitle className="text-inter text-lg">{name}</CardTitle>
+    <CardTitle class="text-inter text-lg">{name}</CardTitle>
     <CardDescription>{description}</CardDescription>
   </CardHeader>
 </Card>

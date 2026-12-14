@@ -5,8 +5,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { IconButton } from "@/components/ui/icon-button";
 import { Earth } from "lucide-react";
 import {
   SiDiscord,
@@ -56,18 +55,21 @@ export function UserLinks({ name, links }: LinksProps) {
             return (
               <Tooltip key={link.to}>
                 <TooltipTrigger asChild>
-                  <a
-                    href={link.to}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={`${name}的${link.label}（另開新視窗）`}
+                  <IconButton
+                    asChild
+                    variant="ghost"
                     aria-label={`${name}的${link.label}（另開新視窗）`}
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "icon" }),
-                    )}
                   >
-                    <Icon className="size-4" />
-                  </a>
+                    <a
+                      href={link.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`${name}的${link.label}（另開新視窗）`}
+                      aria-label={`${name}的${link.label}（另開新視窗）`}
+                    >
+                      <Icon className="size-4" />
+                    </a>
+                  </IconButton>
                 </TooltipTrigger>
                 <TooltipContent>
                   <p>{link.label}</p>

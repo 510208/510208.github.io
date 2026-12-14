@@ -1,5 +1,5 @@
 ---
-import { Card } from "@/components/ui/card";
+import Card from "@/components/ui/astro/card/Card.astro";
 import { UserAvatar, UserLinks } from "./FriendCardInteractive";
 import type { FriendCardProps } from "@/types/shsite.friends";
 
@@ -9,7 +9,7 @@ const imageUrl = typeof image === "string" ? image : image.src;
 ---
 
 <Card
-  className="group relative overflow-hidden bg-stone-900/80 p-4 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-2"
+  class="group relative overflow-hidden bg-stone-900/80 p-4 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-2"
 >
   <div
     class="pointer-events-none absolute -right-0 -bottom-0 h-[171px] w-[171px] opacity-40"

@@ -1,10 +1,9 @@
 ---
 import config from "@shConfig";
 
-import { Card, CardContent, CardHeader } from "@components/ui/card";
 import GameListClient from "@components/page/About/GameListClient";
 ---
 
-<div class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+<div class="grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
   {config.game.map((game) => <GameListClient client:load game={game} />)}
 </div>

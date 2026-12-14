@@ -2,7 +2,8 @@
 import { getImage } from "astro:assets";
 import AnimateTitle from "@/components/page/Home/compose/hero/AnimateTitle.astro";
 import StatusBadge from "@/components/page/Home/compose/hero/StatusBadge.astro";
-import { buttonVariants } from "@/components/ui/button";
+import Button from "@/components/ui/astro/button/Button.astro";
+import IconButton from "@/components/ui/astro/button/IconButton.astro";
 import { ArrowRight, FolderBookmark, UsersRound, Gauge } from "@lucide/astro";
 import { Image } from "astro:assets";
 
@@ -82,51 +83,37 @@ const optimizedImage = await getImage({ src: CharacterImage, width: 540 });
 
         <!-- 按鈕連結容器 -->
         <div class="gsap-reveal flex gap-2.5">
-          <a
-            href="/about"
-            aria-label="關於我"
-            class={buttonVariants({
-              variant: "secondary",
-              size: "lg",
-              className: "h-auto px-[30px]! py-2.5 text-lg!",
-            })}
-          >
+          <Button href="/about" aria-label="關於我" variant="default" size="lg">
             關於我
-            <ArrowRight class="ml-2.5" />
-          </a>
+            <ArrowRight />
+          </Button>
 
-          <a
+          <IconButton
             href="/projects"
             aria-label="專案列表"
-            class={buttonVariants({
-              variant: "ghost",
-              size: "icon-hero",
-            })}
+            variant="ghost"
+            size="lg"
           >
-            <FolderBookmark size={24} class="size-5" />
-          </a>
+            <FolderBookmark size={24} />
+          </IconButton>
 
-          <a
+          <IconButton
             href="/friends"
             aria-label="朋友列表"
-            class={buttonVariants({
-              variant: "ghost",
-              size: "icon-hero",
-            })}
+            variant="ghost"
+            size="lg"
           >
-            <UsersRound size={24} class="size-5" />
-          </a>
+            <UsersRound size={24} />
+          </IconButton>
 
-          <a
+          <IconButton
             href="/dashboard"
             aria-label="儀表板"
-            class={buttonVariants({
-              variant: "ghost",
-              size: "icon-hero",
-            })}
+            variant="ghost"
+            size="lg"
           >
-            <Gauge size={24} class="size-5" />
-          </a>
+            <Gauge size={24} />
+          </IconButton>
         </div>
       </div>
 
