@@ -72,7 +72,7 @@ export default defineConfig({
       subsets: ['latin'],
       options: {
         variants: [{
-          src: ['./src/assets/fonts/LXGWHeartSerifCL-footer.woff2'],
+          src: ['./src/assets/fonts/LXGWHeartSerifCL.woff2'],
           weight: 'normal',
           style: 'normal'
         }]
@@ -94,6 +94,10 @@ export default defineConfig({
     fontSubsetPlugin({
       targetClass: 'font-funny',
       targetFontPrefix: 'ChenYuluoyan',
+    }),
+    fontSubsetPlugin({
+      targetClass: 'font-lxgw',
+      targetFontPrefix: 'LXGW Heart Serif CL',
     }),
   ],
 

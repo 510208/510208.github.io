@@ -6,18 +6,6 @@ import * as cheerio from "cheerio";
 import opentype from "opentype.js";
 import wawoff2 from "wawoff2";
 
-// 遞迴取得目錄下所有 HTML 檔案
-async function getHtmlFiles(dir) {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  const files = await Promise.all(
-    entries.map((entry) => {
-      const res = path.resolve(dir, entry.name);
-      return entry.isDirectory() ? getHtmlFiles(res) : res;
-    }),
-  );
-  return files.flat().filter((file) => file.endsWith(".html"));
-}
-
 function formatBytes(bytes, decimals = 2) {
   if (bytes === 0) return "0 Bytes";
   const k = 1024;
@@ -134,7 +122,8 @@ async function generateFontSubset(text, distPath, targetFontPrefix) {
     return;
   }
 
-  const glyphs = [...new Set(text.split(""))].join("");
+  // 以 Unicode 碼點去重，避免拆開罕用漢字，並保留英文單字間的空白。
+  const glyphs = [...new Set(text)].join("");
   const notdefGlyph = font.glyphs.get(0);
   if (notdefGlyph) {
     notdefGlyph.name = ".notdef";
@@ -220,7 +209,7 @@ export default function fontSubsetPlugin(options = {}) {
   const targetFontPrefix = options.targetFontPrefix || "ChenYuluoyan";
 
   return {
-    name: "astro-font-subsetter",
+    name: `astro-font-subsetter-${targetClass}`,
     hooks: {
       "astro:build:done": async ({ dir }) => {
         const distPath = fileURLToPath(dir);
@@ -234,7 +223,7 @@ export default function fontSubsetPlugin(options = {}) {
           $(`.${targetClass}`).each((_, element) => {
             const text = $(element).text();
             for (const char of text) {
-              if (char.trim()) {
+              if (char.trim() || char === " ") {
                 textSet.add(char);
               }
             }
@@ -242,7 +231,9 @@ export default function fontSubsetPlugin(options = {}) {
         }
 
         const extractedText = Array.from(textSet).join("");
-        console.log(`[Font Subsetter] 成功提取 ${textSet.size} 個獨特字元。`);
+        console.log(
+          `[Font Subsetter] ${targetFontPrefix}：成功提取 ${textSet.size} 個獨特字元。`,
+        );
 
         if (textSet.size === 0) {
           console.warn(
