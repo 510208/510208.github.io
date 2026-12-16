@@ -21,6 +21,10 @@ import {
 } from 'simple-icons-astro';
 
 import LigHttpCover from "@/assets/pages/projects/intropage/lighttp/cover.png";
+import LigHttpBodyEditor from "@/assets/pages/projects/intropage/lighttp/body-editor.png";
+import LigHttpCookieManager from "@/assets/pages/projects/intropage/lighttp/cookie-manager.png";
+import LigHttpNewUI from "@/assets/pages/projects/intropage/lighttp/redesigned-ui.png";
+import LigHttpTheme from "@/assets/pages/projects/intropage/lighttp/theme.png";
 
 import SiMcreator from "@/assets/pages/projects/extend_lang_icon/mcreator.webp";
 import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
@@ -44,11 +48,23 @@ export const PROJECTS: Project[] = [
     images: [
       {
         src: LigHttpCover,
-        alt: "LigHTTP 輕量 HTTP 用戶端的產品介紹與請求操作畫面",
+        alt: "介紹與請求操作畫面",
       },
       {
-        src: LigHttpCover,
-        alt: "LigHTTP",
+        src: LigHttpBodyEditor,
+        alt: "0.7.0版本更新的新Body類型",
+      },
+      {
+        src: LigHttpCookieManager,
+        alt: "LigHTTP的Cookie管理器，預設儲存在記憶體中並在關閉時銷毀",
+      },
+      {
+        src: LigHttpNewUI,
+        alt: "改善的GUI界面設計",
+      },
+      {
+        src: LigHttpTheme,
+        alt: "主題功能的介紹圖",
       },
     ],
     content: "lighttp.md",
@@ -60,7 +76,7 @@ export const PROJECTS: Project[] = [
     ],
     license: "MIT License",
     status: "on-going",
-    createdAt: null,
+    createdAt: "2026-04-26",
     actions: [
       {
         label: "原始碼",
