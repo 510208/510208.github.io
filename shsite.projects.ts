@@ -31,7 +31,7 @@ import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
 // status: "eol" - 已終止開發，有更佳的替代專案 (End of Life)
 // status: "archived" - 已封存，終止開發但沒有更佳的替代專案
 
-// type 為 internal 時才會產生站內頁；詳細編輯方式見 docs/projects.md。
+// type 為 internal 時才會產生站內頁；images 傳入 assets 圖片匯入值，讓 Astro 最佳化。
 export const PROJECTS: Project[] = [
   {
     type: "internal",
