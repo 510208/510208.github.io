@@ -79,6 +79,12 @@ export const PROJECTS: Project[] = [
     createdAt: "2026-04-26",
     actions: [
       {
+        label: "下載體驗",
+        href: "https://github.com/510208/lighttp/releases/latest",
+        variant: "default",
+        target: "_blank",
+      },
+      {
         label: "原始碼",
         href: "https://github.com/510208/lighttp",
         variant: "outline",
