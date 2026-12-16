@@ -15,7 +15,12 @@ import {
   Tailwindcss,
   Typescript,
   Vite,
+  Rust,
+  Tauri,
+  Vuedotjs,
 } from 'simple-icons-astro';
+
+import LigHttpCover from "@/assets/pages/projects/lighttp/cover.png";
 
 import SiMcreator from "@/assets/pages/projects/extend_lang_icon/mcreator.webp";
 import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
@@ -26,9 +31,49 @@ import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
 // status: "eol" - 已終止開發，有更佳的替代專案 (End of Life)
 // status: "archived" - 已封存，終止開發但沒有更佳的替代專案
 
+// type 為 internal 時才會產生站內頁；詳細編輯方式見 docs/projects.md。
 export const PROJECTS: Project[] = [
+  {
+    type: "internal",
+    slug: "lighttp",
+    name: "LigHTTP",
+    description:
+      "LigHTTP 是一款開源的 HTTP 請求工具，希望成為 Postman 的輕量替代方案，提供簡單且高效的 HTTP 請求體驗。",
+    html_url: "https://github.com/510208/lighttp",
+    opengraphImageUrl: LigHttpCover.src,
+    images: [
+      {
+        src: LigHttpCover,
+        alt: "LigHTTP 輕量 HTTP 用戶端的產品介紹與請求操作畫面",
+      },
+      {
+        src: LigHttpCover,
+        alt: "LigHTTP",
+      },
+    ],
+    content: "lighttp.md",
+    language: [
+      { name: "Vue", icon: Vuedotjs },
+      { name: "Tauri 2.0", icon: Tauri },
+      { name: "TypeScript", icon: Typescript },
+      { name: "Rust", icon: Rust },
+    ],
+    license: "MIT License",
+    status: "on-going",
+    createdAt: null,
+    actions: [
+      {
+        label: "原始碼",
+        href: "https://github.com/510208/lighttp",
+        variant: "outline",
+        target: "_blank",
+      },
+    ],
+  },
   // SHBlog Next
   {
+    type: "url",
+    slug: "sh-blog-next",
     name: "SHBlog Next",
     opengraphImageUrl:
       "https://repository-images.githubusercontent.com/1107038747/b86c96ae-1a58-4df1-ac7a-3466150f338b",
@@ -55,6 +100,8 @@ export const PROJECTS: Project[] = [
   },
   // CFBot
   {
+    type: "url",
+    slug: "cfbot",
     name: "CFBot",
     opengraphImageUrl:
       "https://repository-images.githubusercontent.com/821410004/21471c43-2afd-46f2-81cf-0f806047dfa0",
@@ -67,6 +114,8 @@ export const PROJECTS: Project[] = [
   },
   // Browser Homepage
   {
+    type: "url",
+    slug: "browser-homepage",
     name: "SamHacker 的瀏覽器首頁",
     opengraphImageUrl:
       "https://github.com/510208/browser-homepage/raw/main/docs/image/image.png",
@@ -83,6 +132,8 @@ export const PROJECTS: Project[] = [
   },
   // MD5Hashing
   {
+    type: "url",
+    slug: "md5hashing-new",
     name: "MD5Hashing (重製版)",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/b676db6baf586e2c3cdee86d071b1f0c641d532001434097a766ebf0f8f4fffb/510208/MD5Hashing-NEW",
@@ -107,6 +158,8 @@ export const PROJECTS: Project[] = [
   },
   // Personal Website Route
   {
+    type: "url",
+    slug: "personal-website-route",
     name: "Personal Website Route",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/0892a5b7ab69393d94ced284a9e6dc7a8aec9d27b60033113ba1adc793708d3d/510208/personal-website-route",
@@ -125,6 +178,8 @@ export const PROJECTS: Project[] = [
   },
   // Personal Website
   {
+    type: "url",
+    slug: "510208.github.io",
     name: "個人網站",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/c2f62548e4882a751ad58198d404733856c7c00b30fdd3da94f664cba48b3263/510208/510208.github.io",
@@ -136,6 +191,8 @@ export const PROJECTS: Project[] = [
   },
   // 諾瓦雷克斯帝國 身分證產生器
   {
+    type: "url",
+    slug: "id_generator",
     name: "諾瓦雷克斯帝國 身分證產生器",
     opengraphImageUrl:
       "https://github.com/510208/id_generator/raw/main/docs/assets/example_id.png",
@@ -149,6 +206,8 @@ export const PROJECTS: Project[] = [
   },
   // MSICAO MRZ Generator
   {
+    type: "url",
+    slug: "msicao-mrz-gen",
     name: "MSICAO MRZ Generator",
     opengraphImageUrl:
       "https://github.com/510208/msicao-mrz-gen/raw/main/images/screenshot.png",
@@ -166,6 +225,8 @@ export const PROJECTS: Project[] = [
   },
   // CAPTool
   {
+    type: "url",
+    slug: "cap-tool",
     name: "CAPTool",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/c7b6c01fb747e6086940b9d425f373caab57803769c569c6869ab25874280802/510208/cap-tool",
@@ -189,6 +250,8 @@ export const PROJECTS: Project[] = [
   },
   // MinePlayer
   {
+    type: "url",
+    slug: "mineplayer",
     name: "MinePlayer",
     opengraphImageUrl:
       "https://github.com/user-attachments/assets/505aa5a8-f301-4a03-8dd3-1f086dd769fe",
@@ -208,6 +271,8 @@ export const PROJECTS: Project[] = [
   },
   // Nether
   {
+    type: "url",
+    slug: "nether",
     name: "Nether",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/11e1e62e396b2fa0b3cb5f006e1fda57584df261f7779515823eee1b088a2ceb/510208/nether",
@@ -227,6 +292,8 @@ export const PROJECTS: Project[] = [
   },
   // mpTranslate
   {
+    type: "url",
+    slug: "mptranslate",
     name: "mpTranslate",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/45f28e8fbe0ad3e6181a84f3313e0ba3c9402ed2980cdc30d48f948f0453af7e/510208/mpTranslate",
@@ -244,6 +311,8 @@ export const PROJECTS: Project[] = [
   },
   // SamHacker's Command GUI
   {
+    type: "url",
+    slug: "samhacker-s-command-gui",
     name: "SamHacker's Command GUI",
     opengraphImageUrl:
       "https://cdn-alt.modrinth.com/data/EiO1CcZN/images/2d154226fe25c33ab0556035cffc280c1a8c5869.png",
@@ -263,6 +332,8 @@ export const PROJECTS: Project[] = [
   },
   // SafeCheck
   {
+    type: "url",
+    slug: "safecheck",
     name: "SafeCheck",
     opengraphImageUrl: "/assets/projects_og/safecheck.webp",
     description:
@@ -280,6 +351,8 @@ export const PROJECTS: Project[] = [
   },
   // SafeCheck WP
   {
+    type: "url",
+    slug: "safecheck-wp",
     name: "SafeCheck WP",
     opengraphImageUrl:
       "https://ps.w.org/external-link-modifier-easy/assets/banner-1544x500.png?rev=2989080",
@@ -293,6 +366,8 @@ export const PROJECTS: Project[] = [
   },
   // Custom New Tab
   {
+    type: "url",
+    slug: "custom-new-tab",
     name: "custom new tab",
     opengraphImageUrl:
       "https://samhacker.xyz/_astro/samhacker_custom-browser-homepage_1.CNqCZQbq_ZTo6pg.webp",
@@ -310,6 +385,8 @@ export const PROJECTS: Project[] = [
   },
   // sRickroll
   {
+    type: "url",
+    slug: "srickroll",
     name: "sRickroll",
     opengraphImageUrl: "/assets/projects_og/srickroll.webp",
     description: "訪客只要到了你的網站，就會直接被瑞克搖！",
@@ -324,6 +401,8 @@ export const PROJECTS: Project[] = [
   },
   // Ooen Col Select
   {
+    type: "url",
+    slug: "ooencolselect",
     name: "Ooen Col Select",
     opengraphImageUrl:
       "https://github.com/510208/OoenColSelect/raw/master/OoenColSelect-logo/default.png",
@@ -337,6 +416,8 @@ export const PROJECTS: Project[] = [
   },
   // Random Num Selector
   {
+    type: "url",
+    slug: "random-num",
     name: "隨機選號器",
     opengraphImageUrl: "/assets/projects_og/pgbnumselector.webp",
     description:
@@ -354,6 +435,8 @@ export const PROJECTS: Project[] = [
   },
   // Random Password Generator
   {
+    type: "url",
+    slug: "pwd-generator",
     name: "隨機密碼產生器",
     opengraphImageUrl: "/assets/projects_og/pgbpasswordgen.webp",
     description:
@@ -371,6 +454,8 @@ export const PROJECTS: Project[] = [
   },
   // 2048
   {
+    type: "url",
+    slug: "2048-python",
     name: "2048",
     opengraphImageUrl:
       "https://opengraph.githubassets.com/1cf95a6c3b020af119c7f5e5aa41ec0e5a806261ec567ff51adb1125609ee402/510208/2048-python",
