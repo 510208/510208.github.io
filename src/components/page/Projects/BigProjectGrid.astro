@@ -1,4 +1,8 @@
 ---
+import { PROJECTS } from "@shProjects";
+const lighttp = PROJECTS.find((project) => project.slug === "lighttp")!;
+const blog = PROJECTS.find((project) => project.slug === "sh-blog-next")!;
+
 import BigProjectCard from "@/components/page/Projects/BigProjectCard.astro";
 
 import LHLogo from "@/assets/pages/projects/logos/lighttp.svg";
@@ -25,10 +29,10 @@ const shbnConfig = {
 <div class="flex flex-col justify-between gap-4 lg:h-85 lg:flex-row">
   <BigProjectCard
     id="sh-card-lighttp-bg"
-    title="LigHTTP"
-    description="LigHTTP是一款開源的HTTP請求工具，旨在是成為Postman的輕量平替。希望可以提供極為簡單且高效的HTTP請求體驗。"
+    title={lighttp.name}
+    description={lighttp.description ?? ""}
     descriptionColorClass="text-sky-100/90"
-    link="https://github.com/510208/lighttp"
+    project={lighttp}
     bgImg={LHBg}
     config={lighttpConfig}
   >
@@ -37,10 +41,10 @@ const shbnConfig = {
 
   <BigProjectCard
     id="sh-card-shbn-bg"
-    title="SHBlog Next"
-    description="SHBlog Next是一個基於Astro的個人部落格框架，希望能提供一整套簡單、個性化、快速且開箱即用的個人開發者部落格解決方案。"
+    title={blog.name}
+    description={blog.description ?? ""}
     descriptionColorClass="text-emerald-100/90"
-    link="https://sh-blog-next.vercel.app/"
+    project={blog}
     bgImg={SHBNBg}
     config={shbnConfig}
   >

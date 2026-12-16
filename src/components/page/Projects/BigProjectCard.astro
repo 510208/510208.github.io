@@ -1,4 +1,6 @@
 ---
+import type { Project } from "@/types/shsite.projects";
+import { projectLink } from "@/lib/projects/links";
 import Card from "@/components/ui/astro/card/Card.astro";
 import { Image } from "astro:assets";
 
@@ -14,21 +16,25 @@ interface Props {
   title: string;
   description: string;
   descriptionColorClass: string;
-  link: string;
+  project: Project;
   bgImg: ImageMetadata;
   config: Config;
 }
 
-const { id, title, description, descriptionColorClass, link, bgImg, config } =
-  Astro.props;
+const {
+  id,
+  title,
+  description,
+  descriptionColorClass,
+  project,
+  bgImg,
+  config,
+} = Astro.props;
 ---
 
 <a
-  href={link}
-  target="_blank"
-  rel="noopener noreferrer"
-  title={`前往 ${title} 專案頁面（另開新視窗）`}
-  aria-label={`前往 ${title} 專案頁面（另開新視窗）`}
+  {...projectLink(project)}
+  aria-label={projectLink(project).title}
   class="sh-project-card sh-big-card block w-full rounded-xl text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:w-1/2"
   data-config={JSON.stringify(config)}
 >

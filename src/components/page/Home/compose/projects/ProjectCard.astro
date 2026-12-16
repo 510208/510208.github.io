@@ -1,4 +1,5 @@
 ---
+import { projectLink } from "@/lib/projects/links";
 import Card from "@/components/ui/astro/card/Card.astro";
 import Badge from "@/components/ui/astro/badge/Badge.astro";
 import type { Project } from "@/types/shsite.projects";
@@ -37,11 +38,8 @@ const isDimmed = project.status === "eol" || project.status === "archived";
 ---
 
 <a
-  href={project.html_url}
-  target="_blank"
-  rel="noopener noreferrer"
-  title={`前往 ${project.name} 專案頁面（另開新視窗）`}
-  aria-label={`前往 ${project.name} 專案頁面（另開新視窗）`}
+  {...projectLink(project)}
+  aria-label={projectLink(project).title}
   class={`group block w-full text-inherit no-underline ${className}`}
   data-status={project.status ?? "on-going"}
   data-name={project.name.toLowerCase()}

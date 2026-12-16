@@ -1,4 +1,11 @@
 ---
+import { PROJECTS } from "@shProjects";
+const cfbot = PROJECTS.find((project) => project.slug === "cfbot")!;
+const mineplayer = PROJECTS.find((project) => project.slug === "mineplayer")!;
+const homepage = PROJECTS.find(
+  (project) => project.slug === "browser-homepage",
+)!;
+
 import PageLayout from "@/layouts/PageLayout.astro";
 import BigProjectGrid from "@/components/page/Projects/BigProjectGrid.astro";
 import Button from "@/components/ui/astro/button/Button.astro";
@@ -26,26 +33,26 @@ import { FolderBookmark } from "@lucide/astro";
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       <SmallProjectCard
-        title="CFBot"
-        description="這是一款開源的Discord Bot框架，同時也內建許多實用的功能，讓你可以輕鬆地在Discord上創建自己的機器人。"
+        title={cfbot.name}
+        description={cfbot.description ?? ""}
         projectLogo={CfBotLogo}
         backgroundImage={CfBotBg}
-        link="https://github.com/510208/cfbot/"
+        project={cfbot}
       />
 
       <SmallProjectCard
-        title="MinePlayer"
-        description="一個簡單的Python庫，讓你可以輕鬆地在Python中取得Minecraft玩家的資訊，並且提供了一些實用的功能，例如獲取玩家的UUID等。"
+        title={mineplayer.name}
+        description={mineplayer.description ?? ""}
         projectLogo={MPLogo}
         backgroundImage={MPBg}
-        link="https://github.com/510208/mineplayer/"
+        project={mineplayer}
       />
 
       <SmallProjectCard
-        title="browser-homepage"
-        description="一個簡單的瀏覽器首頁，基於React與Next.js開發，提供天氣預報、快速連結、時間與每日一句等功能，並具備一定程度的自訂性。"
+        title={homepage.name}
+        description={homepage.description ?? ""}
         backgroundImage={BrowserHomepageBg}
-        link="https://github.com/510208/browser-homepage/"
+        project={homepage}
       />
     </div>
 
