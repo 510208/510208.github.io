@@ -78,8 +78,13 @@ export default function ProjectGallery({
 
   useEffect(() => {
     if (imageState !== "running") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setPreviousIndex(null), reduced ? 0 : 360);
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const timer = window.setTimeout(
+      () => setPreviousIndex(null),
+      reduced ? 0 : 360,
+    );
     return () => window.clearTimeout(timer);
   }, [imageState, index]);
 
@@ -179,7 +184,9 @@ export default function ProjectGallery({
     event.preventDefault();
     select(next);
     if ((event.target as HTMLElement).closest(".project-gallery-thumb"))
-      thumbs.current[(next + images.length) % images.length]?.focus({ preventScroll: true });
+      thumbs.current[(next + images.length) % images.length]?.focus({
+        preventScroll: true,
+      });
   };
   const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     swiped.current = false;
@@ -209,7 +216,11 @@ export default function ProjectGallery({
     failed.has(image.src) ? (
       <div className="project-gallery-unavailable" role="status">
         <p>{t.unavailable}</p>
-        <a href={image.originalSrc ?? image.src} target="_blank" rel="noopener noreferrer">
+        <a
+          href={image.originalSrc ?? image.src}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {t.openOriginal}
         </a>
       </div>
@@ -221,7 +232,11 @@ export default function ProjectGallery({
         }
         src={image.src}
         srcSet={large ? undefined : image.srcSet}
-        sizes={large ? undefined : "(min-width: 1920px) 1824px, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"}
+        sizes={
+          large
+            ? undefined
+            : "(min-width: 1920px) 1824px, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)"
+        }
         width={image.width}
         height={image.height}
         alt={image.alt}
@@ -393,29 +408,53 @@ export default function ProjectGallery({
             {index + 1} / {images.length}
           </span>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon" aria-label="縮小圖片" disabled={zoom.scale <= 1 || closing} onClick={() => zoom.change(-0.5)}>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="縮小圖片"
+              disabled={zoom.scale <= 1 || closing}
+              onClick={() => zoom.change(-0.5)}
+            >
               <ZoomOut aria-hidden="true" />
             </Button>
-            <span className="min-w-12 text-center text-sm tabular-nums" role="status" aria-label="縮放比例">{Math.round(zoom.scale * 100)}%</span>
-            <Button variant="outline" size="icon" aria-label="放大圖片" disabled={zoom.scale >= 4 || closing} onClick={() => zoom.change(0.5)}>
+            <span
+              className="min-w-12 text-center text-sm tabular-nums"
+              role="status"
+              aria-label="縮放比例"
+            >
+              {Math.round(zoom.scale * 100)}%
+            </span>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="放大圖片"
+              disabled={zoom.scale >= 4 || closing}
+              onClick={() => zoom.change(0.5)}
+            >
               <ZoomIn aria-hidden="true" />
             </Button>
-            <Button variant="outline" size="icon" aria-label="重設圖片縮放" disabled={zoom.scale === 1 || closing} onClick={zoom.reset}>
+            <Button
+              variant="outline"
+              size="icon"
+              aria-label="重設圖片縮放"
+              disabled={zoom.scale === 1 || closing}
+              onClick={zoom.reset}
+            >
               <RotateCcw aria-hidden="true" />
             </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="project-gallery-close"
-            aria-label={t.closeViewer}
-            onClick={closeViewer}
-            onPointerUp={(event) => {
-              if (event.pointerType === "touch") closeViewer();
-            }}
-          >
-            <X aria-hidden="true" />
-          </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="project-gallery-close"
+              aria-label={t.closeViewer}
+              onClick={closeViewer}
+              onPointerUp={(event) => {
+                if (event.pointerType === "touch") closeViewer();
+              }}
+            >
+              <X aria-hidden="true" />
+            </Button>
           </div>
         </div>
         <div className="project-gallery-lightbox-stage">
@@ -442,7 +481,12 @@ export default function ProjectGallery({
               zoom.change(event.deltaY < 0 ? 0.25 : -0.25);
             }}
           >
-            <div className="project-gallery-zoom" style={{ transform: `translate(${zoom.offset.x}px, ${zoom.offset.y}px) scale(${zoom.scale})` }}>
+            <div
+              className="project-gallery-zoom"
+              style={{
+                transform: `translate(${zoom.offset.x}px, ${zoom.offset.y}px) scale(${zoom.scale})`,
+              }}
+            >
               {expanded && renderImage(true)}
               {expanded && renderPreviousImage(true)}
             </div>

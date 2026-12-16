@@ -1,0 +1,216 @@
+@reference "../../../styles/global.css";
+
+.project-gallery {
+  @apply relative w-full;
+}
+.project-gallery-stage {
+  @apply relative overflow-hidden rounded-2xl bg-stone-900;
+  aspect-ratio: 2 / 1;
+}
+.project-gallery-slide,
+.project-gallery-open {
+  @apply relative block h-full w-full border-0 bg-transparent p-0;
+  touch-action: pan-y pinch-zoom;
+}
+.project-gallery-open:hover {
+  @apply bg-transparent;
+}
+.project-gallery-image,
+.project-gallery-full-image {
+  @apply block h-full w-full object-contain;
+}
+.project-gallery-outgoing {
+  @apply pointer-events-none absolute inset-0;
+}
+/* 動畫只套用圖片層，縮放與拖曳使用外層，避免 transform 互相覆蓋。 */
+.project-gallery {
+  --gallery-enter: 12%;
+  --gallery-exit: -12%;
+}
+.project-gallery[data-direction="prev"] {
+  --gallery-enter: -12%;
+  --gallery-exit: 12%;
+}
+.project-gallery[data-image-state="loading"]
+  :is(.project-gallery-image, .project-gallery-full-image):not(
+    .project-gallery-outgoing
+  ) {
+  opacity: 0;
+}
+.project-gallery[data-image-state="running"]
+  :is(.project-gallery-image, .project-gallery-full-image):not(
+    .project-gallery-outgoing
+  ) {
+  animation: project-image-in 350ms ease-out both;
+}
+.project-gallery[data-image-state="running"] .project-gallery-outgoing {
+  animation: project-image-out 350ms ease-out both;
+}
+.project-gallery-controls {
+  @apply absolute bottom-2 left-2 flex max-w-3/4 items-center gap-2;
+}
+.project-gallery-controls .project-gallery-next {
+  @apply order-3;
+}
+.project-gallery-dots {
+  @apply flex min-w-0 items-center overflow-x-auto rounded-full bg-stone-900/90 px-1;
+}
+.project-gallery-thumb {
+  @apply flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-stone-50;
+}
+.project-gallery-thumb span {
+  @apply size-2 rounded-full bg-stone-500;
+}
+.project-gallery-thumb[aria-pressed="true"] span {
+  @apply bg-stone-50;
+}
+.project-gallery-expand {
+  @apply absolute right-2 bottom-2;
+}
+.project-gallery-count {
+  @apply sr-only;
+}
+.project-gallery-lightbox {
+  @apply fixed inset-0 m-auto h-dvh max-h-dvh w-screen max-w-none border-0 bg-stone-950 p-4 text-stone-50 md:p-8;
+}
+.project-gallery-lightbox[open] {
+  @apply flex flex-col gap-4;
+}
+.project-gallery-lightbox::backdrop {
+  @apply bg-stone-950/90;
+}
+.project-gallery-lightbox-toolbar {
+  @apply flex shrink-0 items-center justify-between;
+}
+.project-gallery-lightbox-stage {
+  @apply relative min-h-0 flex-1 overflow-hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.project-gallery-lightbox-stage .project-gallery-arrow {
+  @apply absolute top-1/2 -translate-y-1/2;
+}
+.project-gallery-lightbox-stage .project-gallery-prev {
+  @apply left-0;
+}
+.project-gallery-lightbox-stage .project-gallery-next {
+  @apply right-0;
+}
+.project-gallery-lightbox-caption {
+  @apply max-h-24 shrink-0 overflow-auto text-center text-sm text-stone-300;
+}
+.project-gallery-unavailable {
+  @apply flex h-full flex-col items-center justify-center gap-3 px-12 text-center text-sm text-stone-300;
+}
+.project-gallery-unavailable a {
+  @apply underline underline-offset-4;
+}
+
+.project-gallery-viewport,
+.project-gallery-zoom {
+  @apply relative h-full w-full;
+}
+.project-gallery-viewport {
+  @apply overflow-hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.project-gallery-viewport[data-zoomed="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+.project-gallery-viewport[data-dragging="true"] {
+  cursor: grabbing;
+}
+.project-gallery-zoom {
+  transition: transform 200ms ease-out;
+}
+.project-gallery-viewport[data-dragging="true"] .project-gallery-zoom {
+  transition: none;
+}
+.project-gallery-lightbox[open] {
+  animation: project-viewer-in 240ms ease-out both;
+}
+.project-gallery-lightbox[open]::backdrop {
+  animation: project-backdrop-in 240ms ease-out both;
+}
+.project-gallery-lightbox[data-closing="true"] {
+  animation: project-viewer-out 200ms ease-in both;
+  pointer-events: none;
+}
+.project-gallery-lightbox[data-closing="true"]::backdrop {
+  animation: project-backdrop-out 200ms ease-in both;
+}
+.project-gallery :is(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+.project-gallery button:not(.project-gallery-open) {
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease,
+    scale 150ms ease;
+}
+.project-gallery button:not(.project-gallery-open):active:not(:disabled) {
+  scale: 0.92;
+}
+@keyframes project-image-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--gallery-enter));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes project-image-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--gallery-exit));
+  }
+}
+@keyframes project-viewer-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes project-viewer-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes project-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes project-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery *,
+  .project-gallery-lightbox[open]::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+  .project-gallery[data-image-state="running"] .project-gallery-outgoing {
+    opacity: 0;
+  }
+}

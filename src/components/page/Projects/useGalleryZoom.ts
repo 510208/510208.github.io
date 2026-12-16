@@ -9,7 +9,11 @@ export function useGalleryZoom() {
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState<Point>(origin);
   const [dragging, setDragging] = useState(false);
-  const drag = useRef<{ pointerId: number; start: Point; offset: Point } | null>(null);
+  const drag = useRef<{
+    pointerId: number;
+    start: Point;
+    offset: Point;
+  } | null>(null);
 
   const reset = () => {
     setScale(1);
@@ -45,16 +49,33 @@ export function useGalleryZoom() {
     if (!gesture || gesture.pointerId !== event.pointerId || !element) return;
     // 依 object-contain 後的實際圖片大小限制拖曳，避免把圖片完全拖出視窗。
     const image = element.querySelector("img");
-    const ratio = image?.naturalWidth && image.naturalHeight
-      ? Math.min(element.clientWidth / image.naturalWidth, element.clientHeight / image.naturalHeight)
-      : 1;
-    const imageWidth = image?.naturalWidth ? image.naturalWidth * ratio : element.clientWidth;
-    const imageHeight = image?.naturalHeight ? image.naturalHeight * ratio : element.clientHeight;
+    const ratio =
+      image?.naturalWidth && image.naturalHeight
+        ? Math.min(
+            element.clientWidth / image.naturalWidth,
+            element.clientHeight / image.naturalHeight,
+          )
+        : 1;
+    const imageWidth = image?.naturalWidth
+      ? image.naturalWidth * ratio
+      : element.clientWidth;
+    const imageHeight = image?.naturalHeight
+      ? image.naturalHeight * ratio
+      : element.clientHeight;
     const limitX = Math.max(0, (imageWidth * scale - element.clientWidth) / 2);
-    const limitY = Math.max(0, (imageHeight * scale - element.clientHeight) / 2);
+    const limitY = Math.max(
+      0,
+      (imageHeight * scale - element.clientHeight) / 2,
+    );
     setOffset({
-      x: Math.max(-limitX, Math.min(limitX, gesture.offset.x + event.clientX - gesture.start.x)),
-      y: Math.max(-limitY, Math.min(limitY, gesture.offset.y + event.clientY - gesture.start.y)),
+      x: Math.max(
+        -limitX,
+        Math.min(limitX, gesture.offset.x + event.clientX - gesture.start.x),
+      ),
+      y: Math.max(
+        -limitY,
+        Math.min(limitY, gesture.offset.y + event.clientY - gesture.start.y),
+      ),
     });
   };
 
@@ -67,5 +88,16 @@ export function useGalleryZoom() {
     setDragging(false);
   };
 
-  return { viewport, scale, offset, dragging, change, reset, toggle: () => scale === 1 ? change(1) : reset(), onPointerDown, onPointerMove, onPointerUp };
+  return {
+    viewport,
+    scale,
+    offset,
+    dragging,
+    change,
+    reset,
+    toggle: () => (scale === 1 ? change(1) : reset()),
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+  };
 }
