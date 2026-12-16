@@ -72,7 +72,8 @@ export default function ProjectGallery({
   const multiple = images.length > 1;
   const imageState = !previousImage
     ? "idle"
-    : loaded.has(image?.src) || failed.has(image?.src)
+    : loaded.has(`${expanded ? "full" : "preview"}:${image?.src}`) ||
+        failed.has(image?.src)
       ? "running"
       : "loading";
 
@@ -243,7 +244,11 @@ export default function ProjectGallery({
         decoding="async"
         fetchPriority={large ? undefined : "high"}
         draggable={false}
-        onLoad={() => setLoaded((previous) => new Set(previous).add(image.src))}
+        onLoad={() =>
+          setLoaded((previous) =>
+            new Set(previous).add(`${large ? "full" : "preview"}:${image.src}`),
+          )
+        }
         onDoubleClick={large ? zoom.toggle : undefined}
         onError={() =>
           setFailed((previous) => new Set(previous).add(image.src))
@@ -257,6 +262,10 @@ export default function ProjectGallery({
         key={`previous-${index}-${previousImage.src}`}
         className={`${large ? "project-gallery-full-image" : "project-gallery-image"} project-gallery-outgoing`}
         src={previousImage.src}
+        srcSet={large ? undefined : previousImage.srcSet}
+        sizes={large ? undefined : "100vw"}
+        width={previousImage.width}
+        height={previousImage.height}
         alt=""
         aria-hidden="true"
         draggable={false}
