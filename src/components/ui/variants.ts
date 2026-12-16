@@ -63,7 +63,7 @@ export const badgeVariants = cva(
         link: "border-transparent text-stone-300 underline underline-offset-4",
       },
       size: {
-        default: "min-h-5 px-2 py-0.5 text-[10px] leading-3 [&_svg]:size-3.5 has-[>svg]:pl-0.5",
+        default: "min-h-6 px-2 py-0.5 text-xs leading-3 [&_svg]:size-3.5 has-[>svg]:pl-0.5",
         lg: "min-h-7 px-6 py-[3px] text-sm leading-5 [&_svg]:size-5",
       },
     },

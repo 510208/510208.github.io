@@ -20,7 +20,7 @@ import {
   Vuedotjs,
 } from 'simple-icons-astro';
 
-import LigHttpCover from "@/assets/pages/projects/lighttp/cover.png";
+import LigHttpCover from "@/assets/pages/projects/intropage/lighttp/cover.png";
 
 import SiMcreator from "@/assets/pages/projects/extend_lang_icon/mcreator.webp";
 import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     slug: "lighttp",
     name: "LigHTTP",
     description:
-      "LigHTTP 是一款開源的 HTTP 請求工具，希望成為 Postman 的輕量替代方案，提供簡單且高效的 HTTP 請求體驗。",
+      "LigHTTP是一款開源的HTTP請求工具，目的是成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。",
     html_url: "https://github.com/510208/lighttp",
     opengraphImageUrl: LigHttpCover.src,
     images: [
