@@ -1,0 +1,97 @@
+---
+import { cn } from "@/lib/utils";
+import { tooltipStyles, hoverCardStyles } from "../floating-styles";
+
+interface Props {
+  kind: "tooltip" | "hover-card";
+  id?: string;
+  triggerId?: string;
+  class?: string;
+  contentClass?: string;
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
+  sideOffset?: number;
+  openDelay?: number;
+  closeDelay?: number;
+  arrow?: boolean;
+  label?: string;
+}
+
+const {
+  kind,
+  triggerId,
+  id = `floating-${crypto.randomUUID()}`,
+  class: className,
+  contentClass,
+  side = kind === "tooltip" ? "top" : "bottom",
+  align = "center",
+  sideOffset = 8,
+  openDelay = kind === "tooltip" ? 0 : 700,
+  closeDelay = kind === "tooltip" ? 150 : 300,
+  arrow = false,
+  label,
+} = Astro.props;
+const media = Astro.slots.has("media");
+const ContentTag = kind === "tooltip" ? "span" : "div";
+---
+
+<native-floating
+  class={cn(triggerId ? "contents" : "inline-flex", className)}
+  data-kind={kind}
+  data-trigger-id={triggerId}
+  data-side={side}
+  data-align={align}
+  data-offset={sideOffset}
+  data-open-delay={openDelay}
+  data-close-delay={closeDelay}
+>
+  {
+    !triggerId && (
+      <span data-floating-trigger class="contents">
+        <slot name="trigger" />
+      </span>
+    )
+  }
+  <ContentTag
+    id={id}
+    data-floating-content
+    data-side={side}
+    hidden
+    role={kind === "tooltip" ? "tooltip" : "region"}
+    aria-label={kind === "hover-card" ? label : undefined}
+    class={cn(
+      kind === "tooltip" ? tooltipStyles : hoverCardStyles,
+      "fixed m-0",
+      media && "p-0",
+      contentClass,
+    )}
+  >
+    {
+      media ? (
+        <>
+          <div class="overflow-hidden rounded-t-2xl [&>img]:block [&>img]:w-full [&>img]:object-cover">
+            <slot name="media" />
+          </div>
+          <div class="px-5 pt-3 pb-4">
+            <slot />
+          </div>
+        </>
+      ) : (
+        <slot />
+      )
+    }
+    {
+      arrow && (
+        <span
+          data-floating-arrow
+          aria-hidden="true"
+          class="pointer-events-none absolute size-1.5 rotate-45 bg-stone-900"
+        />
+      )
+    }
+  </ContentTag>
+</native-floating>
+
+<script>
+  import "@/scripts/ui/native-floating";
+</script>

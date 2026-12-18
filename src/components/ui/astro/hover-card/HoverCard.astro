@@ -1,0 +1,11 @@
+---
+import type { ComponentProps } from "astro/types";
+import Floating from "../Floating.astro";
+type Props = Omit<ComponentProps<typeof Floating>, "kind">;
+---
+
+<Floating {...Astro.props} kind="hover-card">
+  <slot name="trigger" slot="trigger" />
+  {Astro.slots.has("media") && <slot name="media" slot="media" />}
+  <slot />
+</Floating>

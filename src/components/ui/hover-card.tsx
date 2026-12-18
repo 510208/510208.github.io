@@ -1,42 +1,99 @@
-import * as React from "react"
-import * as HoverCardPrimitive from "@radix-ui/react-hover-card"
+import * as React from "react";
+import { HoverCard as Primitive } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { hoverCardStyles, floatingArrowStyles } from "./floating-styles";
+import { useFloatingPresence } from "./use-floating-presence";
 
-import { cn } from "@/lib/utils"
+const OpenContext = React.createContext(false);
 
 function HoverCard({
+  open: controlled,
+  defaultOpen = false,
+  onOpenChange,
+  children,
   ...props
-}: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
-  return <HoverCardPrimitive.Root data-slot="hover-card" {...props} />
+}: React.ComponentProps<typeof Primitive.Root>) {
+  const [internal, setInternal] = React.useState(defaultOpen);
+  const open = controlled ?? internal;
+  const change = (value: boolean) => {
+    if (controlled === undefined) setInternal(value);
+    onOpenChange?.(value);
+  };
+  return (
+    <OpenContext.Provider value={open}>
+      <Primitive.Root {...props} open={open} onOpenChange={change}>
+        {children}
+      </Primitive.Root>
+    </OpenContext.Provider>
+  );
 }
 
-function HoverCardTrigger({
-  ...props
-}: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {
-  return (
-    <HoverCardPrimitive.Trigger data-slot="hover-card-trigger" {...props} />
-  )
+function HoverCardTrigger(
+  props: React.ComponentProps<typeof Primitive.Trigger>,
+) {
+  return <Primitive.Trigger data-slot="hover-card-trigger" {...props} />;
 }
+
+type ContentProps = Omit<
+  React.ComponentProps<typeof Primitive.Content>,
+  "forceMount"
+> & {
+  arrow?: boolean;
+  media?: React.ReactNode;
+};
 
 function HoverCardContent({
   className,
-  align = "center",
-  sideOffset = 4,
+  children,
+  arrow = false,
+  sideOffset = 8,
+  ref: forwardedRef,
+  style,
+  media,
   ...props
-}: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
+}: ContentProps) {
+  const open = React.useContext(OpenContext);
+  const { ref, visible } = useFloatingPresence(open, forwardedRef);
+  if (!visible) return null;
+
   return (
-    <HoverCardPrimitive.Portal data-slot="hover-card-portal">
-      <HoverCardPrimitive.Content
-        data-slot="hover-card-content"
-        align={align}
-        sideOffset={sideOffset}
-        className={cn(
-          "bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-64 origin-(--radix-hover-card-content-transform-origin) rounded-md border p-4 shadow-md outline-hidden",
-          className
-        )}
+    <Primitive.Portal forceMount>
+      <Primitive.Content
         {...props}
-      />
-    </HoverCardPrimitive.Portal>
-  )
+        forceMount
+        ref={ref}
+        data-slot="hover-card-content"
+        sideOffset={sideOffset}
+        aria-hidden={open ? undefined : true}
+        inert={!open ? true : undefined}
+        className={cn(hoverCardStyles, media && "p-0", className)}
+        style={{
+          ...style,
+          pointerEvents: open ? style?.pointerEvents : "none",
+          maxWidth: "calc(100vw - 1rem)",
+          transformOrigin: "var(--radix-hover-card-content-transform-origin)",
+        }}
+      >
+        {media ? (
+          <>
+            <div className="overflow-hidden rounded-t-2xl [&>img]:block [&>img]:w-full [&>img]:object-cover">
+              {media}
+            </div>
+            <div className="px-5 pt-3 pb-4">{children}</div>
+          </>
+        ) : (
+          children
+        )}
+        {arrow && (
+          <Primitive.Arrow
+            width={8}
+            height={4}
+            className={floatingArrowStyles}
+          />
+        )}
+      </Primitive.Content>
+    </Primitive.Portal>
+  );
 }
 
-export { HoverCard, HoverCardTrigger, HoverCardContent }
+export { HoverCard, HoverCardTrigger, HoverCardContent };

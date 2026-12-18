@@ -1,59 +1,102 @@
-import * as React from "react"
-import * as TooltipPrimitive from "@radix-ui/react-tooltip"
+import * as React from "react";
+import { Tooltip as Primitive } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { tooltipStyles, floatingArrowStyles } from "./floating-styles";
+import { useFloatingPresence } from "./use-floating-presence";
 
-import { cn } from "@/lib/utils"
+const OpenContext = React.createContext(false);
+const ProviderContext = React.createContext(false);
 
 function TooltipProvider({
   delayDuration = 0,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+}: React.ComponentProps<typeof Primitive.Provider>) {
   return (
-    <TooltipPrimitive.Provider
-      data-slot="tooltip-provider"
-      delayDuration={delayDuration}
-      {...props}
-    />
-  )
+    <ProviderContext.Provider value={true}>
+      <Primitive.Provider delayDuration={delayDuration} {...props} />
+    </ProviderContext.Provider>
+  );
 }
 
 function Tooltip({
+  open: controlled,
+  defaultOpen = false,
+  onOpenChange,
+  children,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+}: React.ComponentProps<typeof Primitive.Root>) {
+  const hasProvider = React.useContext(ProviderContext);
+  const [internal, setInternal] = React.useState(defaultOpen);
+  const open = controlled ?? internal;
+  const change = (value: boolean) => {
+    if (controlled === undefined) setInternal(value);
+    onOpenChange?.(value);
+  };
+  const root = (
+    <Primitive.Root {...props} open={open} onOpenChange={change}>
+      {children}
+    </Primitive.Root>
+  );
   return (
-    <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
-    </TooltipProvider>
-  )
+    <OpenContext.Provider value={open}>
+      {hasProvider ? root : <TooltipProvider>{root}</TooltipProvider>}
+    </OpenContext.Provider>
+  );
 }
 
-function TooltipTrigger({
-  ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+function TooltipTrigger(props: React.ComponentProps<typeof Primitive.Trigger>) {
+  return <Primitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
+
+type ContentProps = Omit<
+  React.ComponentProps<typeof Primitive.Content>,
+  "forceMount"
+> & {
+  arrow?: boolean;
+};
 
 function TooltipContent({
   className,
-  sideOffset = 0,
   children,
+  arrow = false,
+  sideOffset = 8,
+  ref: forwardedRef,
+  style,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+}: ContentProps) {
+  const open = React.useContext(OpenContext);
+  const { ref, visible } = useFloatingPresence(open, forwardedRef);
+  if (!visible) return null;
+
   return (
-    <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content
+    <Primitive.Portal forceMount>
+      <Primitive.Content
+        {...props}
+        forceMount
+        ref={ref}
         data-slot="tooltip-content"
         sideOffset={sideOffset}
-        className={cn(
-          "bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-3 py-1.5 text-xs text-balance",
-          className
-        )}
-        {...props}
+        aria-hidden={open ? undefined : true}
+        inert={!open ? true : undefined}
+        className={cn(tooltipStyles, className)}
+        style={{
+          ...style,
+          pointerEvents: open ? style?.pointerEvents : "none",
+          maxWidth: "calc(100vw - 1rem)",
+          transformOrigin: "var(--radix-tooltip-content-transform-origin)",
+        }}
       >
         {children}
-        <TooltipPrimitive.Arrow className="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]" />
-      </TooltipPrimitive.Content>
-    </TooltipPrimitive.Portal>
-  )
+        {arrow && (
+          <Primitive.Arrow
+            width={8}
+            height={4}
+            className={floatingArrowStyles}
+          />
+        )}
+      </Primitive.Content>
+    </Primitive.Portal>
+  );
 }
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };
