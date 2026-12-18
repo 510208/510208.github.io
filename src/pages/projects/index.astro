@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import { PROJECTS } from "@shProjects";
 const cfbot = PROJECTS.find((project) => project.slug === "cfbot")!;
 const mineplayer = PROJECTS.find((project) => project.slug === "mineplayer")!;
@@ -59,14 +60,17 @@ import { FolderBookmark } from "@lucide/astro";
     <div class="flex flex-col items-center gap-4">
       <p class="text-center text-sm text-gray-400">
         這裡展示的專案只是我眾多專案中的一部分，如果你對我的其他專案感興趣，歡迎前往
-        <a
-          href="https://github.com/510208"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="我的GitHub頁面（另開新視窗）"
-          aria-label="我的GitHub頁面（另開新視窗）"
-          class="text-blue-500 hover:underline">我的GitHub頁面</a
-        >
+        <Tooltip>
+          <a
+            slot="trigger"
+            href="https://github.com/510208"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="我的GitHub頁面（另開新視窗）"
+            class="text-blue-500 hover:underline">我的GitHub頁面</a
+          >
+          我的GitHub頁面（另開新視窗）
+        </Tooltip>
         查看更多內容！
       </p>
 

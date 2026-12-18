@@ -1,5 +1,6 @@
 ---
 import IconButton from "@/components/ui/astro/button/IconButton.astro";
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import { ArrowUp } from "@lucide/astro";
 ---
 
@@ -12,16 +13,19 @@ import { ArrowUp } from "@lucide/astro";
   >
     BACK TO TOP
   </span> -->
-  <IconButton
-    id="to-top-button"
-    data-tooltip="回到頁面頂端"
-    href="#page-top"
-    variant="outline"
-    size="lg"
-    aria-label="回到頁面頂端"
-  >
-    <ArrowUp aria-hidden="true" />
-  </IconButton>
+  <Tooltip side="left" sideOffset={12} contentClass="z-70">
+    <IconButton
+      slot="trigger"
+      id="to-top-button"
+      href="#page-top"
+      variant="outline"
+      size="lg"
+      aria-label="回到頁面頂端"
+    >
+      <ArrowUp aria-hidden="true" />
+    </IconButton>
+    回到頁面頂端
+  </Tooltip>
 </div>
 
 <script>

@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import Button from "@/components/ui/astro/button/Button.astro";
 import IconButton from "@/components/ui/astro/button/IconButton.astro";
 
@@ -26,15 +27,18 @@ import { Newspaper, Undo2 } from "@lucide/astro";
     </p>
     <div class="flex gap-4">
       <Button href="/" size="lg"><Undo2 />返回首頁</Button>
-      <IconButton
-        variant="outline"
-        size="lg"
-        href="https://blog.samhacker.xyz"
-        title="前往 SamHacker 部落格"
-        aria-label="前往 SamHacker 部落格"
-      >
-        <Newspaper />
-      </IconButton>
+      <Tooltip>
+        <IconButton
+          slot="trigger"
+          variant="outline"
+          size="lg"
+          href="https://blog.samhacker.xyz"
+          aria-label="前往 SamHacker 部落格"
+        >
+          <Newspaper />
+        </IconButton>
+        前往 SamHacker 部落格
+      </Tooltip>
     </div>
   </div>
 </Layout>

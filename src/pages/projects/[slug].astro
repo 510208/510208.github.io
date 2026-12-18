@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import type { GetStaticPaths } from "astro";
 import { PROJECTS } from "@shProjects";
 import type { InternalProject } from "@/types/shsite.projects";
@@ -92,21 +93,25 @@ const ogImage = images[0]?.src ?? "/assets/website_og/projects_og.png";
                   project.language.map((language) => {
                     const Icon = language.icon;
                     return (
-                      <span
-                        title={language.name}
-                        class="inline-flex items-center"
-                      >
-                        {typeof Icon === "string" ? (
-                          <img
-                            src={Icon}
-                            alt=""
-                            class="size-5 object-contain"
-                          />
-                        ) : (
-                          <Icon size={20} aria-hidden="true" />
-                        )}
-                        <span class="sr-only">{language.name}</span>
-                      </span>
+                      <Tooltip>
+                        <span
+                          slot="trigger"
+                          tabindex="0"
+                          class="inline-flex items-center"
+                        >
+                          {typeof Icon === "string" ? (
+                            <img
+                              src={Icon}
+                              alt=""
+                              class="size-5 object-contain"
+                            />
+                          ) : (
+                            <Icon size={20} aria-hidden="true" />
+                          )}
+                          <span class="sr-only">{language.name}</span>
+                        </span>
+                        {language.name}
+                      </Tooltip>
                     );
                   })
                 }

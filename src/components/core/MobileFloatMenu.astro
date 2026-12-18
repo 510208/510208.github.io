@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import { mobileLinks, isCurrentPage } from "@/lib/navigation/links";
 import IconButton from "@/components/ui/astro/button/IconButton.astro";
 import { LayoutTemplate, Undo2 } from "@lucide/astro";
@@ -21,7 +22,7 @@ const { current } = Astro.props;
       class="flex size-[50px] cursor-pointer list-none items-center justify-center rounded-full border border-stone-800 bg-stone-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-50 [&::-webkit-details-marker]:hidden"
       aria-label="展開網站導覽"
       aria-controls="mobile-navigation-links"
-      data-tooltip="網站導覽"
+      id="mobile-navigation-trigger"
     >
       <LayoutTemplate
         class="group-open/navigation:hidden"
@@ -34,6 +35,14 @@ const { current } = Astro.props;
         aria-hidden="true"
       />
     </summary>
+    <Tooltip
+      triggerId="mobile-navigation-trigger"
+      side="left"
+      sideOffset={12}
+      contentClass="z-70"
+    >
+      網站導覽
+    </Tooltip>
     <nav
       class="absolute right-0 bottom-[124px] -mr-1.5 flex max-h-[calc(100dvh-220px)] origin-bottom [scrollbar-width:thin] flex-col items-center gap-3 overflow-y-auto rounded-[28px] bg-stone-900/95 p-1.5 max-height-too-small:max-h-[calc(100dvh-152px)] [&_a[aria-current=page]]:bg-stone-700"
       id="mobile-navigation-links"
@@ -41,18 +50,21 @@ const { current } = Astro.props;
     >
       {
         mobileLinks.map((link) => (
-          <IconButton
-            href={link.href}
-            variant="ghost"
-            size="lg"
-            aria-label={`${link.title}（${link.alt}）`}
-            data-tooltip={link.alt}
-            aria-current={
-              isCurrentPage(current, link.href) ? "page" : undefined
-            }
-          >
-            <link.icon aria-hidden="true" size={24} />
-          </IconButton>
+          <Tooltip side="left" sideOffset={12} contentClass="z-70">
+            <IconButton
+              slot="trigger"
+              href={link.href}
+              variant="ghost"
+              size="lg"
+              aria-label={`${link.title}（${link.alt}）`}
+              aria-current={
+                isCurrentPage(current, link.href) ? "page" : undefined
+              }
+            >
+              <link.icon aria-hidden="true" size={24} />
+            </IconButton>
+            {link.alt}
+          </Tooltip>
         ))
       }
     </nav>
@@ -62,5 +74,4 @@ const { current } = Astro.props;
 
 <script>
   import "@/scripts/navigation/mobile-navigation";
-  import "@/scripts/navigation/tooltips";
 </script>

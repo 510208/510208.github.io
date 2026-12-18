@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import config from "@shConfig";
 import { Image } from "astro:assets";
 import backgroundImage from "@/assets/core/footer_bg.png";
@@ -73,9 +74,12 @@ const year = new Date().getFullYear();
         >
           {
             config.socialLinks.map((link) => (
-              <a href={link.href} aria-label={link.title} title={link.title}>
-                <link.icon size={22} aria-hidden="true" />
-              </a>
+              <Tooltip>
+                <a slot="trigger" href={link.href} aria-label={link.title}>
+                  <link.icon size={22} aria-hidden="true" />
+                </a>
+                {link.title}
+              </Tooltip>
             ))
           }
         </div>
