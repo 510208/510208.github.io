@@ -17,7 +17,7 @@ const optimizedImage = await getImage({ src: CharacterImage, width: 540 });
 
 <section
   id="sh-hero-section"
-  class="hero-section relative h-svh overflow-hidden rounded-b-3xl rounded-bl-3xl bg-white/7"
+  class="hero-section relative h-svh overflow-hidden bg-white/7"
 >
   <div class="relative flex h-full w-full items-center justify-center">
     <!-- 背景互動元件 -->
@@ -151,6 +151,12 @@ const optimizedImage = await getImage({ src: CharacterImage, width: 540 });
 </section>
 
 <style>
+  .hero-section {
+    --hero-corner-progress: 0;
+    border-bottom-left-radius: calc(var(--radius-3xl) * var(--hero-corner-progress));
+    border-bottom-right-radius: calc(var(--radius-3xl) * var(--hero-corner-progress));
+  }
+
   #sh-hero-mainframe {
     background: #000;
     background: linear-gradient(
@@ -174,6 +180,35 @@ const optimizedImage = await getImage({ src: CharacterImage, width: 540 });
   let titleSplitInstance: any = null;
   let quoteSplitInstance: any = null;
   let isInitialized = false;
+  let cornerTween: gsap.core.Tween | undefined;
+
+  function cleanupHeroCorners() {
+    cornerTween?.scrollTrigger?.kill();
+    cornerTween?.kill();
+    cornerTween = undefined;
+  }
+
+  function setupHeroCorners() {
+    cleanupHeroCorners();
+    const hero = document.getElementById("sh-hero-section");
+    if (!hero) return;
+
+    // 圓角獨立於進場動畫，捲動前段逐漸恢復原本的 3xl，回頂端時還原直角。
+    cornerTween = gsap.fromTo(
+      hero,
+      { "--hero-corner-progress": 0 },
+      {
+        "--hero-corner-progress": 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "top -30%",
+          scrub: true,
+        },
+      },
+    );
+  }
 
   // 初始化函式
   function initHeroAnimations() {
@@ -328,6 +363,7 @@ const optimizedImage = await getImage({ src: CharacterImage, width: 540 });
 
   // 排程邏輯
   function setupTrigger() {
+    setupHeroCorners();
     initHeroAnimations();
 
     const hasOverlay = document.querySelector(".welcome-animation");
@@ -362,4 +398,5 @@ const optimizedImage = await getImage({ src: CharacterImage, width: 540 });
   }
 
   document.addEventListener("astro:page-load", resetState);
+  document.addEventListener("astro:before-swap", cleanupHeroCorners);
 </script>
