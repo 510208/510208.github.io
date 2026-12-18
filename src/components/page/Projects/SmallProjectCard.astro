@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import type { Project } from "@/types/shsite.projects";
 import { projectLink } from "@/lib/projects/links";
 import Card from "@/components/ui/astro/card/Card.astro";
@@ -20,30 +21,33 @@ const {
 }: Props = Astro.props;
 ---
 
-<a
-  {...projectLink(project)}
-  aria-label={projectLink(project).title}
-  class="sh-project-card sh-small-card block h-full rounded-xl text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
->
-  <Card
-    class="relative flex h-full min-h-[280px] w-full cursor-pointer justify-end overflow-hidden bg-[#272728]/60 p-0 backdrop-blur-xs"
+<Tooltip class="contents">
+  <a
+    slot="trigger"
+    {...projectLink(project)}
+    class="sh-project-card sh-small-card block h-full rounded-xl text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
   >
-    <div class="sh-small-bg-img absolute -right-14 -bottom-10">
-      {BackgroundImage && <BackgroundImage class="z-0 object-cover" />}
-    </div>
-
-    <div
-      class="sh-other-card z-10 flex min-h-[120px] w-full flex-col gap-2.5 px-6 pt-[14px] pb-[30px]"
+    <Card
+      class="relative flex h-full min-h-[280px] w-full cursor-pointer justify-end overflow-hidden bg-[#272728]/60 p-0 backdrop-blur-xs"
     >
-      {ProjectLogo && <ProjectLogo class="h-8.5" />}
-      <h2 class="text-xl font-bold">{title}</h2>
+      <div class="sh-small-bg-img absolute -right-14 -bottom-10">
+        {BackgroundImage && <BackgroundImage class="z-0 object-cover" />}
+      </div>
 
-      <p class="text-sm text-gray-400">
-        {description}
-      </p>
-    </div>
-  </Card>
-</a>
+      <div
+        class="sh-other-card z-10 flex min-h-[120px] w-full flex-col gap-2.5 px-6 pt-[14px] pb-[30px]"
+      >
+        {ProjectLogo && <ProjectLogo class="h-8.5" />}
+        <h2 class="text-xl font-bold">{title}</h2>
+
+        <p class="text-sm text-gray-400">
+          {description}
+        </p>
+      </div>
+    </Card>
+  </a>
+  {projectLink(project)["aria-label"]}
+</Tooltip>
 
 <style>
   .sh-other-card {

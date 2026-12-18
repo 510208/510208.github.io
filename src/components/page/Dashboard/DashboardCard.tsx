@@ -1,3 +1,8 @@
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
 import { useState, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -81,42 +86,46 @@ function DashboardCard({
   const linkAccessibleText = `查看${item.title}數據統計（另開新視窗）`;
 
   return (
-    <a
-      ref={containerRef}
-      href={item.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={linkAccessibleText}
-      aria-label={linkAccessibleText}
-    >
-      <Card
-        className="group overflow-hidden px-5 py-4 transition-transform duration-200 hover:-translate-y-2"
-        style={{
-          background: `radial-gradient(at bottom right, ${hexToRgba(item.color.primary, 0.3)} 0%, rgba(255,255,255,0.1) 30%)`,
-        }}
-      >
-        <p className="text-center font-mono text-3xl font-bold text-white">
-          {displayValue}
-        </p>
-
-        <div className="absolute bottom-0 left-0 h-1 w-0 bg-stone-500/50 transition-all duration-200 group-hover:w-full"></div>
-
-        <div className="mt-4 flex items-center justify-center gap-1 tracking-widest">
-          <item.image
-            className="mr-2 size-6 rotate-0 transition-transform group-hover:-rotate-12"
-            color={item.color.primary}
-          />
-          <h2
-            className="font text-xl text-white"
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <a
+          ref={containerRef}
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={linkAccessibleText}
+        >
+          <Card
+            className="group overflow-hidden px-5 py-4 transition-transform duration-200 hover:-translate-y-2"
             style={{
-              color: item.color.primary,
+              background: `radial-gradient(at bottom right, ${hexToRgba(item.color.primary, 0.3)} 0%, rgba(255,255,255,0.1) 30%)`,
             }}
           >
-            {item.title}
-          </h2>
-        </div>
-      </Card>
-    </a>
+            <p className="text-center font-mono text-3xl font-bold text-white">
+              {displayValue}
+            </p>
+
+            <div className="absolute bottom-0 left-0 h-1 w-0 bg-stone-500/50 transition-all duration-200 group-hover:w-full"></div>
+
+            <div className="mt-4 flex items-center justify-center gap-1 tracking-widest">
+              <item.image
+                className="mr-2 size-6 rotate-0 transition-transform group-hover:-rotate-12"
+                color={item.color.primary}
+              />
+              <h2
+                className="font text-xl text-white"
+                style={{
+                  color: item.color.primary,
+                }}
+              >
+                {item.title}
+              </h2>
+            </div>
+          </Card>
+        </a>
+      </TooltipTrigger>
+      <TooltipContent>{linkAccessibleText}</TooltipContent>
+    </Tooltip>
   );
 }
 

@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 interface Props {
   href: string;
   title: string;
@@ -7,42 +8,45 @@ interface Props {
 const { href, title } = Astro.props;
 ---
 
-<a
-  href={href}
-  target="_blank"
-  rel="noopener noreferrer"
-  title={`${title}（另開新視窗）`}
-  aria-label={`${title}（另開新視窗）`}
-  class="relative z-10 flex items-center justify-center rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
->
-  <div
-    class="group relative flex aspect-square w-full items-center justify-center"
+<Tooltip class="contents">
+  <a
+    slot="trigger"
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${title}（另開新視窗）`}
+    class="relative z-10 flex items-center justify-center rounded focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
   >
-    <!-- 四角圓點裝飾 -->
     <div
-      class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
-      data-corner="top-left"
+      class="group relative flex aspect-square w-full items-center justify-center"
     >
-    </div>
-    <div
-      class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
-      data-corner="top-right"
-    >
-    </div>
-    <div
-      class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
-      data-corner="bottom-left"
-    >
-    </div>
-    <div
-      class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
-      data-corner="bottom-right"
-    >
-    </div>
+      <!-- 四角圓點裝飾 -->
+      <div
+        class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
+        data-corner="top-left"
+      >
+      </div>
+      <div
+        class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
+        data-corner="top-right"
+      >
+      </div>
+      <div
+        class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
+        data-corner="bottom-left"
+      >
+      </div>
+      <div
+        class="sh-corner-dot absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-stone-600 opacity-50"
+        data-corner="bottom-right"
+      >
+      </div>
 
-    <slot />
-  </div>
-</a>
+      <slot />
+    </div>
+  </a>
+  {`${title}（另開新視窗）`}
+</Tooltip>
 
 <script>
   import { gsap } from "gsap";

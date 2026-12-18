@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import {
@@ -56,18 +62,22 @@ const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
             {game.platform.join(", ")}
           </p>
           <p className="mt-2 text-sm">{game.description}</p>
-          <a
-            href={game.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`${game.name} - 遊戲資訊（另開新視窗）`}
-            aria-label={`關於 ${game.name} 這款遊戲的資訊（另開新視窗）`}
-            className="mt-4 inline-block text-sm text-blue-500 hover:underline focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
-          >
-            關於這款遊戲
-            <ExternalLink className="ml-1 inline-block size-3" />
-            <span className="sr-only">（另開新視窗）</span>
-          </a>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={game.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`關於 ${game.name} 這款遊戲的資訊（另開新視窗）`}
+                className="mt-4 inline-block text-sm text-blue-500 hover:underline focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
+              >
+                關於這款遊戲
+                <ExternalLink className="ml-1 inline-block size-3" />
+                <span className="sr-only">（另開新視窗）</span>
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>{`${game.name} - 遊戲資訊（另開新視窗）`}</TooltipContent>
+          </Tooltip>
         </div>
       </HoverCardContent>
     </HoverCard>

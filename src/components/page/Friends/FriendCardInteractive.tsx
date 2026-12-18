@@ -64,7 +64,6 @@ export function UserLinks({ name, links }: LinksProps) {
                       href={link.to}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={`${name}的${link.label}（另開新視窗）`}
                       aria-label={`${name}的${link.label}（另開新視窗）`}
                     >
                       <Icon className="size-4" />
@@ -72,7 +71,7 @@ export function UserLinks({ name, links }: LinksProps) {
                   </IconButton>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{link.label}</p>
+                  <p>{`${name}的${link.label}（另開新視窗）`}</p>
                 </TooltipContent>
               </Tooltip>
             );

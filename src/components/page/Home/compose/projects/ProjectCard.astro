@@ -1,4 +1,5 @@
 ---
+import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import { projectLink } from "@/lib/projects/links";
 import Card from "@/components/ui/astro/card/Card.astro";
 import Badge from "@/components/ui/astro/badge/Badge.astro";
@@ -37,143 +38,150 @@ const languages = project.language;
 const isDimmed = project.status === "eol" || project.status === "archived";
 ---
 
-<a
-  {...projectLink(project)}
-  aria-label={projectLink(project).title}
-  class={`group block w-full text-inherit no-underline ${className}`}
-  data-status={project.status ?? "on-going"}
-  data-name={project.name.toLowerCase()}
-  data-description={project.description?.toLowerCase() ?? ""}
->
-  <Card
-    class="group min-h-[400px] overflow-hidden px-0 py-0 pb-4 transition-colors duration-300"
-    style={{ opacity: isDimmed ? "0.6" : "1" }}
+<Tooltip class="contents">
+  <a
+    slot="trigger"
+    {...projectLink(project)}
+    class={`group block w-full text-inherit no-underline ${className}`}
+    data-status={project.status ?? "on-going"}
+    data-name={project.name.toLowerCase()}
+    data-description={project.description?.toLowerCase() ?? ""}
   >
-    {/* 背景模糊圖 */}
-    <div
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-stone-800"
+    <Card
+      class="group min-h-[400px] overflow-hidden px-0 py-0 pb-4 transition-colors duration-300"
+      style={{ opacity: isDimmed ? "0.6" : "1" }}
     >
-      <img
-        src={project.opengraphImageUrl}
-        alt={project.name}
-        class="h-full w-full scale-125 object-cover opacity-10 blur-lg transition-all duration-300 group-hover:blur-[2px]"
-      />
-    </div>
-
-    {/* 裝飾用右下角圖片 */}
-    {
-      showImage && (
-        <div class="pointer-events-none absolute -right-5 -bottom-0 z-0 origin-top-right -rotate-6 overflow-hidden rounded-xl bg-gray-300 shadow-lg transition-all duration-300 ease-in-out group-hover:-rotate-2">
-          <img
-            src={project.opengraphImageUrl}
-            alt={`${project.name} 的縮圖`}
-            class="block aspect-[2/1] h-40 max-w-none scale-110 object-cover brightness-70"
-          />
-        </div>
-      )
-    }
-
-    <div class="p-2">
+      {/* 背景模糊圖 */}
       <div
-        class="relative z-10 flex flex-col space-y-1.5 bg-transparent px-4 pt-4 pb-2"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-stone-800"
       >
-        {/* 開發狀態標籤 */}
-        {
-          showStatus && (
-            <div class="mb-2">
-              <DevelopmentStatusBadge status={project.status} />
-            </div>
-          )
-        }
+        <img
+          src={project.opengraphImageUrl}
+          alt={project.name}
+          class="h-full w-full scale-125 object-cover opacity-10 blur-lg transition-all duration-300 group-hover:blur-[2px]"
+        />
+      </div>
 
-        {/* 標題 */}
-        {
-          showName && (
-            <h3 class="flex items-center space-x-2 text-xl leading-none font-bold tracking-tight text-white">
-              <span>{project.name}</span>
-              <SquareArrowOutUpRight
-                class="opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                size={18}
-              />
-            </h3>
-          )
-        }
+      {/* 裝飾用右下角圖片 */}
+      {
+        showImage && (
+          <div class="pointer-events-none absolute -right-5 -bottom-0 z-0 origin-top-right -rotate-6 overflow-hidden rounded-xl bg-gray-300 shadow-lg transition-all duration-300 ease-in-out group-hover:-rotate-2">
+            <img
+              src={project.opengraphImageUrl}
+              alt={`${project.name} 的縮圖`}
+              class="block aspect-[2/1] h-40 max-w-none scale-110 object-cover brightness-70"
+            />
+          </div>
+        )
+      }
 
-        <div class="text-sm text-gray-400">
-          <div class="my-2 flex min-h-[80px] flex-col gap-2">
-            {/* 所使用的程式語言 */}
-            {
-              showLanguage && (
-                <div class="flex items-center gap-1 align-middle">
-                  <Code size={16} />
-                  <span>
-                    {languages ? (
-                      <div class="flex items-center gap-2">
-                        {(Array.isArray(languages)
-                          ? languages
-                          : [languages]
-                        ).map((lang) => {
-                          const CustomIcon = lang.icon;
+      <div class="p-2">
+        <div
+          class="relative z-10 flex flex-col space-y-1.5 bg-transparent px-4 pt-4 pb-2"
+        >
+          {/* 開發狀態標籤 */}
+          {
+            showStatus && (
+              <div class="mb-2">
+                <DevelopmentStatusBadge status={project.status} />
+              </div>
+            )
+          }
 
-                          return (
-                            <div
-                              class="flex items-center gap-1"
-                              title={lang.name}
-                            >
-                              {typeof lang.icon === "string" ? (
-                                <div class="size-4">
-                                  <img
-                                    src={lang.icon}
-                                    alt={`${lang.name} 的圖示`}
-                                    class="h-4 w-4 object-contain"
-                                  />
+          {/* 標題 */}
+          {
+            showName && (
+              <h3 class="flex items-center space-x-2 text-xl leading-none font-bold tracking-tight text-white">
+                <span>{project.name}</span>
+                <SquareArrowOutUpRight
+                  class="opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  size={18}
+                />
+              </h3>
+            )
+          }
+
+          <div class="text-sm text-gray-400">
+            <div class="my-2 flex min-h-[80px] flex-col gap-2">
+              {/* 所使用的程式語言 */}
+              {
+                showLanguage && (
+                  <div class="flex items-center gap-1 align-middle">
+                    <Code size={16} />
+                    <span>
+                      {languages ? (
+                        <div class="flex items-center gap-2">
+                          {(Array.isArray(languages)
+                            ? languages
+                            : [languages]
+                          ).map((lang) => {
+                            const CustomIcon = lang.icon;
+
+                            return (
+                              <Tooltip>
+                                <div
+                                  slot="trigger"
+                                  class="flex items-center gap-1"
+                                  aria-label={lang.name}
+                                >
+                                  {typeof lang.icon === "string" ? (
+                                    <div class="size-4">
+                                      <img
+                                        src={lang.icon}
+                                        alt={`${lang.name} 的圖示`}
+                                        class="h-4 w-4 object-contain"
+                                      />
+                                    </div>
+                                  ) : CustomIcon ? (
+                                    <div class="size-4">
+                                      <CustomIcon size={16} />
+                                    </div>
+                                  ) : (
+                                    <span class="text-xs text-gray-400">
+                                      {lang.name}
+                                    </span>
+                                  )}
                                 </div>
-                              ) : CustomIcon ? (
-                                <div class="size-4">
-                                  <CustomIcon size={16} />
-                                </div>
-                              ) : (
-                                <span class="text-xs text-gray-400">
-                                  {lang.name}
-                                </span>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
+                                {lang.name}
+                              </Tooltip>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <span>未知語言</span>
+                      )}
+                    </span>
+                  </div>
+                )
+              }
+
+              {/* 授權資訊 */}
+              {
+                showLicense && (
+                  <div class="flex items-center gap-1">
+                    <Scale size={16} />
+                    {project.license ? (
+                      <Badge variant="dark">{project.license}</Badge>
                     ) : (
-                      <span>未知語言</span>
+                      <Badge variant="secondary">無授權資訊</Badge>
                     )}
-                  </span>
-                </div>
-              )
-            }
+                  </div>
+                )
+              }
+            </div>
 
-            {/* 授權資訊 */}
+            {/* 描述 */}
             {
-              showLicense && (
-                <div class="flex items-center gap-1">
-                  <Scale size={16} />
-                  {project.license ? (
-                    <Badge variant="dark">{project.license}</Badge>
-                  ) : (
-                    <Badge variant="secondary">無授權資訊</Badge>
-                  )}
-                </div>
+              showDescription && (
+                <span class="mt-2 line-clamp-2 block text-sm text-muted-foreground">
+                  {project.description}
+                </span>
               )
             }
           </div>
-
-          {/* 描述 */}
-          {
-            showDescription && (
-              <span class="mt-2 line-clamp-2 block text-sm text-muted-foreground">
-                {project.description}
-              </span>
-            )
-          }
         </div>
       </div>
-    </div>
-  </Card>
-</a>
+    </Card>
+  </a>
+  {projectLink(project)["aria-label"]}
+</Tooltip>
