@@ -6,6 +6,6 @@ export function projectLink(project: Project) {
     href: external ? project.html_url : `/projects/${project.slug}`,
     target: external ? "_blank" : undefined,
     rel: external ? "noopener noreferrer" : undefined,
-    title: `前往 ${project.name} 專案頁面${external ? "（另開新視窗）" : ""}`,
+    "aria-label": `前往 ${project.name} 專案頁面${external ? "（另開新視窗）" : ""}`,
   };
 }
