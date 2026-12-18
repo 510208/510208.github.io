@@ -1,6 +1,6 @@
-LigHTTP 是一款開源的 HTTP 請求工具，希望成為 Postman 的輕量替代方案，提供簡單且高效的 HTTP 請求體驗。
+LigHTTP是一款開源的HTTP請求工具，希望成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。
 
-## 為什麼製作 LigHTTP
+## 為什麼製作LigHTTP
 
 在製作LigHTTP前我一直都是用Postman與Thunder Client測試我的API。但我發現自己其實根本用不到這麼多的功能、而且它們兩個都日漸變得癰腫，Postman甚至偷偷對我的Agent注入他們自家的MCP讓我覺得噁心，因此我覺得是時候該換一個更方便的工具了。
 

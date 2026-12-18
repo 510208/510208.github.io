@@ -18,13 +18,17 @@ import {
   Rust,
   Tauri,
   Vuedotjs,
-} from 'simple-icons-astro';
+} from "simple-icons-astro";
 
 import LigHttpCover from "@/assets/pages/projects/intropage/lighttp/cover.png";
 import LigHttpBodyEditor from "@/assets/pages/projects/intropage/lighttp/body-editor.png";
 import LigHttpCookieManager from "@/assets/pages/projects/intropage/lighttp/cookie-manager.png";
 import LigHttpNewUI from "@/assets/pages/projects/intropage/lighttp/redesigned-ui.png";
 import LigHttpTheme from "@/assets/pages/projects/intropage/lighttp/theme.png";
+
+import ShbnCover from "@/assets/pages/projects/intropage/shbn/cover.png";
+import ShbnComponents from "@/assets/pages/projects/intropage/shbn/components.png";
+import ShbnPages from "@/assets/pages/projects/intropage/shbn/pages.png";
 
 import SiMcreator from "@/assets/pages/projects/extend_lang_icon/mcreator.webp";
 import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
@@ -94,31 +98,64 @@ export const PROJECTS: Project[] = [
   },
   // SHBlog Next
   {
-    type: "url",
+    type: "internal",
     slug: "sh-blog-next",
     name: "SHBlog Next",
-    opengraphImageUrl:
-      "https://repository-images.githubusercontent.com/1107038747/b86c96ae-1a58-4df1-ac7a-3466150f338b",
     description:
       "一款簡潔輕巧、專為亞洲語系內容打造的Astro個人部落格模板，高度可客製化，適合個人部落格使用。",
     html_url: "https://github.com/510208/sh-blog-next",
+    opengraphImageUrl:
+      "https://repository-images.githubusercontent.com/1107038747/b86c96ae-1a58-4df1-ac7a-3466150f338b",
+    images: [
+      {
+        src: ShbnCover,
+        alt: "SHBlog Next的封面",
+      },
+      {
+        src: ShbnComponents,
+        alt: "網站的部分構成元件設計一覽",
+      },
+      {
+        src: ShbnPages,
+        alt: "網站各主要頁面一覽",
+      },
+    ],
+    content: "shbn.md",
     language: [
       { name: "Astro", icon: Astro },
       { name: "React", icon: React },
       { name: "NodeJS", icon: Nodedotjs },
       { name: "TypeScript", icon: Typescript },
     ],
-    topics: [
-      "astro",
-      "astro-theme",
-      "lucide-react",
-      "nodejs",
-      "open-source",
-      "react",
-      "samhacker",
-      "theme",
-    ],
     license: "MIT License",
+    status: "on-going",
+    createdAt: "2026-11-29",
+    actions: [
+      {
+        label: "範例網站",
+        href: "https://sh-blog-next.vercel.app",
+        variant: "default",
+        target: "_blank",
+      },
+      {
+        label: "原始碼",
+        href: "https://github.com/510208/sh-blog-next",
+        variant: "outline",
+        target: "_blank",
+      },
+      {
+        label: "我的部落格",
+        href: "https://blog.samhacker.xyz",
+        variant: "outline",
+        target: "_blank",
+      },
+      {
+        label: "Astro主題列表",
+        href: "https://astro.build/themes/details/shblog-next/",
+        variant: "outline",
+        target: "_blank",
+      },
+    ],
   },
   // CFBot
   {
@@ -221,7 +258,7 @@ export const PROJECTS: Project[] = [
     description:
       "一個用於生成微國家諾瓦雷克斯帝國虛構身分證的工具，支援多種格式和自訂選項。",
     html_url: "https://github.com/510208/id_generator",
-    language: [{name: "Python", icon: Python}],
+    language: [{ name: "Python", icon: Python }],
     topics: ["id-generator", "微國", "yaml"],
     license: "GNU General Public License v3.0",
     status: "archived",
