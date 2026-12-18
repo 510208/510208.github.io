@@ -116,15 +116,22 @@ class NativeFloating extends HTMLElement {
         panel.hidden = true;
       });
     };
-    document.addEventListener("native-tooltip:open", (event) => {
-      if (tooltip && (event as CustomEvent<string>).detail !== panel.id) hide();
-    }, options);
+    document.addEventListener(
+      "native-tooltip:open",
+      (event) => {
+        if (tooltip && (event as CustomEvent<string>).detail !== panel.id)
+          hide();
+      },
+      options,
+    );
     const show = () => {
       clearTimeout(timer);
       if (dismissed || open) return;
       if (tooltip) {
         // 巢狀卡片與圖示共用提示時，只顯示目前的那一個。
-        document.dispatchEvent(new CustomEvent("native-tooltip:open", { detail: panel.id }));
+        document.dispatchEvent(
+          new CustomEvent("native-tooltip:open", { detail: panel.id }),
+        );
       }
       open = true;
       panel.hidden = false;
@@ -173,9 +180,13 @@ class NativeFloating extends HTMLElement {
         },
         options,
       );
-      element.addEventListener("focusin", (event) => {
-        if (element === panel || event.target === trigger) show();
-      }, options);
+      element.addEventListener(
+        "focusin",
+        (event) => {
+          if (element === panel || event.target === trigger) show();
+        },
+        options,
+      );
       element.addEventListener(
         "focusout",
         () => {
