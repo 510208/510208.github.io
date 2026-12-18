@@ -24,7 +24,8 @@ import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
     </a>
     <div class="flex items-center gap-2">
       <div
-        class="hidden items-center gap-1 pr-4 xl:flex [&_a]:flex [&_a]:min-h-6 [&_a]:items-center [&_a]:px-4 [&_a]:text-sm [&_a]:font-medium [&_a]:uppercase [&_a]:underline-offset-4 [&_a[aria-current=page]]:underline"
+        id="sh-header-links_container"
+        class="hidden items-center gap-1 pr-4 xl:flex"
       >
         {
           navigationLinks.map((link, index) => (
@@ -76,3 +77,18 @@ import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
 <script>
   import "@/scripts/navigation/chrome-transitions";
 </script>
+
+<style>
+  @reference "@/styles/global.css";
+
+  #sh-header-links_container {
+    @apply [&_a]:relative [&_a]:flex [&_a]:min-h-6 [&_a]:items-center [&_a]:px-4 [&_a]:text-sm [&_a]:font-medium [&_a]:uppercase [&_a]:transition-colors;
+    @apply [&_a[aria-current=page]]:after:absolute [&_a[aria-current=page]]:after:-bottom-1.5 [&_a[aria-current=page]]:after:left-1/2 [&_a[aria-current=page]]:after:size-1 [&_a[aria-current=page]]:after:-translate-x-1/2 [&_a[aria-current=page]]:after:rounded-full [&_a[aria-current=page]]:after:bg-neutral-500;
+  }
+
+  .site-header nav a::after {
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+  }
+</style>
