@@ -54,7 +54,6 @@ export function formatFontSubsetReport(results, notices) {
   return [
     "",
     "字體子集化報表",
-    "壓縮比例 = (原始大小 − 處理後大小) ÷ 原始大小",
     ...notices.map((notice) => `※ ${notice}`),
     "",
     lines[0],
