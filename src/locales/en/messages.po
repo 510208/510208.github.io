@@ -364,7 +364,8 @@ msgid "最近在學習 Next.js、Vite、React、GSAP 等框架，也計畫要涉
 msgstr "Currently learning frameworks and libraries such as Next.js, Vite, React, and GSAP, with plans to explore Svelte, Vue, and more in the future."
 
 #. js-lingui-id: g9nHQ_
-#: src/components/core/LanguageSwitcher.astro:14
+#: src/components/core/LanguageSwitcher.astro:21
+#: src/components/core/LanguageSwitcher.astro:30
 msgid "切換語言"
 msgstr "Switch language"
 
@@ -1102,7 +1103,7 @@ msgid "縮放比例"
 msgstr "Scale"
 
 #. js-lingui-id: iUkS05
-#: src/components/core/LanguageSwitcher.astro:7
+#: src/components/core/LanguageSwitcher.astro:13
 msgid "繁體中文"
 msgstr "Chinese Traditional"
 

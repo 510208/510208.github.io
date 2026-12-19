@@ -102,14 +102,19 @@ export default defineConfig({
     }),
     critters(),
     mdx(),
-    fontSubsetPlugin({
-      targetClass: 'font-funny',
-      targetFontPrefix: 'ChenYuluoyan',
-    }),
-    fontSubsetPlugin({
-      targetClass: 'font-lxgw',
-      targetFontPrefix: 'LXGW Heart Serif CL',
-    }),
+    fontSubsetPlugin([
+      { targetFontPrefix: 'Noto Sans TC' },
+      { targetFontPrefix: 'Inter' },
+      {
+        targetClass: 'font-funny',
+        targetFontPrefix: 'ChenYuluoyan',
+      },
+      { targetFontPrefix: 'Maple Font' },
+      {
+        targetClass: 'font-lxgw',
+        targetFontPrefix: 'LXGW Heart Serif CL',
+      }
+    ]),
   ],
 
   vite: {

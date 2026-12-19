@@ -1,137 +1,107 @@
-import fs from "node:fs";
-import fsPromises from "node:fs/promises";
+import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as cheerio from "cheerio";
 import opentype from "opentype.js";
 import wawoff2 from "wawoff2";
+import { formatFontSubsetReport } from "./fontSubsetReport.js";
 
-function formatBytes(bytes, decimals = 2) {
-  if (bytes === 0) return "0 Bytes";
-  const k = 1024;
-  const dm = decimals < 0 ? 0 : decimals;
-  const sizes = ["Bytes", "KB", "MB", "GB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
-}
+const basicCharacters = Array.from({ length: 95 }, (_, index) =>
+  String.fromCodePoint(index + 32),
+).join("");
 
-function escapeRegExp(string) {
-  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
+async function getFiles(dir) {
+  const files = [];
+  const entries = await fs.readdir(dir, { withFileTypes: true });
 
-/**
- * 遞迴取得目錄下所有指定副檔名的檔案路徑
- */
-async function getFilesByExtension(dir, extension) {
-  let results = [];
-  try {
-    const entries = await fsPromises.readdir(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      const fullPath = path.resolve(dir, entry.name);
-      if (entry.isDirectory()) {
-        const subFiles = await getFilesByExtension(fullPath, extension);
-        results = results.concat(subFiles);
-      } else if (entry.name.endsWith(extension)) {
-        results.push(fullPath);
-      }
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await getFiles(fullPath)));
+    } else if (entry.isFile()) {
+      files.push(fullPath);
     }
-  } catch (error) {
-    // 忽略目錄不存在之情況
   }
-  return results;
+
+  return files.sort();
 }
 
-async function getFontFileNameByPrefix(distPath, targetFontPrefix) {
-  const htmlFiles = await getFilesByExtension(distPath, ".html");
-  const astroDir = path.join(distPath, "_astro");
-  const cssFiles = await getFilesByExtension(astroDir, ".css");
-  const targetFiles = [...htmlFiles, ...cssFiles];
+function addCharacters(characters, text) {
+  for (const char of text) {
+    if (char.trim() || char === " ") characters.add(char);
+  }
+}
 
-  const safePrefix = escapeRegExp(targetFontPrefix);
-  const familyRegex = new RegExp(`font-family\\s*:\\s*['"]?${safePrefix}`, "i");
-  const urlRegex = /url\((?:['"]?)(.*?)(?:['"]?)\)/i;
+function decodeScriptText(text) {
+  // 打包器可能把中文轉為 Unicode 跳脫字元，還原後才能收集動態介面的文字。
+  return text.replace(
+    /\\u\{([0-9a-f]{1,6})\}|\\u([0-9a-f]{4})|\\x([0-9a-f]{2})/gi,
+    (match, codePoint, unicode, hex) => {
+      const code = parseInt(codePoint || unicode || hex, 16);
+      return code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    },
+  );
+}
 
-  for (const filePath of targetFiles) {
-    const content = await fsPromises.readFile(filePath, "utf-8");
-    const fontFaceBlocks = content.match(/@font-face\s*\{[^}]*\}/g) || [];
+function collectFontFiles(content, targets) {
+  // 僅解析 @font-face 內的 family 與 URL，收集所有字重及語系，不在第一筆就停止。
+  const blocks = content.match(/@font-face\s*\{[^}]*\}/gi) || [];
+  for (const block of blocks) {
+    const family = block
+      .match(/font-family\s*:\s*([^;}]+)/i)?.[1]
+      .trim()
+      .replace(/^["']|["']$/g, "")
+      .toLowerCase();
+    if (!family) continue;
 
-    for (const block of fontFaceBlocks) {
-      if (familyRegex.test(block)) {
-        const urlMatch = block.match(urlRegex);
-        if (urlMatch && urlMatch[1]) {
-          const rawUrl = urlMatch[1].split("?")[0];
-          const fileName = path.basename(rawUrl);
-          if (fileName && !fileName.startsWith("local(")) {
-            return fileName;
-          }
+    for (const target of targets) {
+      if (!family.startsWith(target.targetFontPrefix.toLowerCase())) continue;
+
+      for (const match of block.matchAll(
+        /url\(\s*["']?([^\s"')]+)["']?\s*\)/gi,
+      )) {
+        const url = match[1];
+        if (
+          url.startsWith("data:") ||
+          url.includes("://") ||
+          url.startsWith("//")
+        ) {
+          continue;
         }
+        target.fileNames.add(
+          path.basename(decodeURIComponent(url.split(/[?#]/)[0])),
+        );
       }
     }
   }
-
-  return null;
 }
 
-async function generateFontSubset(text, distPath, targetFontPrefix) {
-  console.log(
-    `[Font Subsetter] 開始處理字體子集化，提取文字共 ${text.length} 個字元。`,
-  );
-
-  const fontFileName = await getFontFileNameByPrefix(
-    distPath,
-    targetFontPrefix,
-  );
-
-  if (!fontFileName) {
-    console.error(
-      `[Font Subsetter] 錯誤：找不到名稱前綴為 ${targetFontPrefix} 的 CSS/字體設定。`,
-    );
-    return;
-  }
-
-  const originalFontPath = await findFontPath(distPath, fontFileName);
-  console.log(`[Font Subsetter] 載入字體檔案：${originalFontPath}`);
-
-  let font;
-  let originalSizeBytes = 0;
-
-  try {
-    const stats = await fsPromises.stat(originalFontPath);
-    originalSizeBytes = stats.size;
-
-    let fontBuffer = fs.readFileSync(originalFontPath);
-
-    if (fontFileName.endsWith(".woff2")) {
-      fontBuffer = Buffer.from(await wawoff2.decompress(fontBuffer));
-    }
-
-    const arrayBuffer = fontBuffer.buffer.slice(
+async function generateFontSubset(text, originalFontPath, targetFontPrefix) {
+  const originalBuffer = await fs.readFile(originalFontPath);
+  const isWoff2 = originalFontPath.endsWith(".woff2");
+  const fontBuffer = isWoff2
+    ? Buffer.from(await wawoff2.decompress(originalBuffer))
+    : originalBuffer;
+  const font = opentype.parse(
+    fontBuffer.buffer.slice(
       fontBuffer.byteOffset,
       fontBuffer.byteOffset + fontBuffer.byteLength,
-    );
-    font = opentype.parse(arrayBuffer);
+    ),
+  );
 
-    if (!font || !font.glyphs) {
-      throw new Error("opentype.parse 無法解析字體資料結構。");
-    }
-  } catch (error) {
-    console.error(
-      `[Font Subsetter] 解析字體檔案失敗：${originalFontPath}`,
-      error,
-    );
-    return;
+  // 逐字查找並依字形索引去重，避免連字替換遺漏單字元，以及重複加入缺字字形。
+  const glyphIndices = new Set([0]);
+  for (const char of text) {
+    const index = font.charToGlyphIndex(char);
+    if (index) glyphIndices.add(index);
   }
-
-  // 以 Unicode 碼點去重，避免拆開罕用漢字，並保留英文單字間的空白。
-  const glyphs = [...new Set(text)].join("");
-  const notdefGlyph = font.glyphs.get(0);
-  if (notdefGlyph) {
-    notdefGlyph.name = ".notdef";
-  }
-
-  const subGlyphs = notdefGlyph
-    ? [notdefGlyph].concat(font.stringToGlyphs(glyphs))
-    : font.stringToGlyphs(glyphs);
+  const subGlyphs = [...glyphIndices].map((index) => {
+    const glyph = font.glyphs.get(index);
+    // 部分網頁字體省略字形名稱，重新輸出時需補上名稱，避免編碼器逐字警告。
+    glyph.name ||= `glyph${index}`;
+    return glyph;
+  });
+  subGlyphs[0].name = ".notdef";
 
   const postScriptName =
     font.getEnglishName("postScriptName") || targetFontPrefix;
@@ -158,91 +128,182 @@ async function generateFontSubset(text, distPath, targetFontPrefix) {
       (font.getEnglishName("copyright") || ""),
     trademark: font.getEnglishName("trademark"),
     glyphs: subGlyphs,
+    tables: { os2: { ...font.tables.os2 } },
   });
 
-  try {
-    const subsetArrayBuffer = subsetFont.toArrayBuffer();
-    let subsetBuffer = Buffer.from(subsetArrayBuffer);
-
-    if (fontFileName.endsWith(".woff2")) {
-      subsetBuffer = Buffer.from(await wawoff2.compress(subsetBuffer));
-    }
-
-    const subsetSizeBytes = subsetBuffer.length;
-    await fsPromises.writeFile(originalFontPath, subsetBuffer);
-
-    const reductionPercent = (
-      ((originalSizeBytes - subsetSizeBytes) / originalSizeBytes) *
-      100
-    ).toFixed(2);
-
-    console.log(`[Font Subsetter] 字體子集化完成！`);
-    console.log(` - 原始檔案大小：${formatBytes(originalSizeBytes)}`);
-    console.log(` - 子集化後大小：${formatBytes(subsetSizeBytes)}`);
-    console.log(` - 成功減少容量：${reductionPercent}%`);
-  } catch (error) {
-    console.error(`[Font Subsetter] 寫入子集字體檔案時發生錯誤：`, error);
+  let subsetBuffer = Buffer.from(subsetFont.toArrayBuffer());
+  if (isWoff2) {
+    subsetBuffer = Buffer.from(await wawoff2.compress(subsetBuffer));
   }
-}
 
-/**
- * 輔助函式：自動尋找字體檔案實體路徑
- */
-async function findFontPath(distPath, fontFileName) {
-  const fontInFontsDir = path.join(distPath, "_astro", "fonts", fontFileName);
-  try {
-    await fsPromises.access(fontInFontsDir);
-    return fontInFontsDir;
-  } catch {
-    return path.join(distPath, "_astro", fontFileName);
-  }
-}
-
-/**
- * Astro Font Subsetter Plugin
- * @param {Object} options - 設定選項
- * @param {string} [options.targetClass="font-funny"] - HTML 中套用目標字體的 CSS 類別名稱
- * @param {string} [options.targetFontPrefix="ChenYuluoyan"] - 目標字體名稱前綴
- */
-export default function fontSubsetPlugin(options = {}) {
-  const targetClass = options.targetClass || "font-funny";
-  const targetFontPrefix = options.targetFontPrefix || "ChenYuluoyan";
+  // 小型拉丁字體重新編碼後可能更大，此時保留原檔並以實際大小計入報表。
+  const keptOriginal = subsetBuffer.length >= originalBuffer.length;
+  if (!keptOriginal) await fs.writeFile(originalFontPath, subsetBuffer);
 
   return {
-    name: `astro-font-subsetter-${targetClass}`,
+    original: originalBuffer.length,
+    processed: keptOriginal ? originalBuffer.length : subsetBuffer.length,
+    keptOriginal,
+  };
+}
+
+/**
+ * @param {Array<{targetFontPrefix: string, targetClass?: string, extraText?: string}>} options
+ * 未指定 targetClass 時收集全站文字；extraText 可補充執行時才取得的文字。
+ */
+export default function fontSubsetPlugin(options = []) {
+  if (!Array.isArray(options)) {
+    throw new TypeError("fontSubsetPlugin 的參數必須是字體設定陣列。");
+  }
+  for (const option of options) {
+    if (
+      !option ||
+      typeof option.targetFontPrefix !== "string" ||
+      !option.targetFontPrefix.trim()
+    ) {
+      throw new TypeError("每個字體設定都必須提供 targetFontPrefix。");
+    }
+  }
+
+  return {
+    name: "astro-font-subsetter",
     hooks: {
       "astro:build:done": async ({ dir }) => {
-        const distPath = fileURLToPath(dir);
-        const htmlFiles = await getFilesByExtension(distPath, ".html");
-        const textSet = new Set();
+        if (options.length === 0) return;
 
-        for (const filePath of htmlFiles) {
-          const htmlContent = await fsPromises.readFile(filePath, "utf-8");
-          const $ = cheerio.load(htmlContent);
+        const files = await getFiles(fileURLToPath(dir));
+        const targets = options.map((option) => ({
+          ...option,
+          characters: new Set(basicCharacters + (option.extraText || "")),
+          fileNames: new Set(),
+        }));
+        const dynamicCharacters = new Set();
+        const fontPaths = new Map();
 
-          $(`.${targetClass}`).each((_, element) => {
-            const text = $(element).text();
-            for (const char of text) {
-              if (char.trim() || char === " ") {
-                textSet.add(char);
-              }
+        for (const file of files) {
+          const extension = path.extname(file);
+          if ([".woff2", ".otf", ".ttf"].includes(extension)) {
+            const name = path.basename(file);
+            if (fontPaths.has(name)) {
+              throw new Error(`字體檔名重複，無法唯一定位：${name}`);
             }
+            fontPaths.set(name, file);
+            continue;
+          }
+          if (![".html", ".css", ".js", ".mjs", ".json"].includes(extension))
+            continue;
+
+          const content = await fs.readFile(file, "utf-8");
+          if (extension === ".html" || extension === ".css") {
+            collectFontFiles(content, targets);
+          }
+          if (extension !== ".html") {
+            addCharacters(dynamicCharacters, decodeScriptText(content));
+            continue;
+          }
+
+          const $ = cheerio.load(content);
+          $("script").each((_, element) => {
+            addCharacters(
+              dynamicCharacters,
+              decodeScriptText($(element).text()),
+            );
           });
+          $("script, style").remove();
+          for (const target of targets) {
+            const elements = target.targetClass
+              ? $(`.${target.targetClass}`)
+              : $("body");
+            elements.each((_, element) => {
+              addCharacters(target.characters, $(element).text());
+            });
+            // 屬性文字也可能顯示為提示、輸入值或圖片替代文字。
+            $(
+              "[title], [alt], [placeholder], [value], astro-island[props]",
+            ).each((_, element) => {
+              for (const attribute of [
+                "title",
+                "alt",
+                "placeholder",
+                "value",
+                "props",
+              ]) {
+                addCharacters(
+                  target.characters,
+                  decodeScriptText($(element).attr(attribute) || ""),
+                );
+              }
+            });
+          }
         }
 
-        const extractedText = Array.from(textSet).join("");
-        console.log(
-          `[Font Subsetter] ${targetFontPrefix}：成功提取 ${textSet.size} 個獨特字元。`,
-        );
+        const jobs = new Map();
+        const notices = [];
+        const errors = [];
+        for (const target of targets) {
+          if (target.fileNames.size === 0) {
+            errors.push(`${target.targetFontPrefix}：找不到字體設定。`);
+          }
+          for (const name of target.fileNames) {
+            if (!jobs.has(name)) {
+              jobs.set(name, {
+                names: new Set(),
+                characters: new Set(dynamicCharacters),
+              });
+            }
+            const job = jobs.get(name);
+            job.names.add(target.targetFontPrefix);
+            // 同一實體檔案只處理一次，先合併不同設定所需的字元。
+            for (const char of target.characters) job.characters.add(char);
+          }
+        }
 
-        if (textSet.size === 0) {
-          console.warn(
-            `[Font Subsetter] 未尋得含有 .${targetClass} 的文字，跳過子集化。`,
+        const results = new Map();
+        let keptOriginalCount = 0;
+        for (const [fileName, job] of jobs) {
+          const name = [...job.names].join(" / ");
+          if (!results.has(name)) {
+            results.set(name, { name, count: 0, original: 0, processed: 0 });
+          }
+          const result = results.get(name);
+          const fontPath = fontPaths.get(fileName);
+          try {
+            if (!fontPath) throw new Error("找不到本機字體檔案或格式不支援。");
+            const sizes = await generateFontSubset(
+              [...job.characters].join(""),
+              fontPath,
+              name,
+            );
+            result.count += 1;
+            result.original += sizes.original;
+            result.processed += sizes.processed;
+            if (sizes.keptOriginal) keptOriginalCount += 1;
+          } catch (error) {
+            // 失敗的檔案仍以保留的原檔大小計算，避免總計誤報節省容量。
+            if (fontPath) {
+              const { size } = await fs.stat(fontPath);
+              result.count += 1;
+              result.original += size;
+              result.processed += size;
+            }
+            errors.push(`${name} / ${fileName}：${error.message}`);
+          }
+        }
+
+        if (keptOriginalCount > 0) {
+          notices.push(
+            `${keptOriginalCount} 個檔案重新編碼後未縮小，已保留原檔並計入總計。`,
           );
-          return;
         }
-
-        await generateFontSubset(extractedText, distPath, targetFontPrefix);
+        console.log(
+          formatFontSubsetReport(
+            [...results.values()],
+            [...notices, ...errors],
+          ),
+        );
+        if (errors.length > 0) {
+          throw new Error("字體子集化未完成，請查看上方報表。");
+        }
       },
     },
   };

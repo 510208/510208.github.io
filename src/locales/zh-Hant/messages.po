@@ -360,7 +360,8 @@ msgid "最近在學習 Next.js、Vite、React、GSAP 等框架，也計畫要涉
 msgstr "最近在學習 Next.js、Vite、React、GSAP 等框架，也計畫要涉獵 Svelte、Vue 等框架。"
 
 #. js-lingui-id: g9nHQ_
-#: src/components/core/LanguageSwitcher.astro:14
+#: src/components/core/LanguageSwitcher.astro:21
+#: src/components/core/LanguageSwitcher.astro:30
 msgid "切換語言"
 msgstr "切換語言"
 
@@ -1097,7 +1098,7 @@ msgid "縮放比例"
 msgstr "縮放比例"
 
 #. js-lingui-id: iUkS05
-#: src/components/core/LanguageSwitcher.astro:7
+#: src/components/core/LanguageSwitcher.astro:13
 msgid "繁體中文"
 msgstr "繁體中文"
 
