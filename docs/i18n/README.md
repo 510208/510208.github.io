@@ -53,13 +53,13 @@ const label = t("前往 {name} 專案頁面", { name: project.name });
 
 ## 翻譯文章
 
-文章正文不放入 PO。中文原檔維持現有位置，英文另建對應檔案：
+文章正文不放入 PO。每個語系各自使用同一層級的資料夾，資料夾名稱對應語系代碼；`src/content/` 根目錄不放文章：
 
 | 中文原文 | 英文翻譯 |
 | --- | --- |
-| `src/content/about.mdx` | `src/content/en/about.mdx` |
-| `src/content/projects/lighttp.md` | `src/content/en/projects/lighttp.md` |
-| `src/content/projects/shbn.md` | `src/content/en/projects/shbn.md` |
+| `src/content/zh-Hant/about.mdx` | `src/content/en/about.mdx` |
+| `src/content/zh-Hant/projects/lighttp.md` | `src/content/en/projects/lighttp.md` |
+| `src/content/zh-Hant/projects/shbn.md` | `src/content/en/projects/shbn.md` |
 
 英文檔存在就視為可發布譯文；未完成時先不要建立該檔，以免遮蔽原文。不存在時英文網址仍可訪問，頁面會顯示英文缺譯提示，正文標示 `lang="zh-Hant"` 並顯示原文。檔案語法錯誤會使建置失敗，不會默默回退。
 

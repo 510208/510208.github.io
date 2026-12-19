@@ -63,7 +63,7 @@ async function report() {
     "",
     "## 文章",
     "",
-    "文章不列入 PO。英文檔放在 `src/content/en/`，相對路徑與中文相同；不存在時顯示缺譯提示及原文。",
+    "文章不列入 PO。各語系使用平行資料夾：`src/content/zh-Hant/` 與 `src/content/en/`，內部相對路徑相同；缺譯時顯示提示及原文。",
     "",
   ];
   await writeFile("docs/i18n/pending.md", lines.join("\n"));

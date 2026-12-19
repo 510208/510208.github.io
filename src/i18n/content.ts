@@ -1,5 +1,5 @@
 import type { MarkdownInstance } from "astro";
-import type { Locale } from "./config";
+import { defaultLocale, type Locale } from "./config";
 
 type Document = Pick<MarkdownInstance<Record<string, unknown>>, "Content">;
 const documents = import.meta.glob<Document>("/src/content/**/*.{md,mdx}", {
@@ -7,13 +7,13 @@ const documents = import.meta.glob<Document>("/src/content/**/*.{md,mdx}", {
 });
 
 export function localizedContent(filename: string, locale: Locale) {
-  const original = documents[`/src/content/${filename}`];
-  if (!original) throw new Error(`找不到原文內容：${filename}`);
-  const translated =
-    locale === "en" ? documents[`/src/content/en/${filename}`] : undefined;
-  const contentLocale: Locale = translated ? "en" : "zh-Hant";
+  const selected = documents[`/src/content/${locale}/${filename}`];
+  const contentLocale = selected ? locale : defaultLocale;
+  const document =
+    selected ?? documents[`/src/content/${defaultLocale}/${filename}`];
+  if (!document) throw new Error(`找不到內容或回退原文：${filename}`);
   return {
-    Content: (translated ?? original).Content,
+    Content: document.Content,
     contentLocale,
     fallback: locale !== contentLocale,
   };
