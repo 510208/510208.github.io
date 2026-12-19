@@ -1,3 +1,4 @@
+import { useSiteI18n } from "@/i18n/react";
 import {
   Tooltip,
   TooltipTrigger,
@@ -51,6 +52,7 @@ function DashboardCard({
   index: number;
   hexToRgba: (hex: string, alpha: number) => string;
 }) {
+  const { t, text, locale } = useSiteI18n();
   const containerRef = useRef<HTMLAnchorElement>(null);
   const [animatedValue, setAnimatedValue] = useState(0);
 
@@ -83,7 +85,9 @@ function DashboardCard({
       : item.description;
 
   // 建立符合 HM1240404E 無障礙規範的連結提示字串
-  const linkAccessibleText = `查看${item.title}數據統計（另開新視窗）`;
+  const linkAccessibleText = t("查看{0}數據統計（另開新視窗）", {
+    0: item.title,
+  });
 
   return (
     <Tooltip>
@@ -102,7 +106,11 @@ function DashboardCard({
             }}
           >
             <p className="text-center font-mono text-3xl font-bold text-white">
-              {displayValue}
+              {item.descriptionMessage
+                ? t(item.descriptionMessage, {
+                    count: animatedValue.toLocaleString(locale),
+                  })
+                : text(displayValue)}
             </p>
 
             <div className="absolute bottom-0 left-0 h-1 w-0 bg-stone-500/50 transition-all duration-200 group-hover:w-full"></div>
@@ -118,7 +126,7 @@ function DashboardCard({
                   color: item.color.primary,
                 }}
               >
-                {item.title}
+                {text(item.title)}
               </h2>
             </div>
           </Card>

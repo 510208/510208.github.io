@@ -1,0 +1,17 @@
+---
+interface Props {
+  fallback: boolean;
+}
+const { fallback } = Astro.props;
+---
+
+{
+  fallback && (
+    <aside
+      class="mb-6 border-l-2 border-amber-400 bg-amber-950/30 px-4 py-3 text-sm leading-relaxed text-amber-100"
+      role="note"
+    >
+      這篇內容尚未提供英文翻譯，以下顯示繁體中文原文。
+    </aside>
+  )
+}

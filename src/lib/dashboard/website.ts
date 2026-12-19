@@ -84,6 +84,7 @@ function buildWebsiteFollowerCard(data: WebsiteData | null): DashboardFeature {
   return {
     title: "瀏覽次數",
     description: `${data.data.totalViews} 人`,
+    descriptionMessage: "{count} 人",
     link: `https://www.website.com/@samhacker.xyz`,
     image: Globe,
     source: "Google Analytics API",

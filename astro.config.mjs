@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
 import devtoolBreakpoints from "@/plugins/astro-devtool-breakpoints";
 import sitemap from "@astrojs/sitemap";
+import lingui from "./src/plugins/lingui.mjs";
 import critters from 'astro-critters';
 import { visualizer } from 'rollup-plugin-visualizer';
 import fontSubsetPlugin from "@/plugins/astroFontSubset";
@@ -85,10 +86,20 @@ export default defineConfig({
     incrementalBuild: true,
   },
 
+  i18n: {
+    defaultLocale: "zh-Hant",
+    locales: ["zh-Hant", "en"],
+    routing: { prefixDefaultLocale: false },
+  },
+
   integrations: [
+    lingui(),
     react(),
     devtoolBreakpoints(),
-    sitemap(),
+    sitemap({
+      i18n: { defaultLocale: "zh-Hant", locales: { "zh-Hant": "zh-Hant", en: "en" } },
+      filter: (page) => !page.endsWith("/404/") && !page.endsWith("/404"),
+    }),
     critters(),
     mdx(),
     fontSubsetPlugin({

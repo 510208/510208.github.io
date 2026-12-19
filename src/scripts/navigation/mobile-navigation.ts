@@ -1,4 +1,6 @@
 import gsap from "gsap";
+import { browserTranslator } from "@/i18n/runtime";
+const { t } = browserTranslator();
 
 function initNavigation() {
   const details =
@@ -27,7 +29,10 @@ function initNavigation() {
     transition?.kill();
     panel!.inert = !next;
     summary!.setAttribute("aria-expanded", String(next));
-    summary!.setAttribute("aria-label", next ? "收合網站導覽" : "展開網站導覽");
+    summary!.setAttribute(
+      "aria-label",
+      t(next ? "收合網站導覽" : "展開網站導覽"),
+    );
 
     if (reduced.matches) {
       details!.open = next;

@@ -27,3 +27,7 @@ pnpm-debug.log*
 .idea/
 .vscode/settings.json
 .commitsage/translations.json
+
+# Lingui 編譯產物（PO 與待翻譯清單保留在版本控制）
+src/locales/*/messages.ts
+src/i18n/generated/

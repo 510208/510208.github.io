@@ -90,6 +90,7 @@ function buildGitHubFollowerCard(data: GitHubData | null): DashboardFeature {
   return {
     title: "關注者",
     description: `${data.followers} 位`,
+    descriptionMessage: "{count} 位",
     link: `https://github.com/${data.login}`,
     image: SiGithub,
     source: "GitHub API",
@@ -112,6 +113,7 @@ function buildGitHubRepoCard(data: GitHubData | null): DashboardFeature {
   return {
     title: "GitHub 公開儲存庫",
     description: `${data.public_repos} 個儲存庫`,
+    descriptionMessage: "{count} 個儲存庫",
     link: `https://github.com/${data.login}`,
     image: SiGithub,
     source: "GitHub API",

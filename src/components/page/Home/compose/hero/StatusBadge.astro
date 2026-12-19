@@ -18,6 +18,8 @@ const { class: className } = Astro.props;
 </Badge>
 
 <script>
+  import { browserTranslator } from "@/i18n/runtime";
+  const { t } = browserTranslator();
   // 從您的 lib 導入邏輯 (Vite 會處理這部分的打包)
   import { formatDiscordStats } from "@lib/get-discord-stats";
 
@@ -47,11 +49,12 @@ const { class: className } = Astro.props;
       if (dot && text) {
         // 移除舊顏色並加上新顏色
         dot.className = `inline-block rounded-full ${statusColors[key]}`;
-        text.textContent =
-          statusLabels[key] || "怪了，這傢伙在幹嘛連我都不知道...";
+        text.textContent = t(
+          statusLabels[key] || "怪了，這傢伙在幹嘛連我都不知道...",
+        );
       }
     } catch (e) {
-      if (text) text.textContent = "暫時無法取得狀態...";
+      if (text) text.textContent = t("暫時無法取得狀態...");
     }
   }
 

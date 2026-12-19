@@ -44,6 +44,8 @@ import { Newspaper, Undo2 } from "@lucide/astro";
 </Layout>
 
 <script>
+  import { browserTranslator } from "@/i18n/runtime";
+  const { text } = browserTranslator();
   import { gsap } from "gsap";
   import { Draggable } from "gsap/Draggable";
   gsap.registerPlugin(Draggable);
@@ -157,7 +159,7 @@ import { Newspaper, Undo2 } from "@lucide/astro";
       if (sh404Description) {
         const sh404Text = document.getElementById("sh-404-text");
         if (sh404Text) {
-          sh404Text.textContent = sh404Description;
+          sh404Text.textContent = text(sh404Description);
         }
       }
 

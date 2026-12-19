@@ -1,0 +1,77 @@
+---
+import { Languages, ChevronDown } from "@lucide/astro";
+import { localeFromPath, localePath } from "@/i18n/config";
+
+const locale = localeFromPath(Astro.url.pathname);
+const languages = [
+  { locale: "zh-Hant", label: "繁體中文" },
+  { locale: "en", label: "English" },
+] as const;
+---
+
+<details class="relative" data-language-switcher>
+  <summary
+    aria-label="切換語言"
+    class="flex min-h-9 cursor-pointer list-none items-center gap-1 px-2 text-sm text-stone-200 hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-50 [&::-webkit-details-marker]:hidden"
+  >
+    <Languages class="size-5" aria-hidden="true" />
+    <span class="hidden sm:inline" translate="no"
+      >{locale === "en" ? "EN" : "中文"}</span
+    >
+    <ChevronDown class="hidden size-3 sm:block" aria-hidden="true" />
+  </summary>
+  <ul
+    class="absolute top-full right-0 mt-3 min-w-36 border border-stone-700 bg-stone-900 p-1 shadow-lg"
+  >
+    {
+      languages.map((language) => (
+        <li>
+          <a
+            href={localePath(Astro.url.pathname, language.locale)}
+            lang={language.locale}
+            hreflang={language.locale}
+            aria-current={locale === language.locale ? "true" : undefined}
+            data-locale-switch
+            translate="no"
+            class="block px-3 py-2 text-sm text-stone-200 hover:bg-stone-800 aria-current:bg-stone-800 aria-current:font-bold"
+          >
+            {language.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  const switcher = document.querySelector<HTMLDetailsElement>(
+    "[data-language-switcher]",
+  );
+  switcher?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    switcher.open = false;
+    switcher.querySelector("summary")?.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (
+      switcher &&
+      event.target instanceof Node &&
+      !switcher.contains(event.target)
+    ) {
+      switcher.open = false;
+    }
+  });
+  // query 與 hash 只在瀏覽器可得，更新連結後仍保留原生導覽行為。
+  function syncLinks() {
+    switcher
+      ?.querySelectorAll<HTMLAnchorElement>("[data-locale-switch]")
+      .forEach((link) => {
+        const url = new URL(link.href);
+        url.search = location.search;
+        url.hash = location.hash;
+        link.href = url.href;
+      });
+  }
+  syncLinks();
+  window.addEventListener("hashchange", syncLinks);
+</script>

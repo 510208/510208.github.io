@@ -94,6 +94,7 @@ function buildThreadsFollowerCard(data: ThreadsData | null): DashboardFeature {
   return {
     title: "粉絲人數",
     description: `${data.data[0].total_value.value} 位`,
+    descriptionMessage: "{count} 位",
     link: `https://www.threads.com/@samhacker.xyz`,
     image: SiThreads,
     source: "Meta Graph API",
