@@ -5,7 +5,8 @@
 @layer markdown-content, base, components, utilities;
 
 @layer markdown-content {
-  #post-content {
+  #post-content,
+  #post-content > div {
     /* #region 預設 */
     & > * {
       @apply mb-4;
