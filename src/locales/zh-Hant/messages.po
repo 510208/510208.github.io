@@ -1101,6 +1101,11 @@ msgstr "縮放比例"
 msgid "繁體中文"
 msgstr "繁體中文"
 
+#. js-lingui-id: x5WlJl
+#: src/components/common/TranslationNotice.astro:11
+msgid "翻譯錯誤"
+msgstr "翻譯錯誤"
+
 #. js-lingui-id: g21A3I
 #: src/components/core/Footer.astro:71
 #: src/components/page/Home/sections/SelfIntroSection.astro:121
@@ -1283,7 +1288,7 @@ msgid "這是我做的一些開源專案，雖然還是不大成熟，但歡迎�
 msgstr "這是我做的一些開源專案，雖然還是不大成熟，但歡迎研究一下，可以提PR或Issue更好！"
 
 #. js-lingui-id: OkVE7z
-#: src/components/common/TranslationNotice.astro:13
+#: src/components/common/TranslationNotice.astro:12
 msgid "這篇內容尚未提供英文翻譯，以下顯示繁體中文原文。"
 msgstr "這篇內容尚未提供英文翻譯，以下顯示繁體中文原文。"
 

@@ -1106,6 +1106,11 @@ msgstr "Scale"
 msgid "繁體中文"
 msgstr "Chinese Traditional"
 
+#. js-lingui-id: x5WlJl
+#: src/components/common/TranslationNotice.astro:11
+msgid "翻譯錯誤"
+msgstr "Translate Error"
+
 #. js-lingui-id: g21A3I
 #: src/components/core/Footer.astro:71
 #: src/components/page/Home/sections/SelfIntroSection.astro:121
@@ -1288,7 +1293,7 @@ msgid "這是我做的一些開源專案，雖然還是不大成熟，但歡迎�
 msgstr "These are some open source projects I have done. Although they are still immature, you are welcome to study them. It would be better to submit a PR or Issue!"
 
 #. js-lingui-id: OkVE7z
-#: src/components/common/TranslationNotice.astro:13
+#: src/components/common/TranslationNotice.astro:12
 msgid "這篇內容尚未提供英文翻譯，以下顯示繁體中文原文。"
 msgstr "This content has not been translated into English yet. The original Traditional Chinese version is shown below."
 
