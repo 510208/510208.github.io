@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import { dropdownStyles } from "../../dropdown-styles";
+type Props = HTMLAttributes<"div">;
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  {...props}
+  role="separator"
+  aria-orientation="horizontal"
+  class={cn(dropdownStyles.separator, className)}
+>
+</div>
