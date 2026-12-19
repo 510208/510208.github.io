@@ -98,3 +98,7 @@ React 的 `onSelect` 中呼叫 `event.preventDefault()` 可保持選單開啟，
 浮層支援視窗邊界調整、長內容捲動、點擊外部關閉，以及減少動態效果偏好。選單與分組應提供適當的 `aria-label` 或 `aria-labelledby`；純圖示觸發按鈕也需要可存取名稱。
 
 元件不內建文案翻譯。請由呼叫端使用專案既有 i18n 機制提供選單標籤與可存取名稱。
+
+## 觸發按鈕變體
+
+Astro 與 React 的 `DropdownTrigger` 皆支援 `variant="outline"`（預設）與 `variant="ghost"`。Ghost 平時不顯示邊框與背景，只在 hover 時顯示背景，並保留鍵盤焦點提示。變體僅影響觸發按鈕，不改變 `DropdownContent` 的外觀。

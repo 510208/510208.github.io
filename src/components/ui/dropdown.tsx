@@ -49,12 +49,17 @@ function Dropdown({
   );
 }
 
+type DropdownTriggerProps = ComponentProps<typeof Primitive.Trigger> & {
+  variant?: "outline" | "ghost";
+};
+
 function DropdownTrigger({
   className,
   asChild,
+  variant = "outline",
   ref: forwardedRef,
   ...props
-}: ComponentProps<typeof Primitive.Trigger>) {
+}: DropdownTriggerProps) {
   const context = useContext(DropdownContext);
   return (
     <Primitive.Trigger
@@ -66,7 +71,7 @@ function DropdownTrigger({
         if (forwardedRef) forwardedRef.current = element;
       }}
       className={cn(
-        !asChild && buttonVariants({ variant: "outline", shape: "rounded" }),
+        !asChild && buttonVariants({ variant, shape: "rounded" }),
         className,
       )}
       {...props}

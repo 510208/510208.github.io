@@ -23,11 +23,15 @@ const {
   ...props
 } = Astro.props;
 const Tag = href === undefined ? "button" : "a";
+// 將目的地與語系標記一起傳入，讓 i18n 能辨識指定語系的連結。
+const itemProps = {
+  ...props,
+  href: disabled ? undefined : href,
+};
 ---
 
 <Tag
-  {...props}
-  href={disabled ? undefined : href}
+  {...itemProps}
   type={Tag === "button" ? "button" : undefined}
   role="menuitem"
   tabindex="-1"

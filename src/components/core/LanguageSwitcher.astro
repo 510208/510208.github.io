@@ -1,6 +1,12 @@
 ---
 import { Languages, ChevronDown } from "@lucide/astro";
 import { localeFromPath, localePath } from "@/i18n/config";
+import {
+  Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownItem,
+} from "@/components/ui/astro/dropdown";
 
 const locale = localeFromPath(Astro.url.pathname);
 const languages = [
@@ -9,62 +15,42 @@ const languages = [
 ] as const;
 ---
 
-<details class="relative" data-language-switcher>
-  <summary
+<Dropdown data-language-switcher>
+  <DropdownTrigger
+    variant="ghost"
     aria-label="切換語言"
-    class="flex min-h-9 cursor-pointer list-none items-center gap-1 px-2 text-sm text-stone-200 hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-50 [&::-webkit-details-marker]:hidden"
+    class="min-h-9 cursor-pointer gap-1 px-2 text-sm font-normal text-stone-200"
   >
     <Languages class="size-5" aria-hidden="true" />
     <span class="hidden sm:inline" translate="no"
       >{locale === "en" ? "EN" : "中文"}</span
     >
     <ChevronDown class="hidden size-3 sm:block" aria-hidden="true" />
-  </summary>
-  <ul
-    class="absolute top-full right-0 mt-3 min-w-36 border border-stone-700 bg-stone-900 p-1 shadow-lg"
-  >
+  </DropdownTrigger>
+  <DropdownContent align="end" aria-label="切換語言">
     {
       languages.map((language) => (
-        <li>
-          <a
-            href={localePath(Astro.url.pathname, language.locale)}
-            lang={language.locale}
-            hreflang={language.locale}
-            aria-current={locale === language.locale ? "true" : undefined}
-            data-locale-switch
-            translate="no"
-            class="block px-3 py-2 text-sm text-stone-200 hover:bg-stone-800 aria-current:bg-stone-800 aria-current:font-bold"
-          >
-            {language.label}
-          </a>
-        </li>
+        <DropdownItem
+          href={localePath(Astro.url.pathname, language.locale)}
+          lang={language.locale}
+          hreflang={language.locale}
+          aria-current={locale === language.locale ? "true" : undefined}
+          data-locale-switch
+          translate="no"
+          class="aria-current:bg-stone-800 aria-current:font-bold"
+        >
+          {language.label}
+        </DropdownItem>
       ))
     }
-  </ul>
-</details>
+  </DropdownContent>
+</Dropdown>
 
 <script>
-  const switcher = document.querySelector<HTMLDetailsElement>(
-    "[data-language-switcher]",
-  );
-  switcher?.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    switcher.open = false;
-    switcher.querySelector("summary")?.focus();
-  });
-  document.addEventListener("click", (event) => {
-    if (
-      switcher &&
-      event.target instanceof Node &&
-      !switcher.contains(event.target)
-    ) {
-      switcher.open = false;
-    }
-  });
-  // query 與 hash 只在瀏覽器可得，更新連結後仍保留原生導覽行為。
+  // 浮層會移至 body，從文件尋找連結以保留網址的 query 與 hash。
   function syncLinks() {
-    switcher
-      ?.querySelectorAll<HTMLAnchorElement>("[data-locale-switch]")
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-locale-switch]")
       .forEach((link) => {
         const url = new URL(link.href);
         url.search = location.search;
