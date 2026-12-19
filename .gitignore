@@ -31,3 +31,4 @@ pnpm-debug.log*
 # Lingui 編譯產物（PO 與待翻譯清單保留在版本控制）
 src/locales/*/messages.ts
 src/i18n/generated/
+docs/i18n/pending.md
