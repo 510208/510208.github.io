@@ -1,4 +1,5 @@
 ---
+import { localeFromPath } from "@/i18n/config";
 import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import { projectLink } from "@/lib/projects/links";
 import Card from "@/components/ui/astro/card/Card.astro";
@@ -41,7 +42,7 @@ const isDimmed = project.status === "eol" || project.status === "archived";
 <Tooltip class="contents">
   <a
     slot="trigger"
-    {...projectLink(project)}
+    {...projectLink(project, localeFromPath(Astro.url.pathname))}
     class={`group block w-full text-inherit no-underline ${className}`}
     data-status={project.status ?? "on-going"}
     data-name={project.name.toLowerCase()}
@@ -183,5 +184,5 @@ const isDimmed = project.status === "eol" || project.status === "archived";
       </div>
     </Card>
   </a>
-  {projectLink(project)["aria-label"]}
+  {projectLink(project, localeFromPath(Astro.url.pathname))["aria-label"]}
 </Tooltip>

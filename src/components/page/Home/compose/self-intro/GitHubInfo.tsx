@@ -1,3 +1,4 @@
+import { useSiteI18n, withLocale } from "@/i18n/react";
 import {
   Tooltip,
   TooltipTrigger,
@@ -11,7 +12,8 @@ import { useEffect, useState } from "react";
 import { fetchGitHubData, type GitHubData } from "@lib/dashboard/github";
 import { Badge } from "@components/ui/badge";
 
-export const GitHubInfo = () => {
+const GitHubInfoContent = () => {
+  const { t } = useSiteI18n();
   const [githubData, setGitHubData] = useState<GitHubData | null>(null);
 
   useEffect(() => {
@@ -35,25 +37,29 @@ export const GitHubInfo = () => {
                 href="https://github.com/510208"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="關注 SamHacker 的 GitHub 個人頁面（另開新視窗）"
+                aria-label={t(
+                  "關注 SamHacker 的 GitHub 個人頁面（另開新視窗）",
+                )}
                 className={buttonVariants()}
               >
                 <UserPlus />
-                關注
+                {t("關注")}
                 <Badge variant={"default"} className="ml-1 bg-gray-100">
                   {githubData ? githubData.followers : "–"}
                 </Badge>
               </a>
             </TooltipTrigger>
             <TooltipContent>
-              關注 SamHacker 的 GitHub 個人頁面（另開新視窗）
+              {t("關注 SamHacker 的 GitHub 個人頁面（另開新視窗）")}
             </TooltipContent>
           </Tooltip>
         </div>
         <p className="mt-4 text-sm">
-          {githubData ? githubData.bio : "熱愛程式設計與開源的開發者。"}
+          {githubData ? githubData.bio : t("熱愛程式設計與開源的開發者。")}
         </p>
       </div>
     </>
   );
 };
+
+export const GitHubInfo = withLocale(GitHubInfoContent);

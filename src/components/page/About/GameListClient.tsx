@@ -1,4 +1,5 @@
-"use client";
+import { useSiteI18n, withLocale } from "@/i18n/react";
+("use client");
 
 import {
   Tooltip,
@@ -17,6 +18,7 @@ import type { ShsiteConfig } from "@/types/shsite.config";
 import { ExternalLink } from "lucide-react";
 
 const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
+  const { t, text } = useSiteI18n();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -61,22 +63,26 @@ const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
           <p className="text-sm text-muted-foreground">
             {game.platform.join(", ")}
           </p>
-          <p className="mt-2 text-sm">{game.description}</p>
+          <p className="mt-2 text-sm">{text(game.description)}</p>
           <Tooltip>
             <TooltipTrigger asChild>
               <a
                 href={game.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`關於 ${game.name} 這款遊戲的資訊（另開新視窗）`}
+                aria-label={t("關於 {0} 這款遊戲的資訊（另開新視窗）", {
+                  0: game.name,
+                })}
                 className="mt-4 inline-block text-sm text-blue-500 hover:underline focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:outline-none"
               >
-                關於這款遊戲
+                {t("關於這款遊戲")}
                 <ExternalLink className="ml-1 inline-block size-3" />
-                <span className="sr-only">（另開新視窗）</span>
+                <span className="sr-only">{t("（另開新視窗）")}</span>
               </a>
             </TooltipTrigger>
-            <TooltipContent>{`${game.name} - 遊戲資訊（另開新視窗）`}</TooltipContent>
+            <TooltipContent>
+              {t("{0} - 遊戲資訊（另開新視窗）", { 0: game.name })}
+            </TooltipContent>
           </Tooltip>
         </div>
       </HoverCardContent>
@@ -84,4 +90,4 @@ const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
   );
 };
 
-export default GameListClient;
+export default withLocale(GameListClient);

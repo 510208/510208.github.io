@@ -1,8 +1,9 @@
 import type { MarkdownInstance } from "astro";
 import { PROJECTS } from "@shProjects";
+import { defaultLocale } from "@/i18n/config";
 
 const documents = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
-  "/src/content/projects/*.md",
+  "/src/content/*/projects/*.md",
   { eager: true },
 );
 
@@ -34,7 +35,7 @@ for (const project of PROJECTS) {
   slugs.add(slug);
 
   if (project.type !== "internal") continue;
-  if (!documents[`/src/content/projects/${project.content}`]) {
+  if (!documents[`/src/content/${defaultLocale}/projects/${project.content}`]) {
     throw new Error(
       `[專案 ${project.name}] 找不到 Markdown：${project.content}`,
     );
@@ -53,5 +54,5 @@ for (const project of PROJECTS) {
 }
 
 export function projectDocument(filename: string) {
-  return documents[`/src/content/projects/${filename}`];
+  return documents[`/src/content/${defaultLocale}/projects/${filename}`];
 }

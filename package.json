@@ -3,12 +3,15 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "build:anls": "astro build --analyzer",
+    "dev": "node scripts/i18n/run.mjs prepare && astro dev",
+    "build": "node scripts/i18n/run.mjs prepare && astro build",
+    "build:anls": "node scripts/i18n/run.mjs prepare && astro build --analyzer",
     "preview": "astro preview",
     "astro": "astro",
-    "cn": "pnpm dlx shadcn@latest"
+    "cn": "pnpm dlx shadcn@latest",
+    "i18n:extract": "node scripts/i18n/run.mjs extract",
+    "i18n:compile": "node scripts/i18n/run.mjs compile",
+    "i18n:status": "node scripts/i18n/run.mjs status"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -21,6 +24,8 @@
     "@fontsource-variable/noto-sans-tc": "^5.2.10",
     "@gsap/react": "^2.1.2",
     "@icons-pack/react-simple-icons": "^13.13.0",
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
     "@lucide/astro": "^1.23.0",
     "@radix-ui/react-avatar": "^1.2.1",
     "@radix-ui/react-hover-card": "^1.1.18",
@@ -53,8 +58,13 @@
   },
   "packageManager": "pnpm@11.0.9+sha512.34ce82e6780233cf9cad8685029a8f81d2e06196c5a9bad98879f7424940c6817c4e4524fb7d38b8553ceed48b9758b8ebaf1abd3600c232c4c8cf7366086f38",
   "devDependencies": {
+    "@lingui/cli": "^6.13.0",
+    "@lingui/conf": "^6.13.0",
+    "@lingui/format-po": "^6.13.0",
+    "@lingui/message-utils": "^6.13.0",
     "@types/node": "^25.9.4",
     "cheerio": "^1.2.0",
+    "magic-string": "^1.5.1",
     "opentype.js": "^2.0.0",
     "prettier": "^3.9.4",
     "prettier-plugin-astro": "^0.14.1",

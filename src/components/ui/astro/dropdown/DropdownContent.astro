@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import { dropdownStyles } from "../../dropdown-styles";
+import "../../dropdown.css";
+interface Props extends HTMLAttributes<"div"> {
+  side?: "top" | "bottom" | "left" | "right";
+  align?: "start" | "center" | "end";
+  sideOffset?: number;
+}
+const {
+  class: className,
+  side = "bottom",
+  align = "start",
+  sideOffset = 8,
+  id = `dropdown-${crypto.randomUUID()}`,
+  ...props
+} = Astro.props;
+---
+
+<div
+  {...props}
+  id={id}
+  role="menu"
+  tabindex="-1"
+  hidden
+  data-dropdown-content
+  data-state="closed"
+  data-side={side}
+  data-preferred-side={side}
+  data-align={align}
+  data-offset={sideOffset}
+  class={cn("dropdown-content fixed m-0", dropdownStyles.content, className)}
+>
+  <slot />
+</div>

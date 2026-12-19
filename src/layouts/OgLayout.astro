@@ -1,4 +1,5 @@
 ---
+import { localeFromPath } from "@/i18n/config";
 const { pageName, pageDescription, pageOgImage } = Astro.props;
 
 interface Props {
@@ -8,15 +9,16 @@ interface Props {
 }
 
 const baseUrl = Astro.site;
+const locale = localeFromPath(Astro.url.pathname);
 
 const fullOgImageUrl = pageOgImage?.startsWith("/")
   ? new URL(pageOgImage, baseUrl).href
-  : new URL(pageOgImage).href;
+  : new URL(pageOgImage || "/favicon.png", baseUrl).href;
 ---
 
 <!-- Facebook Opengraph -->
-<meta property="og:url" content={baseUrl} />
-<meta property="og:locale" content="zh_TW" />
+<meta property="og:url" content={new URL(Astro.url.pathname, baseUrl)} />
+<meta property="og:locale" content={locale === "en" ? "en_US" : "zh_TW"} />
 <meta property="og:type" content="website" />
 <meta
   property="og:title"

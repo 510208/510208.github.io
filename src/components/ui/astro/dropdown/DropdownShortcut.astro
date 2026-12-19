@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import { dropdownStyles } from "../../dropdown-styles";
+type Props = HTMLAttributes<"span">;
+const { class: className, ...props } = Astro.props;
+---
+
+<span {...props} class={cn(dropdownStyles.shortcut, className)}><slot /></span>

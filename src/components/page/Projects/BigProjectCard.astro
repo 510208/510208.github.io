@@ -1,4 +1,5 @@
 ---
+import { localeFromPath } from "@/i18n/config";
 import Tooltip from "@/components/ui/astro/tooltip/Tooltip.astro";
 import type { Project } from "@/types/shsite.projects";
 import { projectLink } from "@/lib/projects/links";
@@ -36,7 +37,7 @@ const {
 <Tooltip class="contents">
   <a
     slot="trigger"
-    {...projectLink(project)}
+    {...projectLink(project, localeFromPath(Astro.url.pathname))}
     class="sh-project-card sh-big-card block w-full rounded-xl text-inherit no-underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none lg:w-1/2"
     data-config={JSON.stringify(config)}
   >
@@ -61,7 +62,7 @@ const {
       </div>
     </Card>
   </a>
-  {projectLink(project)["aria-label"]}
+  {projectLink(project, localeFromPath(Astro.url.pathname))["aria-label"]}
 </Tooltip>
 
 <script>

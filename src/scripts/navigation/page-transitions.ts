@@ -64,10 +64,13 @@ document.addEventListener("click", (event) => {
   if (leaving) return;
   leaving = true;
 
+  // 語系切換共用導覽動畫，避免另一組轉場同時修改主要內容。
+  const switchingLanguage = link.hasAttribute("data-locale-switch");
+
   gsap.to(content, {
     opacity: 0,
-    y: -8,
-    duration: 0.16,
+    y: switchingLanguage ? -12 : -8,
+    duration: switchingLanguage ? 0.2 : 0.16,
     overwrite: true,
     onComplete: () => location.assign(destination.href),
   });

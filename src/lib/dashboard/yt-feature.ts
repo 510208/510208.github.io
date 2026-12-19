@@ -66,6 +66,7 @@ function buildYouTubeCard(data: YouTubeData | null): DashboardFeature {
     title: "訂閱人數",
     description:
       `${data?.statistics.subscriberCount.toString()} 人` || "載入中...",
+    descriptionMessage: "{count} 人",
     link: "https://www.youtube.com/channel/UC6orwHdQNVzwHsA6M7HYD9g",
     image: SiYoutube,
     source: "YouTube API",

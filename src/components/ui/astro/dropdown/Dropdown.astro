@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+interface Props extends HTMLAttributes<"div"> {
+  defaultOpen?: boolean;
+}
+const { class: className, defaultOpen = false, ...props } = Astro.props;
+---
+
+<native-dropdown
+  {...props}
+  class={cn("inline-flex", className)}
+  data-default-open={defaultOpen}
+>
+  <slot />
+</native-dropdown>
+
+<script>
+  import "@/scripts/ui/native-dropdown";
+</script>

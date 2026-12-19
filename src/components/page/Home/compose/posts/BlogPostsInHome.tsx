@@ -1,4 +1,5 @@
-"use client";
+import { useSiteI18n, withLocale } from "@/i18n/react";
+("use client");
 
 import BlogCard from "@components/page/Home/compose/posts/BlogCard";
 import { useState, useEffect, useRef } from "react";
@@ -15,7 +16,8 @@ interface BlogPost {
   tags?: string[];
 }
 
-export const BlogPosts = () => {
+const BlogPostsContent = () => {
+  const { t, text } = useSiteI18n();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +50,7 @@ export const BlogPosts = () => {
 
         // 解析並排序文章
         const parsedPosts = items.map((item) => {
-          const title = item.querySelector("title")?.textContent || "無標題";
+          const title = item.querySelector("title")?.textContent || t("無標題");
           const link = item.querySelector("link")?.textContent || "";
           const description =
             item.querySelector("description")?.textContent ||
@@ -91,7 +93,7 @@ export const BlogPosts = () => {
         setError(null);
       } catch (err) {
         console.error("Error fetching RSS:", err);
-        setError("無法載入文章");
+        setError(t("無法載入文章"));
       } finally {
         setIsLoading(false);
       }
@@ -122,7 +124,7 @@ export const BlogPosts = () => {
   }, [isLoading, posts]);
 
   if (error) {
-    return <div className="p-4 text-center text-red-400">{error}</div>;
+    return <div className="p-4 text-center text-red-400">{text(error)}</div>;
   }
 
   return (
@@ -160,4 +162,5 @@ export const BlogPosts = () => {
   );
 };
 
+export const BlogPosts = withLocale(BlogPostsContent);
 export default BlogPosts;

@@ -1,4 +1,6 @@
 import gsap from "gsap";
+import { browserTranslator } from "@/i18n/runtime";
+const { t } = browserTranslator();
 function initMarquee() {
   const root = document.querySelector<HTMLElement>("[data-footer-marquee]");
   const track = root?.querySelector<HTMLElement>(".marquee-track");
@@ -22,7 +24,10 @@ function initMarquee() {
   const sync = () => {
     tween?.paused(userPaused || hovering || !visible || document.hidden);
     toggle.setAttribute("aria-pressed", String(userPaused));
-    toggle.setAttribute("aria-label", userPaused ? "播放跑馬燈" : "暫停跑馬燈");
+    toggle.setAttribute(
+      "aria-label",
+      t(userPaused ? "播放跑馬燈" : "暫停跑馬燈"),
+    );
     root
       .querySelector("[data-pause-icon]")
       ?.toggleAttribute("hidden", userPaused);

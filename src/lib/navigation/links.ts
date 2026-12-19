@@ -1,3 +1,4 @@
+import { sourcePath } from "@/i18n/config";
 import config from "@shConfig";
 import {
   Info,
@@ -31,6 +32,7 @@ export const mobileLinks = [
 ];
 
 export function isCurrentPage(path: string, href: string) {
+  path = sourcePath(path);
   const current = path.endsWith("/") ? path.slice(0, -1) : path;
   return href === "/"
     ? current === ""

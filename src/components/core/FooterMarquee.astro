@@ -1,4 +1,6 @@
 ---
+import { pageI18n } from "@/i18n/server";
+const { text } = pageI18n(Astro);
 import Separator from "@/assets/core/footer/marquee-separator.svg";
 import { Pause, Play } from "@lucide/astro";
 import IconButton from "@/components/ui/astro/button/IconButton.astro";
@@ -17,7 +19,7 @@ const phrases = [
   data-footer-marquee
 >
   <!-- 輔助科技只讀取一輪文案，視覺副本用於無縫循環。 -->
-  <p class="sr-only">{phrases.join("。")}</p>
+  <p class="sr-only">{phrases.map(text).join("。")}</p>
   <div class="overflow-hidden" aria-hidden="true">
     <div
       class="marquee-track flex w-max items-center group-data-static/marquee:w-full [.no-js_&]:w-full"

@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "../../variants";
+interface Props extends HTMLAttributes<"button"> {
+  asChild?: boolean;
+  variant?: "outline" | "ghost";
+}
+const {
+  asChild = false,
+  variant = "outline",
+  class: className,
+  ...props
+} = Astro.props;
+---
+
+{
+  asChild ? (
+    <span data-dropdown-trigger-wrapper class="contents">
+      <slot />
+    </span>
+  ) : (
+    <button
+      {...props}
+      type="button"
+      data-dropdown-trigger
+      aria-haspopup="menu"
+      aria-expanded="false"
+      class={cn(
+        buttonVariants({ variant, shape: "rounded" }),
+        className,
+      )}
+    >
+      <slot />
+    </button>
+  )
+}

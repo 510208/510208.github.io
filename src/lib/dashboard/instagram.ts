@@ -91,6 +91,7 @@ function buildInstagramFollowerCard(
   return {
     title: "粉絲人數",
     description: `${data.followersCount} 位`,
+    descriptionMessage: "{count} 位",
     link: `https://www.Instagram.com/@samhacker.xyz`,
     image: SiInstagram,
     source: "Meta Graph API",

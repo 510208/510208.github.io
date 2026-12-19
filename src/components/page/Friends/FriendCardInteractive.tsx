@@ -1,3 +1,4 @@
+import { useSiteI18n, withLocale } from "@/i18n/react";
 import {
   Tooltip,
   TooltipContent,
@@ -45,7 +46,8 @@ export function UserAvatar({ image, name }: UserAvatarProps) {
   );
 }
 
-export function UserLinks({ name, links }: LinksProps) {
+function UserLinksContent({ name, links }: LinksProps) {
+  const { t } = useSiteI18n();
   return (
     <>
       <div className="flex flex-wrap gap-2 text-xs">
@@ -58,20 +60,28 @@ export function UserLinks({ name, links }: LinksProps) {
                   <IconButton
                     asChild
                     variant="ghost"
-                    aria-label={`${name}的${link.label}（另開新視窗）`}
+                    aria-label={t("{0}的{1}（另開新視窗）", {
+                      0: name,
+                      1: link.label,
+                    })}
                   >
                     <a
                       href={link.to}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${name}的${link.label}（另開新視窗）`}
+                      aria-label={t("{0}的{1}（另開新視窗）", {
+                        0: name,
+                        1: link.label,
+                      })}
                     >
                       <Icon className="size-4" />
                     </a>
                   </IconButton>
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p>{`${name}的${link.label}（另開新視窗）`}</p>
+                  <p>
+                    {t("{0}的{1}（另開新視窗）", { 0: name, 1: link.label })}
+                  </p>
                 </TooltipContent>
               </Tooltip>
             );
@@ -81,3 +91,5 @@ export function UserLinks({ name, links }: LinksProps) {
     </>
   );
 }
+
+export const UserLinks = withLocale(UserLinksContent);

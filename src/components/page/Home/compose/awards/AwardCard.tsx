@@ -1,3 +1,4 @@
+import { useSiteI18n, withLocale } from "@/i18n/react";
 import {
   HoverCard,
   HoverCardContent,
@@ -6,13 +7,14 @@ import {
 import type { ShsiteConfig } from "@/types/shsite.config";
 import { cn } from "@lib/utils";
 
-export const AwardCard = ({
+const AwardCardContent = ({
   awardItem,
   className,
 }: {
   awardItem: ShsiteConfig["rewards"][number];
   className?: string;
 }) => {
+  const { text } = useSiteI18n();
   return (
     <HoverCard>
       <HoverCardTrigger asChild>
@@ -22,13 +24,13 @@ export const AwardCard = ({
           data-animate-target="award"
           className={cn("sh-awards-animation mb-6", className)}
         >
-          <h3 className="text-lg font-semibold">{awardItem.title}</h3>
+          <h3 className="text-lg font-semibold">{text(awardItem.title)}</h3>
           <p className="text-sm text-gray-400">
-            {awardItem.organization} &middot;{" "}
+            {text(awardItem.organization)} &middot;{" "}
             {awardItem.year.acquirement.getFullYear()}
           </p>
           {awardItem.aka && (
-            <p className="mt-1 text-gray-400">{awardItem.aka}</p>
+            <p className="mt-1 text-gray-400">{text(awardItem.aka)}</p>
           )}
         </div>
       </HoverCardTrigger>
@@ -39,21 +41,21 @@ export const AwardCard = ({
       >
         <img
           src={awardItem.logo.src}
-          alt={awardItem.title}
+          alt={text(awardItem.title)}
           className="aspect-3/1 w-full object-cover"
         />
         <div className="p-4">
-          <h2 className="text-xl font-bold">{awardItem.title}</h2>
+          <h2 className="text-xl font-bold">{text(awardItem.title)}</h2>
           <span className="text-sm text-gray-400">
             {awardItem.aka ? (
               <>
-                {awardItem.aka}
+                {text(awardItem.aka)}
                 <br />
               </>
             ) : (
               ""
             )}
-            {awardItem.organization}
+            {text(awardItem.organization)}
           </span>
         </div>
       </HoverCardContent>
@@ -61,4 +63,5 @@ export const AwardCard = ({
   );
 };
 
+export const AwardCard = withLocale(AwardCardContent);
 export default AwardCard;

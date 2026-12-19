@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import { dropdownStyles } from "../../dropdown-styles";
+interface Props extends Omit<HTMLAttributes<"button">, "value" | "disabled"> {
+  disabled?: boolean;
+  value: string;
+  closeOnSelect?: boolean;
+  textValue?: string;
+}
+const {
+  class: className,
+  value,
+  disabled = false,
+  closeOnSelect = true,
+  textValue,
+  ...props
+} = Astro.props;
+---
+
+<button
+  {...props}
+  type="button"
+  role="menuitemradio"
+  tabindex="-1"
+  aria-checked="false"
+  aria-disabled={disabled || undefined}
+  data-disabled={disabled || undefined}
+  data-dropdown-item
+  data-value={value}
+  data-text-value={textValue}
+  data-close-on-select={closeOnSelect}
+  class={cn(dropdownStyles.item, "pl-8", className)}
+>
+  <span
+    data-dropdown-indicator
+    class={dropdownStyles.indicator}
+    aria-hidden="true"
+    ><span class="size-2 rounded-full bg-current"></span></span
+  >
+  <slot />
+</button>

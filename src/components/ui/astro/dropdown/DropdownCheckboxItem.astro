@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Check, Minus } from "@lucide/astro";
+import { cn } from "@/lib/utils";
+import { dropdownStyles } from "../../dropdown-styles";
+interface Props extends Omit<HTMLAttributes<"button">, "value" | "disabled"> {
+  disabled?: boolean;
+  value?: string;
+  checked?: boolean | "indeterminate";
+  closeOnSelect?: boolean;
+  textValue?: string;
+}
+const {
+  class: className,
+  checked = false,
+  disabled = false,
+  closeOnSelect = true,
+  value,
+  textValue,
+  ...props
+} = Astro.props;
+---
+
+<button
+  {...props}
+  type="button"
+  role="menuitemcheckbox"
+  tabindex="-1"
+  aria-checked={checked === "indeterminate" ? "mixed" : checked}
+  aria-disabled={disabled || undefined}
+  data-disabled={disabled || undefined}
+  data-dropdown-item
+  data-value={value}
+  data-text-value={textValue}
+  data-close-on-select={closeOnSelect}
+  class={cn(dropdownStyles.item, "pl-8", className)}
+>
+  <span
+    data-dropdown-indicator
+    class={dropdownStyles.indicator}
+    aria-hidden="true"
+  >
+    <Check data-dropdown-check />
+    <Minus data-dropdown-mixed />
+  </span>
+  <slot />
+</button>

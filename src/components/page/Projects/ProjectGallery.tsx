@@ -1,3 +1,4 @@
+import { useSiteI18n, withLocale } from "@/i18n/react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { Button } from "@/components/ui/button";
@@ -7,24 +8,25 @@ import "./project-gallery.css";
 import type { GalleryImage } from "@/lib/projects/images";
 import { useGalleryZoom } from "./useGalleryZoom";
 
-const TEXT = {
+const galleryText = (t: ReturnType<typeof useSiteI18n>["t"]) => ({
   zh: {
-    unavailable: "圖片暫時無法載入",
-    openOriginal: "開啟原圖（另開新視窗）",
-    prev: "上一張圖片",
-    next: "下一張圖片",
-    gallery: (title: string) => `${title} 圖片展示`,
-    carousel: "圖片輪播",
-    image: "圖片",
-    slide: (n: number, total: number) => `第 ${n} 張，共 ${total} 張`,
-    enlarge: (alt: string) => `放大圖片：${alt}`,
-    expand: "放大檢視圖片",
-    choose: "選擇專案圖片",
-    thumb: (n: number, alt: string) => `第 ${n} 張：${alt}`,
-    viewer: (title: string) => `${title} 圖片檢視器`,
-    closeViewer: "關閉圖片檢視器",
+    unavailable: t("圖片暫時無法載入"),
+    openOriginal: t("開啟原圖（另開新視窗）"),
+    prev: t("上一張圖片"),
+    next: t("下一張圖片"),
+    gallery: (title: string) => t("{0} 圖片展示", { 0: title }),
+    carousel: t("圖片輪播"),
+    image: t("圖片"),
+    slide: (n: number, total: number) =>
+      t("第 {0} 張，共 {1} 張", { 0: n, 1: total }),
+    enlarge: (alt: string) => t("放大圖片：{0}", { 0: alt }),
+    expand: t("放大檢視圖片"),
+    choose: t("選擇專案圖片"),
+    thumb: (n: number, alt: string) => t("第 {0} 張：{1}", { 0: n, 1: alt }),
+    viewer: (title: string) => t("{0} 圖片檢視器", { 0: title }),
+    closeViewer: t("關閉圖片檢視器"),
   },
-};
+});
 
 function GalleryArrow({ next = false }: { next?: boolean }) {
   return (
@@ -44,14 +46,15 @@ function GalleryArrow({ next = false }: { next?: boolean }) {
   );
 }
 
-export default function ProjectGallery({
+function ProjectGallery({
   title,
   images,
 }: {
   title: string;
   images: GalleryImage[];
 }) {
-  const t = TEXT.zh;
+  const { t: translate, text } = useSiteI18n();
+  const t = galleryText(translate).zh;
   const id = useId();
   const [index, setIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
@@ -240,7 +243,7 @@ export default function ProjectGallery({
         }
         width={image.width}
         height={image.height}
-        alt={image.alt}
+        alt={text(image.alt)}
         decoding="async"
         fetchPriority={large ? undefined : "high"}
         draggable={false}
@@ -326,7 +329,7 @@ export default function ProjectGallery({
             <Button
               className="project-gallery-open"
               type="button"
-              aria-label={t.enlarge(image.alt)}
+              aria-label={t.enlarge(text(image.alt))}
               aria-haspopup="dialog"
               onClick={() => {
                 if (!swiped.current) openViewer();
@@ -349,7 +352,7 @@ export default function ProjectGallery({
                   }}
                   type="button"
                   className="project-gallery-thumb"
-                  aria-label={t.thumb(i + 1, item.alt)}
+                  aria-label={t.thumb(i + 1, text(item.alt))}
                   aria-pressed={i === index}
                   onClick={() => select(i)}
                 >
@@ -388,7 +391,7 @@ export default function ProjectGallery({
         <span className="sr-only">
           {index + 1} / {images.length}：
         </span>
-        {image.caption || image.alt}
+        {text(image.caption || image.alt)}
       </div>
       <dialog
         ref={dialog}
@@ -420,7 +423,7 @@ export default function ProjectGallery({
             <Button
               variant="outline"
               size="icon"
-              aria-label="縮小圖片"
+              aria-label={translate("縮小圖片")}
               disabled={zoom.scale <= 1 || closing}
               onClick={() => zoom.change(-0.5)}
             >
@@ -429,14 +432,14 @@ export default function ProjectGallery({
             <span
               className="min-w-12 text-center text-sm tabular-nums"
               role="status"
-              aria-label="縮放比例"
+              aria-label={translate("縮放比例")}
             >
               {Math.round(zoom.scale * 100)}%
             </span>
             <Button
               variant="outline"
               size="icon"
-              aria-label="放大圖片"
+              aria-label={translate("放大圖片")}
               disabled={zoom.scale >= 4 || closing}
               onClick={() => zoom.change(0.5)}
             >
@@ -445,7 +448,7 @@ export default function ProjectGallery({
             <Button
               variant="outline"
               size="icon"
-              aria-label="重設圖片縮放"
+              aria-label={translate("重設圖片縮放")}
               disabled={zoom.scale === 1 || closing}
               onClick={zoom.reset}
             >
@@ -507,9 +510,11 @@ export default function ProjectGallery({
           role="status"
           aria-live="polite"
         >
-          {image.caption || image.alt}
+          {text(image.caption || image.alt)}
         </p>
       </dialog>
     </section>
   );
 }
+
+export default withLocale(ProjectGallery);

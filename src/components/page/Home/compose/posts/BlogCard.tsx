@@ -1,4 +1,5 @@
-"use client";
+import { useSiteI18n } from "@/i18n/react";
+("use client");
 
 import { Card, CardContent, CardHeader } from "@ui/card.tsx";
 import { CalendarDays } from "lucide-react";
@@ -25,20 +26,21 @@ export default function BlogCard({
   tags,
   isLoading = false,
 }: BlogCardProps) {
+  const { t, locale } = useSiteI18n();
   const [formattedDate, setFormattedDate] = useState<string>("");
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     const date = new Date(pubDate);
     setFormattedDate(
-      date.toLocaleDateString("zh-Hant", {
+      date.toLocaleDateString(locale, {
         year: "numeric",
         month: "long",
         day: "numeric",
       }),
     );
     setIsHydrated(true);
-  }, [pubDate]);
+  }, [pubDate, locale]);
 
   const card = (
     <Card
@@ -83,7 +85,7 @@ export default function BlogCard({
                 : "text-white"
             }`}
           >
-            {!isLoading && title ? title : "文章載入中..."}
+            {!isLoading && title ? title : t("文章載入中...")}
           </h3>
           {/* Description */}
           {!isLoading && description && (

@@ -1,6 +1,12 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
-import { Content } from "@/content/about.mdx";
+import { localizedContent } from "@/i18n/content";
+import { localeFromPath } from "@/i18n/config";
+import TranslationNotice from "@/components/common/TranslationNotice.astro";
+const { Content, contentLocale, fallback } = localizedContent(
+  "about.mdx",
+  localeFromPath(Astro.url.pathname),
+);
 
 import "@styles/markdown.css";
 ---
@@ -12,7 +18,10 @@ import "@styles/markdown.css";
   ogImage="/assets/website_og/about_og.png"
 >
   <div id="post-content" class="px-8 md:px-20 lg:px-40">
-    <Content />
+    <TranslationNotice fallback={fallback} />
+    <div lang={contentLocale} translate="no">
+      <Content />
+    </div>
   </div>
 </PageLayout>
 

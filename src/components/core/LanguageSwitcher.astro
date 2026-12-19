@@ -1,0 +1,63 @@
+---
+import { Languages, ChevronDown } from "@lucide/astro";
+import { localeFromPath, localePath } from "@/i18n/config";
+import {
+  Dropdown,
+  DropdownTrigger,
+  DropdownContent,
+  DropdownItem,
+} from "@/components/ui/astro/dropdown";
+
+const locale = localeFromPath(Astro.url.pathname);
+const languages = [
+  { locale: "zh-Hant", label: "繁體中文" },
+  { locale: "en", label: "English" },
+] as const;
+---
+
+<Dropdown data-language-switcher>
+  <DropdownTrigger
+    variant="ghost"
+    aria-label="切換語言"
+    class="min-h-9 cursor-pointer gap-1 px-2 text-sm font-normal text-stone-200"
+  >
+    <Languages class="size-5" aria-hidden="true" />
+    <span class="hidden sm:inline" translate="no"
+      >{locale === "en" ? "EN" : "中文"}</span
+    >
+    <ChevronDown class="hidden size-3 sm:block" aria-hidden="true" />
+  </DropdownTrigger>
+  <DropdownContent align="end" aria-label="切換語言">
+    {
+      languages.map((language) => (
+        <DropdownItem
+          href={localePath(Astro.url.pathname, language.locale)}
+          lang={language.locale}
+          hreflang={language.locale}
+          aria-current={locale === language.locale ? "true" : undefined}
+          data-locale-switch
+          translate="no"
+          class="aria-current:bg-stone-800 aria-current:font-bold"
+        >
+          {language.label}
+        </DropdownItem>
+      ))
+    }
+  </DropdownContent>
+</Dropdown>
+
+<script>
+  // 浮層會移至 body，從文件尋找連結以保留網址的 query 與 hash。
+  function syncLinks() {
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-locale-switch]")
+      .forEach((link) => {
+        const url = new URL(link.href);
+        url.search = location.search;
+        url.hash = location.hash;
+        link.href = url.href;
+      });
+  }
+  syncLinks();
+  window.addEventListener("hashchange", syncLinks);
+</script>

@@ -1,10 +1,11 @@
+import { withLocale } from "@/i18n/react";
 import { useEffect, useState } from "react";
 import { type DashboardFeature } from "@/lib/dashboard/types";
 import getDashboardFeatures from "@/lib/dashboard/dashboard-card";
 
 import { DashboardCard, DashboardCardSkeleton } from "./DashboardCard";
 
-export function DashboardGrid() {
+function DashboardGridContent() {
   const [dashboardItems, setDashboardItems] = useState<DashboardFeature[]>([]);
   const dashboardItemsCount = dashboardItems.length;
   const [loading, setLoading] = useState(true);
@@ -62,3 +63,5 @@ export function DashboardGrid() {
     </div>
   );
 }
+
+export const DashboardGrid = withLocale(DashboardGridContent);

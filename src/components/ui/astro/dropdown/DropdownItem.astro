@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import { dropdownStyles } from "../../dropdown-styles";
+type Props = Omit<HTMLAttributes<"button">, "value"> &
+  Omit<HTMLAttributes<"a">, "type"> & {
+    value?: string;
+    disabled?: boolean;
+    variant?: "default" | "destructive";
+    inset?: boolean;
+    closeOnSelect?: boolean;
+    textValue?: string;
+  };
+const {
+  class: className,
+  href,
+  value,
+  disabled = false,
+  variant = "default",
+  inset = false,
+  closeOnSelect = true,
+  textValue,
+  ...props
+} = Astro.props;
+const Tag = href === undefined ? "button" : "a";
+// 將目的地與語系標記一起傳入，讓 i18n 能辨識指定語系的連結。
+const itemProps = {
+  ...props,
+  href: disabled ? undefined : href,
+};
+---
+
+<Tag
+  {...itemProps}
+  type={Tag === "button" ? "button" : undefined}
+  role="menuitem"
+  tabindex="-1"
+  aria-disabled={disabled || undefined}
+  data-disabled={disabled || undefined}
+  data-dropdown-item
+  data-value={value}
+  data-close-on-select={closeOnSelect}
+  data-text-value={textValue}
+  data-variant={variant}
+  class={cn(dropdownStyles.item, inset && "pl-8", className)}
+>
+  <slot />
+</Tag>
