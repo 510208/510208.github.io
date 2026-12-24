@@ -141,9 +141,35 @@ const friends: FriendCardProps[] = [
     name: "itouSouta",
     slug: "itou_souta",
     description: "電神菜菜撈撈",
-    links: [
-      link("Earth", "https://itousouta.me", "個人網站"),
-    ],
+    links: [link("Earth", "https://itousouta.me", "個人網站")],
+  },
+  {
+    image: "https://twcat0503.org/icon.jpg",
+    name: "twcat0503",
+    slug: "twcat0503",
+    description: "我菜菜",
+    links: [link("Earth", "https://twcat0503.org/", "個人網站")],
+  },
+  {
+    image: "https://avianjay.sbs/icon-512.png",
+    name: "Nicko",
+    slug: "nicko",
+    description: "尼摳會摳你",
+    links: [link("Earth", "https://avianjay.sbs/", "個人網站")],
+  },
+  {
+    image: "https://steventeng.uk/steven-drawing.png",
+    name: "Steven",
+    slug: "steven",
+    description: "好玩😊",
+    links: [link("Earth", "https://steventeng.uk/", "個人網站")],
+  },
+  {
+    image: "https://chuen666666.com/img/avatar.jpg",
+    name: "淳",
+    slug: "chuen666666",
+    description: "群除我佬，我是肺霧",
+    links: [link("Earth", "https://chuen666666.com/", "個人網站")],
   },
 ];
 export default friends;
