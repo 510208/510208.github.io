@@ -90,7 +90,7 @@ msgid "{count} 個儲存庫"
 msgstr "{count} repo(s)"
 
 #. js-lingui-id: IxKPjE
-#: shsite.projects.ts:59
+#: shsite.projects.ts:66
 msgid "0.7.0版本更新的新Body類型"
 msgstr "The new body type in v0.7.0"
 
@@ -105,7 +105,7 @@ msgid "404 找不到"
 msgstr "404 Not Found"
 
 #. js-lingui-id: 84a0wO
-#: shsite.projects.ts:153
+#: shsite.projects.ts:160
 msgid "Astro主題列表"
 msgstr "Astro theme collections"
 
@@ -126,12 +126,12 @@ msgid "GitHub 公開儲存庫"
 msgstr "GitHub public repo"
 
 #. js-lingui-id: OzWU5j
-#: shsite.projects.ts:49
+#: shsite.projects.ts:56
 msgid "LigHTTP是一款開源的HTTP請求工具，目的是成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。"
 msgstr "LigHTTP is an open-source HTTP client designed to be a lightweight alternative to Postman, providing a simple and efficient HTTP request experience."
 
 #. js-lingui-id: rnVsdD
-#: shsite.projects.ts:63
+#: shsite.projects.ts:70
 msgid "LigHTTP的Cookie管理器，預設儲存在記憶體中並在關閉時銷毀"
 msgstr "LigHTTP's Cookie Manager stores cookies in memory by default and destroys them when the application is closed."
 
@@ -143,12 +143,12 @@ msgstr "maimai DX, a.k.a. the ARGB-powered arcade washing machine. It's honestly
 "Oh, and don't ask why I'm still using a PRiSM PLUS image when the game has already been updated to CiRCLE. I couldn't find one, okay? Are you gonna make one for me or what?"
 
 #. js-lingui-id: 2kwOMk
-#: shsite.projects.ts:196
+#: shsite.projects.ts:262
 msgid "MD5Hashing (重製版)"
 msgstr "MD5Hashing (Remaked)"
 
 #. js-lingui-id: 7jr8Ee
-#: shsite.projects.ts:199
+#: shsite.projects.ts:265
 msgid "MD5Hashing的最新版介面，用簡單的UI擄獲许多使用者愛用的心"
 msgstr "The latest version of MD5Hashing’s interface has captured the hearts of many users with its simple UI."
 
@@ -158,17 +158,17 @@ msgid "Minecraft不只是剪片軟體、遊戲引擎，還是建模工具。你�
 msgstr "Minecraft is not only an editing software, a game engine, but also a modeling tool. You say it's a game? That's weird, I think you don't understand it at all."
 
 #. js-lingui-id: KeSFoV
-#: shsite.projects.ts:318
+#: shsite.projects.ts:384
 msgid "MinePlayer 是一款簡單的模組，可以提供使用者解析Minecraft玩家的資訊，例如UUID、名稱歷史等。"
 msgstr "MinePlayer is a simple Python module that allows users to parse Minecraft player information, such as UUID, name history, etc."
 
 #. js-lingui-id: DiYQA2
-#: shsite.projects.ts:360
+#: shsite.projects.ts:426
 msgid "mpTranslate 是一個用於翻譯 Minecraft 語言檔案的工具，支援多種語言和格式。"
 msgstr "mpTranslate is a tool for translating Minecraft language files, supporting multiple languages ​​and formats."
 
 #. js-lingui-id: l-uZMQ
-#: shsite.projects.ts:339
+#: shsite.projects.ts:405
 msgid "Nether（原名 ObsidianCraftCoreBot）是一個提供給Minecraft社群使用的Discord機器人。目前已經由CFBot取代並終止開發"
 msgstr "Nether (formerly known as ObsidianCraftCoreBot) is a Discord bot for the Minecraft community. It has been replaced by CFBot and development has been terminated"
 
@@ -180,7 +180,7 @@ msgstr "Phigros is a rhythm game where the judgment line has a severe case of AD
 "I'm not a Phigros addict or anything, but that does sound pretty damn good, right?"
 
 #. js-lingui-id: DArG4N
-#: shsite.projects.ts:178
+#: shsite.projects.ts:244
 msgid "SamHacker 的瀏覽器首頁"
 msgstr "SamHacker's Browser Homepage"
 
@@ -206,42 +206,47 @@ msgid "Scratch應用 國中程式設計 甲組"
 msgstr "Scratch Application Junior High School Programming Group A"
 
 #. js-lingui-id: 36Xq1R
-#: shsite.projects.ts:112
+#: shsite.projects.ts:119
 msgid "SHBlog Next的封面"
 msgstr "Cover of SHBlog Next"
 
+#. js-lingui-id: Rh6IlF
+#: shsite.projects.ts:173
+msgid "一個作業系統風格的網站，專為一中數創打造，由SamHacker主刀設計並與野蘑菇聯手繪圖，是台灣學生社團少有的佳作！"
+msgstr "A OS-styled wesbite for TCFSH DDC, designed and coded by SamHacker and resources was painted by yemogu810, which is a rare work that one of the masterpiece among Taiwanese student associations."
+
 #. js-lingui-id: nKU3R3
-#: shsite.projects.ts:434
+#: shsite.projects.ts:500
 msgid "一個使用純HTML、CSS和JavaScript製作的自訂瀏覽器新分頁，目前已由「SamHacker 的瀏覽器首頁」取代並終止開發。"
 msgstr "A custom browser new tab made using pure HTML, CSS and JavaScript has been replaced by \"SamHacker's Browser Homepage\" and development has been terminated."
 
 #. js-lingui-id: 5XlqT6
-#: shsite.projects.ts:259
+#: shsite.projects.ts:325
 msgid "一個用於生成微國家諾瓦雷克斯帝國虛構身分證的工具，支援多種格式和自訂選項。"
 msgstr "A tool for generating micro-national Novarex Empi virtual ID cards, supporting multiple formats and customization options."
 
 #. js-lingui-id: FdQPRK
-#: shsite.projects.ts:293
+#: shsite.projects.ts:359
 msgid "一個用於計算國中教育會考的計算機，幫助學生快速計算分數和成績。"
 msgstr "A computer for calculating CAP weighted grades, helping students quickly calculate scores and grades."
 
 #. js-lingui-id: pGccKW
-#: shsite.projects.ts:469
+#: shsite.projects.ts:535
 msgid "一個用於選擇顏色的簡單工具，支援多種顏色格式和自訂選項，目前已封存並終止開發。"
 msgstr "A simple tool for selecting colors that supports multiple color formats and customization options. It is currently archived and has been discontinued."
 
 #. js-lingui-id: 0XEv1V
-#: shsite.projects.ts:182
+#: shsite.projects.ts:248
 msgid "一個簡單且高度可自訂的瀏覽器首頁，提供快速存取常用網站和搜尋引擎的功能。"
 msgstr "A simple and highly customizable browser homepage that provides quick access to frequently used websites and search engines."
 
 #. js-lingui-id: Bt5rgl
-#: shsite.projects.ts:274
+#: shsite.projects.ts:340
 msgid "一個非常簡單土炮的 MRZ 產生器，用來產生符合「微國國際民航組織（MSICAO）」Doc 01 規定的微國護照可機讀區（MRZ）格式。並獲得MSICAO官方認可。"
 msgstr "A very simple MRZ generator, used to generate the machine-readable zone (MRZ) format of micro-country passports that complies with \"MSICAO\" Doc 01. And officially recognized by MSICAO."
 
 #. js-lingui-id: m1MkGn
-#: shsite.projects.ts:105
+#: shsite.projects.ts:112
 msgid "一款簡潔輕巧、專為亞洲語系內容打造的Astro個人部落格模板，高度可客製化，適合個人部落格使用。"
 msgstr "A simple and lightweight Astro personal blog template specially designed for Asian language content. It is highly customizable and suitable for personal blogs."
 
@@ -261,7 +266,7 @@ msgid "下一張圖片"
 msgstr "Next Image"
 
 #. js-lingui-id: 8AQIxy
-#: shsite.projects.ts:86
+#: shsite.projects.ts:93
 msgid "下載體驗"
 msgstr "Download Now"
 
@@ -297,12 +302,12 @@ msgid "主要頁面"
 msgstr "Main Page"
 
 #. js-lingui-id: E_YQM-
-#: shsite.projects.ts:71
+#: shsite.projects.ts:78
 msgid "主題功能的介紹圖"
 msgstr "The introduction of Theme feature"
 
 #. js-lingui-id: 3TlZBQ
-#: shsite.projects.ts:55
+#: shsite.projects.ts:62
 msgid "介紹與請求操作畫面"
 msgstr "Intro and Request Panel"
 
@@ -327,7 +332,7 @@ msgid "你有想法嗎？或許可以聯絡我聊聊喔！"
 msgstr "Having any ideas? Maybe you can contact me to chat!"
 
 #. js-lingui-id: ORETFi
-#: shsite.projects.ts:242
+#: shsite.projects.ts:308
 msgid "個人網站"
 msgstr "Personal Website"
 
@@ -391,8 +396,9 @@ msgid "加入我的 Discord 伺服器"
 msgstr "Join my Discord Server"
 
 #. js-lingui-id: OhiSr9
-#: shsite.projects.ts:92
-#: shsite.projects.ts:141
+#: shsite.projects.ts:99
+#: shsite.projects.ts:148
+#: shsite.projects.ts:213
 msgid "原始碼"
 msgstr "Source Code"
 
@@ -410,6 +416,11 @@ msgstr "Pacman!"
 #: src/pages/404.astro:123
 msgid "吃豆人出沒注意！"
 msgstr "Pac-Man Alert! Watch Out!"
+
+#. js-lingui-id: fIUfEj
+#: shsite.projects.ts:188
+msgid "各主要頁面一覽"
+msgstr "List of each pages"
 
 #. js-lingui-id: aSFGd9
 #: src/pages/equipments.astro:58
@@ -512,7 +523,7 @@ msgstr "Send me a message"
 #. js-lingui-id: KHnYXJ
 #: shsite.config.ts:60
 #: src/pages/index.astro:48
-#: src/pages/projects/index.astro:27
+#: src/pages/projects/index.astro:28
 msgid "專案"
 msgstr "Projects"
 
@@ -590,13 +601,13 @@ msgid "御坂糸紗奈"
 msgstr "Misaka Itosana"
 
 #. js-lingui-id: zu3ncS
-#: shsite.projects.ts:262
-#: shsite.projects.ts:281
+#: shsite.projects.ts:328
+#: shsite.projects.ts:347
 msgid "微國"
 msgstr "Micronation"
 
 #. js-lingui-id: wTOyrZ
-#: shsite.projects.ts:281
+#: shsite.projects.ts:347
 msgid "微國護照"
 msgstr "Micronation Passports"
 
@@ -631,7 +642,7 @@ msgid "應該是下線了，可能在睡覺或忙別的事吧"
 msgstr "Probably offline. Maybe sleeping or busy doing something else."
 
 #. js-lingui-id: GEJk7c
-#: src/pages/projects/index.astro:28
+#: src/pages/projects/index.astro:29
 msgid "我不是沒有失敗，只是沒有被失敗打敗而已"
 msgstr "It's not that I never fail; I just don't let failure defeat me."
 
@@ -651,18 +662,18 @@ msgid "我是一個熱愛分享技術的高中生，"
 msgstr "I'm a high school student who loves sharing my knowledge and passion for technology."
 
 #. js-lingui-id: 9MP0AR
-#: src/pages/projects/index.astro:70
+#: src/pages/projects/index.astro:78
 msgid "我的GitHub頁面"
 msgstr "My GitHub Page"
 
 #. js-lingui-id: qYSdYB
-#: src/pages/projects/index.astro:69
-#: src/pages/projects/index.astro:71
+#: src/pages/projects/index.astro:77
+#: src/pages/projects/index.astro:79
 msgid "我的GitHub頁面（另開新視窗）"
 msgstr "My GitHub Page (Open in new window)"
 
 #. js-lingui-id: VGUMD1
-#: shsite.projects.ts:245
+#: shsite.projects.ts:311
 msgid "我的個人網站，展示我的專案作品集、技能和友好連結。"
 msgstr "My personal website, featuring my project portfolio, skills, and links to friends' websites."
 
@@ -687,7 +698,7 @@ msgid "我的能力"
 msgstr "My Skill"
 
 #. js-lingui-id: D2_VkJ
-#: shsite.projects.ts:147
+#: shsite.projects.ts:154
 msgid "我的部落格"
 msgstr "My Blog"
 
@@ -746,7 +757,7 @@ msgid "收合網站導覽"
 msgstr "Collapse site navigation"
 
 #. js-lingui-id: EvQQtK
-#: shsite.projects.ts:67
+#: shsite.projects.ts:74
 msgid "改善的GUI界面設計"
 msgstr "Improved GUI interface design"
 
@@ -764,6 +775,11 @@ msgstr "Zoom in: {0}"
 #: src/components/page/Projects/ProjectGallery.tsx:23
 msgid "放大檢視圖片"
 msgstr "Zoom in to show the image"
+
+#. js-lingui-id: HVPqEg
+#: shsite.projects.ts:180
+msgid "數創社網發布的主視覺設計"
+msgstr "The main visual design released by DDC wesbite"
 
 #. js-lingui-id: yLbWNV
 #: src/pages/dashboard.astro:10
@@ -838,7 +854,7 @@ msgid "未知語言"
 msgstr "Unknown Lang"
 
 #. js-lingui-id: 14cqRm
-#: shsite.projects.ts:226
+#: shsite.projects.ts:292
 msgid "本專案以 Cloudflare Workers 實作 API 路由，支援個人資訊查詢與 WakaTime API 代理。"
 msgstr "This project uses Cloudflare Workers to implement API routing and supports personal information query and WakaTime API proxy."
 
@@ -858,12 +874,12 @@ msgid "查看{0}數據統計（另開新視窗）"
 msgstr "View {0}'s statistics (open a new window)"
 
 #. js-lingui-id: B9vQh4
-#: src/pages/projects/index.astro:73
+#: src/pages/projects/index.astro:81
 msgid "查看更多內容！"
 msgstr "See more!"
 
 #. js-lingui-id: N24DHL
-#: src/pages/projects/index.astro:78
+#: src/pages/projects/index.astro:86
 msgid "查看更多專案"
 msgstr "View more projects"
 
@@ -1025,10 +1041,20 @@ msgstr "After all, I don’t know what to write next?"
 msgid "目前頁面。此頁面列出當前本網站所有頁面的整理，以符合a11y要求"
 msgstr "Current page. This page lists the current arrangement of all pages on this website to comply with a11y requirements"
 
+#. js-lingui-id: VB2T9u
+#: shsite.projects.ts:184
+msgid "社網各元件拆開的介紹"
+msgstr "Anatomy of components"
+
 #. js-lingui-id: uH2WhX
 #: src/components/page/Home/sections/SelfIntroSection.astro:216
 msgid "社群媒體"
 msgstr "Social Media"
+
+#. js-lingui-id: m1u64o
+#: shsite.projects.ts:207
+msgid "立即造訪"
+msgstr ""
 
 #. js-lingui-id: 0qOJgp
 #: src/components/page/Projects/ProjectGallery.tsx:21
@@ -1041,7 +1067,7 @@ msgid "第 {0} 張：{1}"
 msgstr "{0} picture: {1}"
 
 #. js-lingui-id: 4H2XqS
-#: shsite.projects.ts:135
+#: shsite.projects.ts:142
 msgid "範例網站"
 msgstr "Example Website"
 
@@ -1070,7 +1096,7 @@ msgid "維護中"
 msgstr "Under mantaince"
 
 #. js-lingui-id: AkW-tV
-#: shsite.projects.ts:120
+#: shsite.projects.ts:127
 msgid "網站各主要頁面一覽"
 msgstr "Page overview"
 
@@ -1082,7 +1108,7 @@ msgid "網站導覽"
 msgstr "Site Map"
 
 #. js-lingui-id: TbppMh
-#: shsite.projects.ts:116
+#: shsite.projects.ts:123
 msgid "網站的部分構成元件設計一覽"
 msgstr "Overview of Design Components for the Website"
 
@@ -1127,6 +1153,11 @@ msgstr "Self-introduction"
 #: src/lib/get-discord-stats.ts:34
 msgid "自訂狀態"
 msgstr "Custom Status"
+
+#. js-lingui-id: GuOfL1
+#: shsite.projects.ts:171
+msgid "臺中一中數位創作研習社 社網"
+msgstr "TCDDC Official Club Website"
 
 #. js-lingui-id: TCKmdo
 #: src/components/page/Home/sections/SelfIntroSection.astro:164
@@ -1192,7 +1223,7 @@ msgid "訂閱人數"
 msgstr "Subscribes"
 
 #. js-lingui-id: Fa87Wl
-#: shsite.projects.ts:451
+#: shsite.projects.ts:517
 msgid "訪客只要到了你的網站，就會直接被瑞克搖！"
 msgstr "As soon as visitors arrive at your website, they will be shaken directly by Rick!"
 
@@ -1201,18 +1232,23 @@ msgstr "As soon as visitors arrive at your website, they will be shaken directly
 msgid "設備"
 msgstr "Devices"
 
+#. js-lingui-id: hPuysI
+#: shsite.projects.ts:219
+msgid "設計文件"
+msgstr ""
+
 #. js-lingui-id: PXMKUo
 #: src/layouts/Layout.astro:146
 msgid "請啟用 JavaScript 後重新載入頁面。"
 msgstr "Please enable JavaScript and reload the page."
 
 #. js-lingui-id: Mrbi2_
-#: shsite.projects.ts:255
+#: shsite.projects.ts:321
 msgid "諾瓦雷克斯帝國 身分證產生器"
 msgstr "NRE ID card generator"
 
 #. js-lingui-id: h0rcY3
-#: shsite.projects.ts:281
+#: shsite.projects.ts:347
 msgid "護照"
 msgstr "Passport"
 
@@ -1254,42 +1290,42 @@ msgid "這個頁面禁止複製"
 msgstr "You can't copy on this page"
 
 #. js-lingui-id: fTGtST
-#: shsite.projects.ts:419
+#: shsite.projects.ts:485
 msgid "這是SafeCheck的WordPress外掛版本，但使用者需要額外部署SafeCheck來實現完整功能。目前已封存並終止開發。"
 msgstr "This is a WordPress plug-in version of SafeCheck, but users need to additionally deploy SafeCheck to achieve full functionality. It has been sealed and development has been terminated."
 
 #. js-lingui-id: Hov_Uk
-#: shsite.projects.ts:522
+#: shsite.projects.ts:588
 msgid "這是一個使用pygame編寫的2048遊戲，讓玩家可以在終端機或視窗中體驗這款經典遊戲。"
 msgstr "This is a 2048 game written using pygame, allowing players to experience this classic game in a terminal or window."
 
 #. js-lingui-id: 1XG1N_
-#: shsite.projects.ts:483
+#: shsite.projects.ts:549
 msgid "這是一個簡單的工具，可以幫助使用者從指定範圍內隨機選取數字，適用於各種場合，如抽獎、遊戲等。"
 msgstr "This is a simple tool that helps users randomly select numbers from a specified range and is suitable for various occasions, such as draws, games, etc."
 
 #. js-lingui-id: Z0hMrG
-#: shsite.projects.ts:502
+#: shsite.projects.ts:568
 msgid "這是一個簡單的工具，可以幫助使用者生成隨機密碼，支援多種選項和自訂設定，以提高密碼的安全性。"
 msgstr "This is a simple tool that helps users generate random passwords and supports multiple options and custom settings to improve password security."
 
 #. js-lingui-id: jovurL
-#: shsite.projects.ts:168
+#: shsite.projects.ts:234
 msgid "這是一個高度可客製化、功能強大且完整的Discord機器人，專為Minecraft社群設計，提供多種實用功能和指令。"
 msgstr "This is a highly customizable, powerful and complete Discord bot, specially designed for the Minecraft community, providing a variety of practical functions and commands."
 
 #. js-lingui-id: eRa1gt
-#: shsite.projects.ts:379
+#: shsite.projects.ts:445
 msgid "這是一款參考Forge平台的WorldHandler模組設計的Minecraft指令GUI版的輔助模組。它為有權限的玩家提供了一個方便的GUI介面來快速執行各種指令。"
 msgstr "This is an auxiliary module for the Minecraft command GUI version designed with reference to the WorldHandler module of the Forge platform. It provides authorized players with a convenient GUI interface to quickly execute various commands."
 
 #. js-lingui-id: tiweoW
-#: shsite.projects.ts:399
+#: shsite.projects.ts:465
 msgid "這是一款外連網址通知工具，它會自動將網站中的外部連結標記並在使用者點擊時發出通知，以提高網站的安全性和用戶體驗。"
 msgstr "This is an external link notification tool that automatically marks external links in the website and sends notifications when users click them to improve website security and user experience."
 
 #. js-lingui-id: ILm2fP
-#: src/pages/projects/index.astro:29
+#: src/pages/projects/index.astro:30
 msgid "這是我做的一些開源專案，雖然還是不大成熟，但歡迎研究一下，可以提PR或Issue更好！"
 msgstr "These are some open source projects I have done. Although they are still immature, you are welcome to study them. It would be better to submit a PR or Issue!"
 
@@ -1299,7 +1335,7 @@ msgid "這篇內容尚未提供英文翻譯，以下顯示繁體中文原文。"
 msgstr "This content has not been translated into English yet. The original Traditional Chinese version is shown below."
 
 #. js-lingui-id: MsQ-W6
-#: src/pages/projects/index.astro:61
+#: src/pages/projects/index.astro:69
 msgid "這裡展示的專案只是我眾多專案中的一部分，如果你對我的其他專案感興趣，歡迎前往"
 msgstr "The projects shown here are just some of my many projects. If you are interested in my other projects, please visit"
 
@@ -1409,6 +1445,11 @@ msgstr "About this"
 msgid "關於這款遊戲"
 msgstr "About this game"
 
+#. js-lingui-id: jA1AKT
+#: shsite.projects.ts:192
+msgid "關於開源授權與使用許可"
+msgstr "About OSS license and usage (Chinese)"
+
 #. js-lingui-id: Zpp3aq
 #: shsite.config.ts:58
 msgid "關於頁面"
@@ -1442,12 +1483,12 @@ msgid "除了寫程式之外，我也喜歡玩遊戲、聽音樂和閱讀科技�
 msgstr "In addition to writing programs, I also like playing games, listening to music, and reading technology-related articles. In addition, sometimes I will write some articles on websites such as Penana. If you are interested, you can also browse there."
 
 #. js-lingui-id: yy-7Ue
-#: shsite.projects.ts:499
+#: shsite.projects.ts:565
 msgid "隨機密碼產生器"
 msgstr "Password Gen"
 
 #. js-lingui-id: ut92Vv
-#: shsite.projects.ts:480
+#: shsite.projects.ts:546
 msgid "隨機選號器"
 msgstr "Number Selector"
 
