@@ -1,0 +1,31 @@
+---
+import PageLayout from "@/layouts/PageLayout.astro";
+import SectionTitle from "@/components/common/SectionTitle.astro";
+import FavoriteBooksGrid from "@/components/page/Likes/FavoriteBooksGrid.astro";
+import favorites from "@shFavorites";
+
+import "@styles/content.css";
+---
+
+<PageLayout
+  title={favorites.page.title}
+  subtitle={favorites.page.subtitle}
+  description={favorites.page.description}
+>
+  {
+    favorites.sections.map((section, index) => {
+      const sectionId = `favorites-section-${index}`;
+
+      return (
+        <section class="mb-16" aria-labelledby={sectionId}>
+          <SectionTitle
+            id={sectionId}
+            chinese={section.title}
+            english={section.englishTitle}
+          />
+          <FavoriteBooksGrid books={section.books} />
+        </section>
+      );
+    })
+  }
+</PageLayout>
