@@ -1,13 +1,12 @@
 import type { Project } from "@/types/shsite.projects";
 import {
   Astro,
-  Cloudflare,
-  Discord,
   Html5,
   Css,
   Javascript,
   Jquery,
   Nextdotjs,
+  Nuxt,
   Nodedotjs,
   Php,
   Python,
@@ -18,6 +17,7 @@ import {
   Rust,
   Tauri,
   Vuedotjs,
+  Gsap,
 } from "simple-icons-astro";
 
 import LigHttpCover from "@/assets/pages/projects/intropage/lighttp/cover.png";
@@ -30,8 +30,14 @@ import ShbnCover from "@/assets/pages/projects/intropage/shbn/cover.png";
 import ShbnComponents from "@/assets/pages/projects/intropage/shbn/components.png";
 import ShbnPages from "@/assets/pages/projects/intropage/shbn/pages.png";
 
+import DdcCover from "@/assets/pages/projects/intropage/ddc-website/cover.png";
+import DdcComponents from "@/assets/pages/projects/intropage/ddc-website/components.png";
+import DdcPages from "@/assets/pages/projects/intropage/ddc-website/pages.png";
+import DdcFoss from "@/assets/pages/projects/intropage/ddc-website/open-source.png";
+
 import SiMcreator from "@/assets/pages/projects/extend_lang_icon/mcreator.webp";
 import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
+import EmFont from "@/assets/pages/projects/extend_lang_icon/emfont.svg";
 
 // status: "on-going" - 仍在開發中
 // status: "completed" - 已完成開發
@@ -41,6 +47,7 @@ import Visualbasic from "@/assets/pages/projects/extend_lang_icon/vb_net.svg";
 
 // type 為 internal 時才會產生站內頁；images 傳入 assets 圖片匯入值，讓 Astro 最佳化。
 export const PROJECTS: Project[] = [
+  // LigHTTP
   {
     type: "internal",
     slug: "lighttp",
@@ -152,6 +159,65 @@ export const PROJECTS: Project[] = [
       {
         label: "Astro主題列表",
         href: "https://astro.build/themes/details/shblog-next/",
+        variant: "outline",
+        target: "_blank",
+      },
+    ],
+  },
+  // 數創社網
+  {
+    type: "internal",
+    slug: "ddc-website",
+    name: "臺中一中數位創作研習社 社網",
+    description:
+      "一個作業系統風格的網站，專為一中數創打造，由SamHacker主刀設計並與野蘑菇聯手繪圖，是台灣學生社團少有的佳作！",
+    html_url: "https://github.com/tcfsh-ddc/tcfsh-ddc.github.io",
+    opengraphImageUrl:
+      "https://repository-images.githubusercontent.com/1423993622/c2ec7c09-ab96-448f-b903-df396f3d1344",
+    images: [
+      {
+        src: DdcCover,
+        alt: "數創社網發布的主視覺設計",
+      },
+      {
+        src: DdcComponents,
+        alt: "社網各元件拆開的介紹",
+      },
+      {
+        src: DdcPages,
+        alt: "各主要頁面一覽",
+      },
+      {
+        src: DdcFoss,
+        alt: "關於開源授權與使用許可",
+      },
+    ],
+    content: "ddc.md",
+    language: [
+      { name: "Nuxt.js", icon: Nuxt },
+      { name: "Vue", icon: Vuedotjs },
+      { name: "GSAP", icon: Gsap },
+      { name: "emFont", icon: EmFont.src },
+    ],
+    license: "GNU General Public License v3.0",
+    status: "on-going",
+    createdAt: "2026-08-18",
+    actions: [
+      {
+        label: "立即造訪",
+        href: "https://tcfsh-ddc.github.io/",
+        variant: "default",
+        target: "_blank",
+      },
+      {
+        label: "原始碼",
+        href: "https://github.com/tcfsh-ddc/tcfsh-ddc.github.io",
+        variant: "outline",
+        target: "_blank",
+      },
+      {
+        label: "設計文件",
+        href: "https://www.figma.com/community/file/1695062241410061525",
         variant: "outline",
         target: "_blank",
       },
