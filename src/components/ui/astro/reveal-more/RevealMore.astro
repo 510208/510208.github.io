@@ -1,0 +1,137 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { ChevronDown } from "@lucide/astro";
+import Button from "../button/Button.astro";
+import { cn } from "@/lib/utils";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  collapsedHeight?: number;
+}
+
+const {
+  class: className,
+  label = "展開更多",
+  collapsedHeight = 520,
+  ...props
+} = Astro.props;
+const contentId = `reveal-more-${crypto.randomUUID()}`;
+const motionSafeArea = 32;
+---
+
+<reveal-more
+  {...props}
+  data-slot="reveal-more"
+  data-collapsed-height={collapsedHeight}
+  class={cn("relative block", className)}
+>
+  <div
+    id={contentId}
+    data-reveal-more-content
+    style={`max-height: ${collapsedHeight + motionSafeArea}px`}
+  >
+    <slot />
+  </div>
+
+  <div
+    data-reveal-more-overlay
+    class="reveal-more-overlay pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-52 items-end justify-center pb-10"
+  >
+    <Button
+      data-reveal-more-trigger
+      class="pointer-events-auto"
+      variant="outline"
+      aria-controls={contentId}
+      aria-expanded="false"
+    >
+      {label}
+      <ChevronDown data-reveal-more-icon aria-hidden="true" />
+    </Button>
+  </div>
+</reveal-more>
+
+<script>
+  class RevealMore extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.initialized === "true") return;
+
+      const content = this.querySelector<HTMLElement>(
+        "[data-reveal-more-content]",
+      );
+      const trigger = this.querySelector<HTMLButtonElement>(
+        "[data-reveal-more-trigger]",
+      );
+
+      if (!content || !trigger) return;
+
+      this.dataset.initialized = "true";
+      trigger.addEventListener("click", () => {
+        content.style.maxHeight = `${content.scrollHeight}px`;
+        trigger.setAttribute("aria-expanded", "true");
+        this.dataset.expanded = "true";
+
+        content.addEventListener(
+          "transitionend",
+          () => {
+            content.style.maxHeight = "none";
+          },
+          { once: true },
+        );
+      });
+    }
+  }
+
+  if (!customElements.get("reveal-more")) {
+    customElements.define("reveal-more", RevealMore);
+  }
+</script>
+
+<style>
+  [data-reveal-more-content] {
+    box-sizing: border-box;
+    margin-top: -2rem;
+    padding-top: 2rem;
+    overflow: hidden;
+    transition: max-height 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-more-overlay {
+    transition:
+      opacity 200ms ease,
+      visibility 200ms ease;
+  }
+
+  .reveal-more-overlay::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+  }
+
+  @supports (
+    (backdrop-filter: blur(1px)) and
+      (mask-image: linear-gradient(black, transparent))
+  ) {
+    .reveal-more-overlay::before {
+      backdrop-filter: blur(4px);
+      mask-image: linear-gradient(to bottom, transparent, black 80%);
+    }
+  }
+
+  reveal-more[data-expanded="true"] .reveal-more-overlay {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  reveal-more[data-expanded="true"] [data-reveal-more-icon] {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal-more-content],
+    .reveal-more-overlay {
+      transition-duration: 0ms;
+    }
+  }
+</style>
