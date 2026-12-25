@@ -6,6 +6,10 @@ const mineplayer = PROJECTS.find((project) => project.slug === "mineplayer")!;
 const homepage = PROJECTS.find(
   (project) => project.slug === "browser-homepage",
 )!;
+const homepageNext = PROJECTS.find(
+  (project) => project.slug === "browser-homepage-next",
+)!;
+const ddcSite = PROJECTS.find((project) => project.slug === "ddc-website")!;
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import BigProjectGrid from "@/components/page/Projects/BigProjectGrid.astro";
@@ -16,6 +20,8 @@ import CfBotBg from "@/assets/pages/projects/thumbnails/cfbot.svg";
 import MPLogo from "@/assets/pages/projects/logos/mineplayer.svg";
 import MPBg from "@/assets/pages/projects/thumbnails/mineplayer.svg";
 import BrowserHomepageBg from "@/assets/pages/projects/thumbnails/browser-homepage.svg";
+import BrowserHomepageNextBg from "@/assets/pages/projects/thumbnails/browser-homepage-next.svg";
+import DdcBg from "@/assets/pages/projects/thumbnails/ddc-website.svg";
 
 import "@styles/content.css";
 import SmallProjectCard from "@/components/page/Projects/SmallProjectCard.astro";
@@ -33,6 +39,20 @@ import { FolderBookmark } from "@lucide/astro";
     <BigProjectGrid />
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <SmallProjectCard
+        title={ddcSite.name}
+        description={ddcSite.description ?? ""}
+        backgroundImage={DdcBg}
+        project={ddcSite}
+      />
+
+      <SmallProjectCard
+        title={homepageNext.name}
+        description={homepageNext.description ?? ""}
+        backgroundImage={BrowserHomepageNextBg}
+        project={homepageNext}
+      />
+
       <SmallProjectCard
         title={cfbot.name}
         description={cfbot.description ?? ""}

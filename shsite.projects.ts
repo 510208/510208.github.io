@@ -237,6 +237,24 @@ export const PROJECTS: Project[] = [
     topics: ["discord-bot", "discord.py", "minecraft", "python", "open-source"],
     license: "GNU General Public License v3.0",
   },
+  // Browser Homepage Next
+  {
+    type: "url",
+    slug: "browser-homepage-next",
+    name: "Browser Homepage Next",
+    opengraphImageUrl:
+      "https://github.com/510208/browser-homepage-next/raw/main/docs/assets/screenshot.png",
+    description:
+      "一個開箱即用的瀏覽器首頁，把舊版Browser Homepage的界面改的更美觀，並加入更多資訊，包含天氣、裝置狀態與各種小工具",
+    html_url: "https://github.com/510208/browser-homepage-next",
+    language: [
+      { name: "JavaScript", icon: Javascript },
+      { name: "HTML5", icon: Html5 },
+      { name: "CSS3", icon: Tailwindcss },
+      { name: "ViteJS", icon: Vite },
+    ],
+    topics: ["homepage", "customizable", "javascript", "vite", "vitejs"],
+  },
   // Browser Homepage
   {
     type: "url",
