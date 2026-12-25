@@ -14,6 +14,15 @@ export interface FavoriteBook {
   pageColor?: string;
 }
 
+export interface FavoriteAudio {
+  title: string;
+  artist: string;
+  album?: string;
+  category?: string;
+  cover: ImageMetadata;
+  href: string;
+}
+
 export interface FavoritesConfig {
   page: {
     title: string;
@@ -24,5 +33,10 @@ export interface FavoritesConfig {
     title: string;
     englishTitle: string;
     books: FavoriteBook[];
+  }>;
+  audioSections: Array<{
+    title: string;
+    englishTitle: string;
+    items: FavoriteAudio[];
   }>;
 }

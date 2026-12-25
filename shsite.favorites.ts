@@ -15,6 +15,36 @@ import coverTakao from "@/assets/pages/likes/books/ameku-takao.webp"; // 天久�
 import coverGirumasu from "@/assets/pages/likes/books/girumasu.webp"; // 雖然是公會的櫃檯小姐，但因為不想加班所以打算獨自討伐迷宮頭目
 import coverLinkClick from "@/assets/pages/likes/books/link-click.webp"; // 時光代理人
 
+import song01 from "@/assets/pages/likes/audio/song-01.webp";
+import song02 from "@/assets/pages/likes/audio/song-02.webp";
+import song03 from "@/assets/pages/likes/audio/song-03.webp";
+import song04 from "@/assets/pages/likes/audio/song-04.webp";
+import song05 from "@/assets/pages/likes/audio/song-05.webp";
+import song06 from "@/assets/pages/likes/audio/song-06.webp";
+import song07 from "@/assets/pages/likes/audio/song-07.webp";
+import song08 from "@/assets/pages/likes/audio/song-08.webp";
+import song09 from "@/assets/pages/likes/audio/song-09.webp";
+import song10 from "@/assets/pages/likes/audio/song-10.webp";
+import song11 from "@/assets/pages/likes/audio/song-11.webp";
+import song12 from "@/assets/pages/likes/audio/song-12.webp";
+import song13 from "@/assets/pages/likes/audio/song-13.webp";
+import song14 from "@/assets/pages/likes/audio/song-14.webp";
+import song15 from "@/assets/pages/likes/audio/song-15.webp";
+import song16 from "@/assets/pages/likes/audio/song-16.webp";
+import song17 from "@/assets/pages/likes/audio/song-17.webp";
+import song18 from "@/assets/pages/likes/audio/song-18.webp";
+import song19 from "@/assets/pages/likes/audio/song-19.webp";
+import song20 from "@/assets/pages/likes/audio/song-20.webp";
+import music01 from "@/assets/pages/likes/audio/music-01.webp";
+import music02 from "@/assets/pages/likes/audio/music-02.webp";
+import music03 from "@/assets/pages/likes/audio/music-03.webp";
+import music04 from "@/assets/pages/likes/audio/music-04.webp";
+import music05 from "@/assets/pages/likes/audio/music-05.webp";
+import music06 from "@/assets/pages/likes/audio/music-06.webp";
+import music07 from "@/assets/pages/likes/audio/music-07.webp";
+import music08 from "@/assets/pages/likes/audio/music-08.webp";
+import music09 from "@/assets/pages/likes/audio/music-09.webp";
+
 const favorites = {
   page: {
     title: "收藏",
@@ -187,6 +217,122 @@ const favorites = {
             "跨時間點的題材本來就不好寫，還得確保事件不會卡到，製作單位真的好強Orz。內容很精彩，九彎十八拐還可能只是表象；對人性的描寫也是極為深入，把人性的善良與醜惡在動畫中表現的淋漓盡致。",
           spineColor: "#ccc4a9",
         },
+      ],
+    },
+  ],
+  audioSections: [
+    {
+      title: "歌曲",
+      englishTitle: "Songs",
+      items: [
+        {
+          title: "向東",
+          artist: "洛天依",
+          cover: song01,
+          category: "Vocaloid",
+          href: "",
+        },
+        {
+          title: "達拉崩吧",
+          artist: "洛天依 / 言和",
+          cover: song02,
+          category: "Vocaloid",
+          href: "",
+        },
+        { title: "自渡", artist: "周深", cover: song03, href: "" },
+        { title: "千萬次想像", artist: "江南", cover: song04, href: "" },
+        { title: "半生雪", artist: "是七叔呢", cover: song05, href: "" },
+        { title: "無忘", artist: "周深", cover: song06, href: "" },
+        { title: "皇帝不容易", artist: "周深", cover: song07, href: "" },
+        {
+          title: "海闊天空",
+          artist: "Beyond",
+          album: "海闊天空",
+          cover: song08,
+          href: "",
+        },
+        {
+          title: "光輝歲月",
+          artist: "Beyond",
+          album: "命運派對",
+          cover: song09,
+          href: "",
+        },
+        { title: "父親", artist: "筷子兄弟", cover: song10, href: "" },
+        { title: "起風了", artist: "買辣椒也用券", cover: song11, href: "" },
+        {
+          title: "小さな恋のうた",
+          artist: "高木さん",
+          cover: song12,
+          href: "",
+        },
+        { title: "沉默是金", artist: "張國榮", cover: song13, href: "" },
+        { title: "用心良苦", artist: "張宇", cover: song14, href: "" },
+        {
+          title: "Tell Your World",
+          artist: "livetune feat. 初音未來",
+          cover: song15,
+          category: "Vocaloid",
+          href: "",
+        },
+        { title: "孤勇者", artist: "陳奕迅", cover: song16, href: "" },
+        { title: "默", artist: "那英", cover: song17, href: "" },
+        {
+          title: "愛的可能",
+          artist: "葉蒨文",
+          album: "Inside Out",
+          cover: song18,
+          href: "",
+        },
+        { title: "明天會更好", artist: "群星", cover: song19, href: "" },
+        {
+          title: "人是貓",
+          artist: "張卡斯（洛天依）",
+          cover: song20,
+          category: "Vocaloid",
+          href: "",
+        },
+      ],
+    },
+    {
+      title: "音樂",
+      englishTitle: "Music",
+      items: [
+        { title: "風嶼", artist: "閆東煒", cover: music01, href: "" },
+        { title: "螢火蟲之怨", artist: "閆東煒", cover: music01, href: "" },
+        { title: "光（Hikari）", artist: "姜米條", cover: music02, href: "" },
+        {
+          title: "Leave All Behind",
+          artist: "rider",
+          cover: music03,
+          href: "",
+        },
+        {
+          title: "Spasmodic（痙攣）",
+          artist: "姜米條☆颶風~♫元力上人♫",
+          cover: music04,
+          href: "",
+        },
+        {
+          title: "PANDORA PARADOXXX",
+          artist: "Sakuzyo",
+          cover: music05,
+          href: "",
+        },
+        { title: "系ぎて", artist: "rintaro soma", cover: music06, href: "" },
+        {
+          title: "Ποσειδών",
+          artist: "1112 vs. Star*",
+          cover: music07,
+          href: "",
+        },
+        {
+          title: "What do you want more than a happy ending?",
+          artist: "Apo11o『HALO』program ft. 安月名莉子×大瀨良あい",
+          cover: music08,
+          href: "",
+        },
+        { title: "MOBILYS", artist: "Dachs", cover: music09, href: "" },
       ],
     },
   ],
