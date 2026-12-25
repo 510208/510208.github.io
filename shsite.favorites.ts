@@ -13,7 +13,7 @@ import coverShioSatou from "@/assets/pages/likes/books/shiosatou.webp"; // 冷�
 import coverPainoko from "@/assets/pages/likes/books/painoko.webp"; // 學姊是男孩
 import coverTakao from "@/assets/pages/likes/books/ameku-takao.webp"; // 天久鷹央的推理病歷表
 import coverGirumasu from "@/assets/pages/likes/books/girumasu.webp"; // 雖然是公會的櫃檯小姐，但因為不想加班所以打算獨自討伐迷宮頭目
-import coverLinkClick from "@/assets/pages/likes/books/link-click.webp";
+import coverLinkClick from "@/assets/pages/likes/books/link-click.webp"; // 時光代理人
 
 const favorites = {
   page: {
@@ -46,6 +46,7 @@ const favorites = {
           cover: coverItem,
           tags: ["異能", "戰鬥", "少女"],
           rating: 4.5,
+          quote: "我·一·定·要·殺·了·你·哦",
           thoughts: "欸等等突然發現我還沒看，麥野別轟我:(",
           spineColor: "#d8c9ab",
         },
@@ -66,6 +67,7 @@ const favorites = {
           cover: coverShuuKura,
           tags: ["校園", "青春", "百合"],
           rating: 4.7,
+          quote: "仙台家樓下的五金行老闆怕不是已經開上籃寶堅尼了",
           thoughts:
             "作者不要再拖了宮城仙台快點結婚快點，然後仙台妳的理性螺絲是哪裡買的品質那麼差💀💀💀",
           spineColor: "#8892a6",
@@ -76,7 +78,8 @@ const favorites = {
           creators: "夕蜜柑 / 狐印",
           cover: coverBofuri,
           tags: ["奇幻", "遊戲", "喜劇"],
-          rating: 4,
+          rating: 3.9,
+          quote: "大楓樹根本是奇葩技能博覽會吧 by.NWO官方",
           thoughts:
             "總覺得到後來作者已經放開來寫各種奇怪的技能了，所以NWO這麼自由的MMO帳號哪裡開？\n高中再回去看突然發現莎莉跟梅普露你們兩個肯定是姛ww",
           spineColor: "#252832",
@@ -87,7 +90,7 @@ const favorites = {
           creators: "長岡マキ子 / magako",
           cover: coverKimiZaro,
           tags: ["校園", "創作", "喜劇"],
-          rating: 4,
+          rating: 3.9,
           thoughts:
             "雖然風評好像不太好（可能是月愛的問題吧）不過很甜很美味ww然後漸漸就從粉變黃了，一如既往的等我朋友借我身份證",
           spineColor: "#ecdfcb",
@@ -99,6 +102,7 @@ const favorites = {
           cover: coverTemsura,
           tags: ["異世界", "奇幻", "冒險"],
           rating: 4.5,
+          quote: "我可不是壞史萊姆喲",
           thoughts:
             "忠誠萌王🛐如果要轉生去異世界的話我選擇坦派斯特，應該是目前最安全的地方了ww",
           spineColor: "#485963",
@@ -109,9 +113,10 @@ const favorites = {
           creators: "三上弓怜 / 竹嶋笑空",
           cover: coverWatanare,
           tags: ["校園", "戀愛", "百合"],
-          rating: 4.5,
+          rating: 4.9,
+          quote: "「我……愛上妳了」「等等！說好的做朋友呢」",
           thoughts:
-            "浴黃大帝甘織玲奈子你哪裡像是陰角了......我不管反正我要叫它「我與班上第一第二第三第四可愛的女生成為朋友」。什麼你說浴黃大帝哪來嗎？啊小說版一集至少洗一次澡你就說是不是浴黃大帝吧XDD",
+            "小說的部分作者感覺很擅長埋伏筆，值得我多嗑一點來學習ww\n浴黃大帝甘織玲奈子你哪裡像是陰角了......我不管反正我要叫它「我與班上第一第二第三第四可愛的女生成為朋友」。什麼你說浴黃大帝哪來嗎？啊小說版一集至少洗一次澡你就說是不是浴黃大帝吧XDD",
           spineColor: "#ef7d9f",
         },
         {
@@ -120,7 +125,8 @@ const favorites = {
           creators: "塀",
           cover: coverKamiinaBotan,
           tags: ["日常", "美食", "百合"],
-          rating: 4,
+          rating: 5.0,
+          quote: "我想要舍監的舌頭",
           thoughts:
             "從沒想過粉毛萬雌王除了甘織玲奈子還有別人，牡丹快點帶著舍長來台灣結婚。喔對劇透注意這部有刀子（對郡上學姐的部分），還有史上最強（百合）戰力台灣人張景嵐w\n快點包一包來台灣結婚得了w",
           spineColor: "#8b9a75",
@@ -131,9 +137,55 @@ const favorites = {
           creators: "猿渡かざみ / Aちき",
           cover: coverShioSatou,
           tags: ["校園", "戀愛", "青春"],
-          rating: 4,
+          rating: 4.2,
           thoughts: "好甜好甜好甜好甜咕嚕嚕......",
           spineColor: "#4e7d82",
+        },
+        {
+          slug: "painoko",
+          title: "學姊是男孩",
+          creators: "pom",
+          cover: coverPainoko,
+          tags: ["校園", "裏百合", "BL", "偽娘"],
+          rating: 4.6,
+          quote: "這樣我就可以同時享受男生的學姊跟女生的學姊了對吧",
+          thoughts:
+            "拜託不要刀真琴......\n這部是在YT Shorts上滑到的，不得不說這種題材我還是第一次看到，而且還挺不賴的www",
+          spineColor: "#ccc4a9",
+        },
+        {
+          slug: "ameku-takao",
+          title: "天久鷹央的推理病歷表",
+          creators: "知念實希人",
+          cover: coverTakao,
+          tags: ["懸疑", "推理", "驚悚"],
+          rating: 3.4,
+          quote: "你的（病症）——由我來診斷。",
+          thoughts:
+            "事件的部分寫的不錯、尤其是跟醫學知識結合，可以看得出作者身為醫師的專業，但反而情節比較沒有辦法讓我想很久。不過總體而言是部不錯的作品......然後鷹央好可愛w",
+          spineColor: "#ccc4a9",
+        },
+        {
+          slug: "girumasu",
+          title: "雖然是公會的櫃檯小姐，但因為不想加班所以打算獨自討伐迷宮頭目",
+          creators: "香坂マト/ Gaou",
+          cover: coverGirumasu,
+          tags: ["搞笑", "異世界", "戰鬥"],
+          rating: 3.0,
+          thoughts:
+            "普通，就是看個爽而已，然後就是因為這部名字太長才讓我這個頁面不在書底下顯示名稱，真是謝謝喔",
+          spineColor: "#ccc4a9",
+        },
+        {
+          slug: "link-click",
+          title: "時光代理人",
+          creators: "瀾映畫",
+          cover: coverLinkClick,
+          tags: ["異能", "推理", "戰鬥"],
+          rating: 4.8,
+          thoughts:
+            "跨時間點的題材本來就不好寫，還得確保事件不會卡到，製作單位真的好強Orz。內容很精彩，九彎十八拐還可能只是表象；對人性的描寫也是極為深入，把人性的善良與醜惡在動畫中表現的淋漓盡致。",
+          spineColor: "#ccc4a9",
         },
       ],
     },
