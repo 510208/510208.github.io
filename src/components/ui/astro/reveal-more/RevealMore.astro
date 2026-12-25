@@ -91,7 +91,8 @@ const motionSafeArea = 32;
     box-sizing: border-box;
     margin-top: -2rem;
     padding-top: 2rem;
-    overflow: hidden;
+    overflow: clip;
+    contain: paint;
     transition: max-height 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
