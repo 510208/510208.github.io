@@ -135,14 +135,20 @@ const ratingPercentage = `${(book.rating / 5) * 100}%`;
 
 <style>
   .favorite-quote {
-    position: relative;
     display: flex;
     width: 100%;
     min-height: 4rem;
     align-items: center;
     justify-content: center;
-    padding: 1rem 3.75rem;
-    overflow: hidden;
+    padding: 1rem 3rem;
+  }
+
+  .favorite-quote p {
+    position: relative;
+    z-index: 0;
+    width: fit-content;
+    max-width: 100%;
+    isolation: isolate;
     color: var(--color-stone-400);
     font-family: var(--font-chenyuluoyan);
     font-size: 1.5rem;
@@ -150,9 +156,10 @@ const ratingPercentage = `${(book.rating / 5) * 100}%`;
     text-align: center;
   }
 
-  .favorite-quote::before,
-  .favorite-quote::after {
+  .favorite-quote p::before,
+  .favorite-quote p::after {
     position: absolute;
+    z-index: -1;
     width: 3rem;
     height: 3rem;
     color: var(--color-stone-800);
@@ -163,17 +170,18 @@ const ratingPercentage = `${(book.rating / 5) * 100}%`;
     pointer-events: none;
   }
 
-  .favorite-quote::before {
-    top: 0;
-    left: 3rem;
+  .favorite-quote p::before {
+    top: 50%;
+    left: -1rem;
     content: "“";
+    transform: translateY(-65%);
   }
 
-  .favorite-quote::after {
-    right: 3rem;
-    bottom: 0;
+  .favorite-quote p::after {
+    right: -1rem;
+    bottom: 50%;
     content: "”";
-    transform: translateY(0.5rem);
+    transform: translateY(65%);
   }
 
   .favorite-rating::after {
