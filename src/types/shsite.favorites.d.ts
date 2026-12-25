@@ -8,6 +8,7 @@ export interface FavoriteBook {
   tags: string[];
   featuredTag?: string;
   rating: number;
+  quote?: string;
   thoughts: string;
   spineColor?: string;
   pageColor?: string;

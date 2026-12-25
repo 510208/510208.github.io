@@ -114,6 +114,14 @@ const ratingPercentage = `${(book.rating / 5) * 100}%`;
           </div>
         </div>
 
+        {
+          book.quote && (
+            <blockquote class="favorite-quote">
+              <p>{book.quote}</p>
+            </blockquote>
+          )
+        }
+
         <div class="rounded-2xl bg-stone-800 px-4 py-3">
           <h3 class="mb-2 text-stone-400">心得</h3>
           <p id={thoughtsId} class="leading-relaxed text-stone-300">
@@ -126,6 +134,48 @@ const ratingPercentage = `${(book.rating / 5) * 100}%`;
 </Dialog>
 
 <style>
+  .favorite-quote {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 4rem;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 3.75rem;
+    overflow: hidden;
+    color: var(--color-stone-400);
+    font-family: var(--font-chenyuluoyan);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .favorite-quote::before,
+  .favorite-quote::after {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-stone-800);
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .favorite-quote::before {
+    top: 0;
+    left: 3rem;
+    content: "“";
+  }
+
+  .favorite-quote::after {
+    right: 3rem;
+    bottom: 0;
+    content: "”";
+    transform: translateY(0.5rem);
+  }
+
   .favorite-rating::after {
     position: absolute;
     inset: 0 auto 0 0;

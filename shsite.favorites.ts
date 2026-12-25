@@ -1,15 +1,19 @@
 import type { FavoritesConfig } from "@/types/shsite.favorites";
 
 import coverShuuKura from "@/assets/pages/likes/books/shuukura.webp"; // 週次
-import coverKimiZaro from "@/assets/pages/likes/books/kimizaro.webp";
-import coverWatanare from "@/assets/pages/likes/books/watanare.webp";
-import coverBofuri from "@/assets/pages/likes/books/bofuri.webp";
-import coverKamiinaBotan from "@/assets/pages/likes/books/kamiinabotan.webp";
-import coverItem from "@/assets/pages/likes/books/item.webp";
-import coverRailgun from "@/assets/pages/likes/books/railgun.webp";
-import coverGijiHarem from "@/assets/pages/likes/books/giji-harem.webp";
-import coverTemsura from "@/assets/pages/likes/books/temsura.webp";
-import coverShioSatou from "@/assets/pages/likes/books/shiosatou.webp";
+import coverKimiZaro from "@/assets/pages/likes/books/kimizaro.webp"; // 戀愛光譜
+import coverWatanare from "@/assets/pages/likes/books/watanare.webp"; // 我們不可能成為戀人！絕對不行。（※似乎可行？）
+import coverBofuri from "@/assets/pages/likes/books/bofuri.webp"; // 怕痛
+import coverKamiinaBotan from "@/assets/pages/likes/books/kamiinabotan.webp"; // 上伊那牡丹，醉姿如百合
+import coverItem from "@/assets/pages/likes/books/item.webp"; // 某暗部的少女共棲
+import coverRailgun from "@/assets/pages/likes/books/railgun.webp"; // 科學超電磁砲
+import coverGijiHarem from "@/assets/pages/likes/books/giji-harem.webp"; // 模擬後宮體驗
+import coverTemsura from "@/assets/pages/likes/books/temsura.webp"; // 關於我轉生變成史萊姆這檔事
+import coverShioSatou from "@/assets/pages/likes/books/shiosatou.webp"; // 冷淡的佐藤同學只對我撒嬌
+import coverPainoko from "@/assets/pages/likes/books/painoko.webp"; // 學姊是男孩
+import coverTakao from "@/assets/pages/likes/books/ameku-takao.webp"; // 天久鷹央的推理病歷表
+import coverGirumasu from "@/assets/pages/likes/books/girumasu.webp"; // 雖然是公會的櫃檯小姐，但因為不想加班所以打算獨自討伐迷宮頭目
+import coverLinkClick from "@/assets/pages/likes/books/link-click.webp";
 
 const favorites = {
   page: {
@@ -30,6 +34,7 @@ const favorites = {
           tags: ["異能", "日常", "青春"],
           featuredTag: "我老婆（X",
           rating: 5,
+          quote: "你指尖躍動的電光，是我此生不變的信仰",
           thoughts:
             "其實是因為我老妹從家裡MOD找出來我才開始看，結果因為學都的背景設定跟我自己的文章很切合所以就愛上了，神作永遠都是神作",
           spineColor: "#8f2935",
