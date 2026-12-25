@@ -1,0 +1,26 @@
+---
+import type { FavoriteBook } from "@/types/shsite.favorites";
+import RevealMore from "@/components/ui/astro/reveal-more/RevealMore.astro";
+import FavoriteBookItem from "./FavoriteBook.astro";
+
+interface Props {
+  books: FavoriteBook[];
+}
+
+const { books } = Astro.props;
+---
+
+<RevealMore collapsedHeight={520}>
+  <ul
+    class="grid grid-cols-[repeat(auto-fit,minmax(13.75rem,1fr))] gap-x-4 gap-y-12 pb-6"
+    aria-label="收藏作品"
+  >
+    {
+      books.map((book) => (
+        <li class="flex min-w-0 justify-center">
+          <FavoriteBookItem book={book} />
+        </li>
+      ))
+    }
+  </ul>
+</RevealMore>

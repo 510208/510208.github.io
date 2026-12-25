@@ -1,0 +1,137 @@
+---
+import { Image } from "astro:assets";
+import { X } from "@lucide/astro";
+import type { FavoriteBook as FavoriteBookData } from "@/types/shsite.favorites";
+import Book from "@/components/ui/astro/book/Book.astro";
+import Badge from "@/components/ui/astro/badge/Badge.astro";
+import Card from "@/components/ui/astro/card/Card.astro";
+import CardContent from "@/components/ui/astro/card/CardContent.astro";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/astro/dialog";
+
+interface Props {
+  book: FavoriteBookData;
+}
+
+const { book } = Astro.props;
+const titleId = `favorite-${book.slug}-title`;
+const thoughtsId = `favorite-${book.slug}-thoughts`;
+const ratingPercentage = `${(book.rating / 5) * 100}%`;
+---
+
+<Dialog class="favorite-book">
+  <DialogTrigger
+    class="group block w-full cursor-pointer rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-stone-50"
+    aria-label={`查看《${book.title}》的收藏心得`}
+  >
+    <Book
+      cover={book.cover}
+      spineColor={book.spineColor}
+      pageColor={book.pageColor}
+    />
+    <span class="sr-only">{book.title}</span>
+  </DialogTrigger>
+
+  <DialogContent
+    aria-labelledby={titleId}
+    aria-describedby={thoughtsId}
+    class="w-[min(40.125rem,calc(100vw-2rem))]"
+  >
+    <Card
+      flush
+      class="max-h-[calc(100dvh-2rem)] min-h-[30rem] max-w-160 overflow-y-auto rounded-2xl"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-44 overflow-hidden"
+        aria-hidden="true"
+      >
+        <Image
+          src={book.cover}
+          alt=""
+          class="h-full w-full scale-110 object-cover opacity-60 blur-2xl"
+          widths={[700]}
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-stone-900/10 to-stone-900"
+        >
+        </div>
+      </div>
+
+      <DialogClose
+        class="absolute top-3 right-3 z-20 inline-flex size-9 items-center justify-center rounded-full text-stone-200 hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-50"
+        aria-label="關閉收藏心得"
+      >
+        <X class="size-5" aria-hidden="true" />
+      </DialogClose>
+
+      <CardContent
+        class="relative flex flex-col gap-4 px-5 pt-15 pb-4 sm:px-13"
+      >
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+          <Image
+            src={book.cover}
+            alt={`《${book.title}》封面`}
+            class="h-40 w-[7.0625rem] shrink-0 rounded-lg object-cover shadow-lg"
+            widths={[226]}
+          />
+
+          <div class="flex min-w-0 flex-col items-start gap-1.5">
+            <h2
+              id={titleId}
+              class="text-2xl leading-tight font-bold sm:text-3xl"
+            >
+              {book.title}
+            </h2>
+            <p class="text-sm text-stone-400">{book.creators}</p>
+
+            <div class="flex flex-wrap gap-2" aria-label="作品標籤">
+              {book.tags.map((tag) => <Badge variant="secondary">{tag}</Badge>)}
+              {
+                book.featuredTag && (
+                  <Badge variant="warning">{book.featuredTag}</Badge>
+                )
+              }
+            </div>
+
+            <div
+              class="flex items-center gap-2 rounded-lg bg-stone-800 px-3 py-1 text-xs"
+              aria-label={`評分 ${book.rating.toFixed(1)}，滿分 5 分`}
+            >
+              <span class="text-stone-400">評分</span>
+              <span
+                class="favorite-rating relative tracking-wider text-stone-600"
+                style={`--rating-width: ${ratingPercentage}`}
+                aria-hidden="true"
+              >
+                ★★★★★
+              </span>
+              <span class="text-stone-200">{book.rating.toFixed(1)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-stone-800 px-4 py-3">
+          <h3 class="mb-2 text-stone-400">心得</h3>
+          <p id={thoughtsId} class="leading-relaxed text-stone-300">
+            {book.thoughts}
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  </DialogContent>
+</Dialog>
+
+<style>
+  .favorite-rating::after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--rating-width);
+    overflow: hidden;
+    color: #8d662b;
+    content: "★★★★★";
+  }
+</style>
