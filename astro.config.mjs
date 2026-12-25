@@ -103,17 +103,11 @@ export default defineConfig({
     critters(),
     mdx(),
     fontSubsetPlugin([
-      { targetFontPrefix: 'Noto Sans TC' },
-      { targetFontPrefix: 'Inter' },
       {
         targetClass: 'font-funny',
         targetFontPrefix: 'ChenYuluoyan',
       },
       { targetFontPrefix: 'Maple Font' },
-      {
-        targetClass: 'font-lxgw',
-        targetFontPrefix: 'LXGW Heart Serif CL',
-      }
     ]),
   ],
 
