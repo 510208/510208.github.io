@@ -2,6 +2,7 @@
 import PageLayout from "@/layouts/PageLayout.astro";
 import SectionTitle from "@/components/common/SectionTitle.astro";
 import FavoriteBooksGrid from "@/components/page/Likes/FavoriteBooksGrid.astro";
+import FavoriteAudioGrid from "@/components/page/Likes/FavoriteAudioGrid.astro";
 import favorites from "@shFavorites";
 
 import "@styles/content.css";
@@ -24,6 +25,23 @@ import "@styles/content.css";
             english={section.englishTitle}
           />
           <FavoriteBooksGrid books={section.books} />
+        </section>
+      );
+    })
+  }
+
+  {
+    favorites.audioSections.map((section, index) => {
+      const sectionId = `favorites-audio-section-${index}`;
+
+      return (
+        <section class="mb-16" aria-labelledby={sectionId}>
+          <SectionTitle
+            id={sectionId}
+            chinese={section.title}
+            english={section.englishTitle}
+          />
+          <FavoriteAudioGrid items={section.items} label={section.title} />
         </section>
       );
     })
