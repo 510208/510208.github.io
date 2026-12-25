@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+import "../../dialog.css";
+
+type Props = HTMLAttributes<"dialog">;
+
+const {
+  class: className,
+  id = `dialog-${crypto.randomUUID()}`,
+  ...props
+} = Astro.props;
+---
+
+<dialog
+  {...props}
+  id={id}
+  data-slot="dialog-content"
+  data-state="closed"
+  class={cn(className)}
+>
+  <slot />
+</dialog>
+

@@ -1,0 +1,23 @@
+dialog[data-slot="dialog-content"] {
+  --dialog-backdrop-opacity: 0;
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+dialog[data-slot="dialog-content"]::backdrop {
+  background: rgb(0 0 0 / var(--dialog-backdrop-opacity));
+}
+
+dialog[data-slot="dialog-content"]:focus {
+  outline: none;
+}
+
