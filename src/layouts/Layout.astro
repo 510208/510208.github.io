@@ -284,6 +284,11 @@ import { Font } from "astro:assets";
       smoothWheel: true,
     });
 
+    // 動態區段改變文件高度時，同步 Lenis 的捲動上限與目前位置。
+    window.addEventListener("sh:layout-resize", () => {
+      lenis.resize();
+    });
+
     function raf(time: number) {
       lenis.raf(time);
       requestAnimationFrame(raf);

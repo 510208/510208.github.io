@@ -23,6 +23,7 @@ const motionSafeArea = 32;
   {...props}
   data-slot="reveal-more"
   data-collapsed-height={collapsedHeight}
+  data-motion-safe-area={motionSafeArea}
   class={cn("relative block", className)}
 >
   <div
@@ -52,6 +53,8 @@ const motionSafeArea = 32;
 
 <script>
   class RevealMore extends HTMLElement {
+    private resizeObserver?: ResizeObserver;
+
     connectedCallback() {
       if (this.dataset.initialized === "true") return;
 
@@ -65,6 +68,55 @@ const motionSafeArea = 32;
       if (!content || !trigger) return;
 
       this.dataset.initialized = "true";
+
+      const collapsedHeight = Number(this.dataset.collapsedHeight);
+      const motionSafeArea = Number(this.dataset.motionSafeArea);
+      const contentRoot = content.firstElementChild;
+
+      if (!contentRoot) return;
+
+      const notifyLayoutResize = () => {
+        window.dispatchEvent(new CustomEvent("sh:layout-resize"));
+      };
+
+      const alignCollapsedHeight = () => {
+        if (this.dataset.expanded === "true") return;
+
+        const items = Array.from(contentRoot.children).filter(
+          (item): item is HTMLElement => item instanceof HTMLElement,
+        );
+
+        if (!items.length) return;
+
+        const contentTop = content.getBoundingClientRect().top;
+        const maximumHeight = collapsedHeight + motionSafeArea;
+        const itemBottoms = items.map(
+          (item) => item.getBoundingClientRect().bottom - contentTop,
+        );
+        const completeItemBottoms = itemBottoms.filter(
+          (bottom) => bottom <= maximumHeight + 1,
+        );
+
+        // 若第一個物件本身高於設定值，仍完整顯示第一個物件。
+        const alignedHeight = completeItemBottoms.length
+          ? Math.max(...completeItemBottoms)
+          : Math.min(...itemBottoms);
+
+        content.style.maxHeight = `${Math.ceil(alignedHeight)}px`;
+      };
+
+      this.resizeObserver = new ResizeObserver(() => {
+        requestAnimationFrame(() => {
+          alignCollapsedHeight();
+          notifyLayoutResize();
+        });
+      });
+      this.resizeObserver.observe(contentRoot);
+      this.resizeObserver.observe(content);
+
+      document.fonts.ready.then(alignCollapsedHeight);
+      requestAnimationFrame(alignCollapsedHeight);
+
       trigger.addEventListener("click", () => {
         content.style.maxHeight = `${content.scrollHeight}px`;
         trigger.setAttribute("aria-expanded", "true");
@@ -78,6 +130,10 @@ const motionSafeArea = 32;
           { once: true },
         );
       });
+    }
+
+    disconnectedCallback() {
+      this.resizeObserver?.disconnect();
     }
   }
 
