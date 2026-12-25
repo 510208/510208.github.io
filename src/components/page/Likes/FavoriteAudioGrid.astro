@@ -1,0 +1,39 @@
+---
+import type { FavoriteAudio } from "@/types/shsite.favorites";
+import Album from "@/components/ui/astro/work/Album.astro";
+import RevealMore from "@/components/ui/astro/reveal-more/RevealMore.astro";
+
+interface Props {
+  items: FavoriteAudio[];
+  label: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<RevealMore collapsedHeight={500}>
+  <ul
+    class="grid grid-cols-[repeat(auto-fit,minmax(13.75rem,1fr))] gap-4 pb-6"
+    aria-label={label}
+  >
+    {
+      items.map((item) => (
+        <li class="flex min-w-0 justify-center">
+          <a
+            href={item.href}
+            class="block w-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-50"
+            aria-label={`前往${item.title}，${item.artist}`}
+          >
+            <Album
+              cover={item.cover.src}
+              title={item.title}
+              artist={item.artist}
+              album={item.album}
+              category={item.category}
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</RevealMore>

@@ -1,0 +1,360 @@
+---
+import Badge from "@/components/ui/astro/badge/Badge.astro";
+
+interface Props {
+  cover: string;
+  title: string;
+  artist: string;
+  album?: string;
+  category?: string;
+  alt?: string;
+}
+
+const {
+  cover,
+  title,
+  artist,
+  album,
+  category,
+  alt = `${title} - ${artist}`,
+} = Astro.props;
+
+const cardId = `album-card-${crypto.randomUUID()}`;
+---
+
+<div
+  class="album-card"
+  id={cardId}
+  style={`--album-image: url("${cover}")`}
+  aria-label={`${title}，${artist}${album ? `，收錄於 ${album}` : ""}`}
+>
+  <!-- 專輯封面 -->
+  <div class="album-cover" role="img" aria-label={alt}></div>
+
+  <!-- 右上角分類標籤 -->
+  {
+    category && (
+      <Badge
+        variant="dark"
+        class="album-badge absolute top-2 right-2 z-10"
+      >
+        {category}
+      </Badge>
+    )
+  }
+
+  <!-- 歌曲資訊 -->
+  <div class="album-info">
+    <h3>{title}</h3>
+
+    <div class="album-meta">
+      <span>{artist}</span>
+      {album && <span class="album-meta-dot" aria-hidden="true" />}
+      {album && <span>{album}</span>}
+    </div>
+  </div>
+
+  <!-- CD 光碟 -->
+  <div class="album-disc-position">
+    <div class="album-disc">
+      <div class="disc-face"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .album-card {
+    --card-radius: 8px;
+
+    position: relative;
+    isolation: isolate;
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    background: #292524;
+
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+
+    cursor: pointer;
+  }
+
+  /* 專輯封面 */
+  .album-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: var(--album-image);
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* 歌曲資訊 */
+  .album-info {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 36px 12px 16px;
+
+    color: #fafaf9;
+    background: linear-gradient(to bottom, transparent, #292524);
+  }
+
+  /* 漸進模糊背景 */
+  .album-info::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    mask-image: linear-gradient(to bottom, transparent 0%, black 80%);
+
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 80%);
+  }
+
+  .album-info h3 {
+    position: relative;
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* 作者與專輯資訊 */
+  .album-meta {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    min-width: 0;
+
+    color: #a6a09b;
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .album-meta span:not(.album-meta-dot) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .album-meta-dot {
+    flex: 0 0 3px;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* CD 定位外層 */
+  .album-disc-position {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+
+    width: 70%;
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* CD 動畫外層 */
+  .album-disc {
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(55px) rotateY(-80deg);
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+
+    backface-visibility: hidden;
+  }
+
+  /* CD 表面 */
+  .disc-face {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background-image: var(--album-image);
+    background-size: cover;
+    background-position: center;
+
+    /* 保留外圈，挖空中央 */
+    -webkit-mask-image: radial-gradient(
+      circle,
+      transparent 0 10%,
+      #000 10.5% 100%
+    );
+
+    mask-image: radial-gradient(circle, transparent 0 10%, #000 10.5% 100%);
+
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+
+  const cards = document.querySelectorAll<HTMLElement>(".album-card");
+
+  cards.forEach((card) => {
+    const badge = card.querySelector<HTMLElement>(".album-badge");
+    const info = card.querySelector<HTMLElement>(".album-info");
+    const disc = card.querySelector<HTMLElement>(".album-disc");
+    const cover = card.querySelector<HTMLElement>(".album-cover");
+    const discFace = card.querySelector<HTMLElement>(".disc-face");
+
+    if (!info || !disc || !cover || !discFace) {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    // 初始狀態
+    gsap.set([info, badge].filter(Boolean), {
+      autoAlpha: 1,
+      x: 0,
+      y: 0,
+    });
+
+    gsap.set(disc, {
+      x: 55,
+      rotationY: -80,
+      autoAlpha: 0,
+      transformPerspective: 900,
+      transformOrigin: "50% 50%",
+    });
+
+    gsap.set(cover, {
+      autoAlpha: 1,
+    });
+
+    gsap.set(discFace, {
+      rotationZ: 0,
+    });
+
+    if (reducedMotion) {
+      return;
+    }
+
+    // CD 持續旋轉
+    const spinTween = gsap.to(discFace, {
+      rotationZ: 360,
+      duration: 2.8,
+      ease: "none",
+      repeat: -1,
+      paused: true,
+    });
+
+    // Hover 進場
+    card.addEventListener("mouseenter", () => {
+      gsap.to(info, {
+        y: 28,
+        autoAlpha: 0,
+        duration: 0.45,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+
+      if (badge) {
+        gsap.to(badge, {
+          x: -40,
+          autoAlpha: 0,
+          duration: 0.4,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+
+      gsap.to(disc, {
+        x: 0,
+        rotationY: 0,
+        autoAlpha: 1,
+        duration: 0.85,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+
+      gsap.to(cover, {
+        autoAlpha: 0.6,
+        duration: 0.85,
+        overwrite: "auto",
+      });
+
+      spinTween.play();
+    });
+
+    // Hover 離場
+    card.addEventListener("mouseleave", () => {
+      gsap.to(info, {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.25,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
+
+      if (badge) {
+        gsap.to(badge, {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.25,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+
+      gsap.to(disc, {
+        x: 55,
+        rotationY: -80,
+        autoAlpha: 0,
+        duration: 0.25,
+        ease: "power2.in",
+        overwrite: "auto",
+      });
+
+      gsap.to(cover, {
+        autoAlpha: 1,
+        duration: 0.25,
+        overwrite: "auto",
+      });
+
+      spinTween.pause();
+    });
+  });
+</script>
