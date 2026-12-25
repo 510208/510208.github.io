@@ -21,7 +21,15 @@
 
 .project-gallery-image,
 .project-gallery-full-image {
-  @apply block h-full w-full object-cover;
+  @apply block h-full w-full;
+}
+
+.project-gallery-image {
+  @apply object-cover;
+}
+
+.project-gallery-full-image {
+  @apply object-contain;
 }
 
 .project-gallery-outgoing {
