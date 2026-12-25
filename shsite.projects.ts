@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
   {
     type: "internal",
     slug: "ddc-website",
-    name: "臺中一中數位創作研習社 社網",
+    name: "中一中數位創作研習社社網",
     description:
       "一個作業系統風格的網站，專為一中數創打造，由SamHacker主刀設計並與野蘑菇聯手繪圖，是台灣學生社團少有的佳作！",
     html_url: "https://github.com/tcfsh-ddc/tcfsh-ddc.github.io",
