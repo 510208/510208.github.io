@@ -13,15 +13,14 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #. js-lingui-id: s4Sa9O
-#: src/components/ui/astro/work/Album.astro:27
+#: src/components/ui/astro/work/Album.astro:29
 msgid "，收錄於 {0}"
-msgstr ""
+msgstr ", which was included in {0}"
 
 #. js-lingui-id: 5eVXlZ
 #: src/components/core/Footer.astro:102
 #: src/components/page/About/GameListClient.tsx:80
-#: src/components/page/sitemap/LinkCard.astro:48
-#: src/lib/projects/links.ts:16
+#: src/components/page/sitemap/LinkCard.astro:48 src/lib/projects/links.ts:16
 #: src/pages/projects/[slug].astro:165
 msgid "（另開新視窗）"
 msgstr "(Open in new window)"
@@ -61,11 +60,6 @@ msgstr "{0}'s icon"
 msgid "{0} 的縮圖"
 msgstr "{0}'s thumbnail"
 
-#. js-lingui-id: UiNEdW
-#: src/components/ui/astro/work/Album.astro:27
-#~ msgid "{0}，{1}，收錄於 {2}"
-#~ msgstr ""
-
 #. js-lingui-id: AOmWdd
 #: src/components/page/Home/compose/self-intro/SelfIntroLinkGridIcon.astro:17
 #: src/components/page/Home/compose/self-intro/SelfIntroLinkGridIcon.astro:48
@@ -82,14 +76,12 @@ msgid "{0}的{1}（另開新視窗）"
 msgstr "{0}'s {1} (Open in new window)"
 
 #. js-lingui-id: yBQbHw
-#: src/lib/dashboard/website.ts:87
-#: src/lib/dashboard/yt-feature.ts:69
+#: src/lib/dashboard/website.ts:87 src/lib/dashboard/yt-feature.ts:69
 msgid "{count} 人"
 msgstr "{count}"
 
 #. js-lingui-id: FY72ct
-#: src/lib/dashboard/github.ts:93
-#: src/lib/dashboard/instagram.ts:94
+#: src/lib/dashboard/github.ts:93 src/lib/dashboard/instagram.ts:94
 #: src/lib/dashboard/threads.ts:97
 msgid "{count} 位"
 msgstr "{count}"
@@ -102,7 +94,7 @@ msgstr "{count} repo(s)"
 #. js-lingui-id: NtN6t-
 #: src/components/page/Likes/FavoriteBook.astro:77
 msgid "《{0}》封面"
-msgstr ""
+msgstr "\"{0}\"'s cover"
 
 #. js-lingui-id: IxKPjE
 #: shsite.projects.ts:66
@@ -135,8 +127,7 @@ msgid "Discord私訊："
 msgstr "Discord DM:"
 
 #. js-lingui-id: gDSfHK
-#: src/lib/dashboard/github.ts:104
-#: src/lib/dashboard/github.ts:114
+#: src/lib/dashboard/github.ts:104 src/lib/dashboard/github.ts:114
 msgid "GitHub 公開儲存庫"
 msgstr "GitHub public repo"
 
@@ -152,9 +143,11 @@ msgstr "LigHTTP's Cookie Manager stores cookies in memory by default and destroy
 
 #. js-lingui-id: GvZW7j
 #: shsite.config.ts:223
-msgid "maimai DX，通稱ARGB投幣式電競滾筒洗衣機，除了一道三十貴到靠北以外真的很讚。還是要在自己的網站上抱怨一下，雙押我恨你...淦╰（‵□′）╯\n"
+msgid ""
+"maimai DX，通稱ARGB投幣式電競滾筒洗衣機，除了一道三十貴到靠北以外真的很讚。還是要在自己的網站上抱怨一下，雙押我恨你...淦╰（‵□′）╯\n"
 "喔對，不要問我為甚麼明明已經更新到CiRCLE了我圖還是放Prism Plus的，找不到咩你要幫我做嗎？"
-msgstr "maimai DX, a.k.a. the ARGB-powered arcade washing machine. It's honestly awesome, except for the fact that one round costs 30 bucks. Still, gotta vent about it on my own website: I fucking hate double notes... GOD DAMMIT ╰（‵□′）╯\n"
+msgstr ""
+"maimai DX, a.k.a. the ARGB-powered arcade washing machine. It's honestly awesome, except for the fact that one round costs 30 bucks. Still, gotta vent about it on my own website: I fucking hate double notes... GOD DAMMIT ╰（‵□′）╯\n"
 "Oh, and don't ask why I'm still using a PRiSM PLUS image when the game has already been updated to CiRCLE. I couldn't find one, okay? Are you gonna make one for me or what?"
 
 #. js-lingui-id: 2kwOMk
@@ -190,7 +183,8 @@ msgstr "Nether (formerly known as ObsidianCraftCoreBot) is a Discord bot for the
 #. js-lingui-id: gHNJei
 #: shsite.config.ts:205
 msgid "Phigros，俗稱屁股肉，是一款判定線患有嚴重過動症的音遊。重點是，完全免費啊你各位，每張譜都能享受到譜師的用（惡）心（意）。雖然我不是鴿遊，但這聽起來很不錯對吧（是在M幾點）"
-msgstr "Phigros is a rhythm game where the judgment line has a severe case of ADHD. And here's the best part: IT'S COMPLETELY FREE, PEOPLE! Every chart comes with a generous serving of the chart designer's (malicious) love and care.\n"
+msgstr ""
+"Phigros is a rhythm game where the judgment line has a severe case of ADHD. And here's the best part: IT'S COMPLETELY FREE, PEOPLE! Every chart comes with a generous serving of the chart designer's (malicious) love and care.\n"
 "\n"
 "I'm not a Phigros addict or anything, but that does sound pretty damn good, right?"
 
@@ -205,8 +199,7 @@ msgid "SamHacker 的隨想"
 msgstr "SamHacker's Thoughts"
 
 #. js-lingui-id: jP1_RB
-#: src/components/core/Footer.astro:35
-#: src/components/core/Header.astro:21
+#: src/components/core/Footer.astro:35 src/components/core/Header.astro:21
 msgid "SamHacker，首頁"
 msgstr "SamHacker, Homepage"
 
@@ -258,7 +251,7 @@ msgstr "A simple and highly customizable browser homepage that provides quick ac
 #. js-lingui-id: THggfp
 #: shsite.projects.ts:248
 msgid "一個開箱即用的瀏覽器首頁，把舊版Browser Homepage的界面改的更美觀，並加入更多資訊，包含天氣、裝置狀態與各種小工具"
-msgstr ""
+msgstr "An out-of-the-box browser homepage that changes the interface of the old Browser Homepage to be more beautiful and adds more information, including weather, device status and various gadgets"
 
 #. js-lingui-id: Bt5rgl
 #: shsite.projects.ts:358
@@ -308,13 +301,14 @@ msgstr "Project Sekai"
 #. js-lingui-id: 4wpYpS
 #: shsite.config.ts:214
 msgid "世界計畫，或稱斷觸計畫（對真的會斷觸），一款咪哭只是附加的音遊。不過我其實不是很喜歡就是了，世畫的判定真的有夠機歪www，會去玩主要只是去聽歌的。順便說一下我打台服的"
-msgstr "Project SEKAI, a.k.a. Project Disconnect (yes, your touch inputs really do stop registering), is a rhythm game where Miku is basically just a bonus feature. That said, I'm honestly not a huge fan. The judgement system is just ridiculously janky www. I mostly play it for the music anyway.\n"
+msgstr ""
+"Project SEKAI, a.k.a. Project Disconnect (yes, your touch inputs really do stop registering), is a rhythm game where Miku is basically just a bonus feature. That said, I'm honestly not a huge fan. The judgement system is just ridiculously janky www. I mostly play it for the music anyway.\n"
 "Oh, and by the way, I play on the Taiwanese server."
 
 #. js-lingui-id: _3R6Qz
 #: shsite.projects.ts:171
 msgid "中一中數位創作研習社社網"
-msgstr ""
+msgstr "TCFSH DDC Club website"
 
 #. js-lingui-id: qPo82Y
 #: src/components/core/Header.astro:14
@@ -344,7 +338,7 @@ msgstr "The following is the website navigation of this site. You can use this n
 #. js-lingui-id: Mru0mz
 #: src/components/page/Likes/FavoriteBook.astro:91
 msgid "作品標籤"
-msgstr ""
+msgstr "Work's tag"
 
 #. js-lingui-id: PfnhU9
 #: src/components/page/Home/sections/SelfIntroSection.astro:168
@@ -377,8 +371,7 @@ msgid "做介面用的軟體，技術太爛寫不出個什麼我畫個圖做夢�
 msgstr "The software used to make the interface is too poor to write anything. Can I just draw a picture and dream about it?"
 
 #. js-lingui-id: dRbnA3
-#: shsite.config.ts:62
-#: src/components/page/Home/sections/HeroSection.astro:111
+#: shsite.config.ts:62 src/components/page/Home/sections/HeroSection.astro:111
 #: src/pages/dashboard.astro:9
 msgid "儀表板"
 msgstr "Dashboard"
@@ -410,15 +403,14 @@ msgid "前往 {name} 專案頁面{external}"
 msgstr "Go to {name} project page{external}"
 
 #. js-lingui-id: HSy-10
-#: src/pages/404.astro:36
-#: src/pages/404.astro:39
+#: src/pages/404.astro:36 src/pages/404.astro:39
 msgid "前往 SamHacker 部落格"
 msgstr "Go to SamHacker's Blog"
 
 #. js-lingui-id: If7UcR
 #: src/components/page/Likes/FavoriteAudioGrid.astro:25
 msgid "前往{0}，{1}"
-msgstr ""
+msgstr "refer to {0}. {1}"
 
 #. js-lingui-id: N1nnZW
 #: src/components/page/Home/sections/SelfIntroSection.astro:56
@@ -431,9 +423,7 @@ msgid "加入我的 Discord 伺服器"
 msgstr "Join my Discord Server"
 
 #. js-lingui-id: OhiSr9
-#: shsite.projects.ts:99
-#: shsite.projects.ts:148
-#: shsite.projects.ts:213
+#: shsite.projects.ts:99 shsite.projects.ts:148 shsite.projects.ts:213
 msgid "原始碼"
 msgstr "Source Code"
 
@@ -473,8 +463,7 @@ msgid "嗨！我是 SamHacker，一個熱愛 Coding 的高中生。"
 msgstr "Hey, I'm SamHacker! I'm a high school student who loves coding and building things with technology."
 
 #. js-lingui-id: _l_F_N
-#: src/components/common/ToTop.astro:23
-#: src/components/common/ToTop.astro:26
+#: src/components/common/ToTop.astro:23 src/components/common/ToTop.astro:26
 msgid "回到頁面頂端"
 msgstr "To Top"
 
@@ -521,7 +510,8 @@ msgstr "Well, looks like what you're looking for isn't here just yet..."
 #. js-lingui-id: kheR4h
 #: shsite.config.ts:232
 msgid "好啦這也算遊戲對不對www，那我還是好好介紹一下：這是由微軟工作室推出的模擬類遊戲，擁有近乎無限的開放性、支援各國語言（我說程式），並且有不亞於Minecraft的龐大社群。重點是，它是免費的！（我到底在公三小）"
-msgstr "Okay, I mean, it technically counts as a game, right? www Anyway, let me give it a proper introduction: This is a simulation game developed by Microsoft Studios, featuring virtually limitless possibilities, support for languages from all around the world (I mean programming languages), and a massive community rivaling that of Minecraft.\n"
+msgstr ""
+"Okay, I mean, it technically counts as a game, right? www Anyway, let me give it a proper introduction: This is a simulation game developed by Microsoft Studios, featuring virtually limitless possibilities, support for languages from all around the world (I mean programming languages), and a massive community rivaling that of Minecraft.\n"
 "And the best part? IT'S FREE!\n"
 "(What the hell am I even talking about?)"
 
@@ -556,8 +546,7 @@ msgid "寄信聯絡我"
 msgstr "Send me a message"
 
 #. js-lingui-id: KHnYXJ
-#: shsite.config.ts:60
-#: src/pages/index.astro:48
+#: shsite.config.ts:60 src/pages/index.astro:48
 #: src/pages/projects/index.astro:33
 msgid "專案"
 msgstr "Projects"
@@ -593,15 +582,14 @@ msgid "專注於 Minecraft 開服、網站建設、開源軟體等領域。"
 msgstr "Focus on Minecraft server opening, website construction, open source software and other fields."
 
 #. js-lingui-id: JVCDJX
-#: src/pages/projects/[slug].astro:124
-#: src/pages/projects/[slug].astro:138
+#: src/pages/projects/[slug].astro:124 src/pages/projects/[slug].astro:138
 msgid "尚未提供"
 msgstr "Not yet provided"
 
 #. js-lingui-id: 8N4Ff4
 #: src/components/ui/astro/reveal-more/RevealMore.astro:14
 msgid "展開更多"
-msgstr ""
+msgstr "Expand"
 
 #. js-lingui-id: 378UZJ
 #: src/components/core/MobileFloatMenu.astro:23
@@ -641,8 +629,7 @@ msgid "御坂糸紗奈"
 msgstr "Misaka Itosana"
 
 #. js-lingui-id: zu3ncS
-#: shsite.projects.ts:346
-#: shsite.projects.ts:365
+#: shsite.projects.ts:346 shsite.projects.ts:365
 msgid "微國"
 msgstr "Micronation"
 
@@ -664,7 +651,7 @@ msgstr "The open source code editor launched by Microsoft is among the best in t
 #. js-lingui-id: cyjSrX
 #: src/components/page/Likes/FavoriteBook.astro:126
 msgid "心得"
-msgstr ""
+msgstr "Thoughts"
 
 #. js-lingui-id: rerk1R
 #: src/components/page/Home/compose/hero/StatusBadge.astro:53
@@ -712,8 +699,7 @@ msgid "我的GitHub頁面"
 msgstr "My GitHub Page"
 
 #. js-lingui-id: qYSdYB
-#: src/pages/projects/index.astro:89
-#: src/pages/projects/index.astro:91
+#: src/pages/projects/index.astro:89 src/pages/projects/index.astro:91
 msgid "我的GitHub頁面（另開新視窗）"
 msgstr "My GitHub Page (Open in new window)"
 
@@ -753,15 +739,12 @@ msgid "所以我說了什麼？我說我只是沒有被失敗打敗而已啊"
 msgstr "So what did I say? I said I just haven’t been defeated by failure"
 
 #. js-lingui-id: CfyAr8
-#: src/pages/projects/list.astro:9
-#: src/pages/sitemap/index.astro:27
+#: src/pages/projects/list.astro:9 src/pages/sitemap/index.astro:27
 msgid "所有專案"
 msgstr "All of my Projects"
 
 #. js-lingui-id: ZBMDDN
-#: shsite.config.ts:185
-#: shsite.config.ts:203
-#: shsite.config.ts:212
+#: shsite.config.ts:185 shsite.config.ts:203 shsite.config.ts:212
 msgid "手機"
 msgstr "Phone"
 
@@ -804,7 +787,7 @@ msgstr "Collapse site navigation"
 #. js-lingui-id: h95tWM
 #: src/components/page/Likes/FavoriteBooksGrid.astro:16
 msgid "收藏作品"
-msgstr ""
+msgstr "Favorites"
 
 #. js-lingui-id: EvQQtK
 #: shsite.projects.ts:74
@@ -888,8 +871,7 @@ msgid "有線機械鍵盤，打起來很爽，現在用來取代K380當主要鍵
 msgstr "The wired mechanical keyboard is very fun to type on. It is now used to replace the K380 as the main keyboard. The mechanical keyboard method is great w"
 
 #. js-lingui-id: hT96ub
-#: shsite.config.ts:59
-#: src/pages/friends.astro:11
+#: shsite.config.ts:59 src/pages/friends.astro:11
 msgid "朋友"
 msgstr "Friends"
 
@@ -926,7 +908,7 @@ msgstr "View {0}'s statistics (open a new window)"
 #. js-lingui-id: c7LQHw
 #: src/components/page/Likes/FavoriteBook.astro:29
 msgid "查看《{0}》的收藏心得"
-msgstr ""
+msgstr "Look my thoughts to {0}"
 
 #. js-lingui-id: B9vQh4
 #: src/pages/projects/index.astro:93
@@ -1040,8 +1022,7 @@ msgid "沒有找到符合條件的專案"
 msgstr "No matching projects found"
 
 #. js-lingui-id: s1RjqY
-#: src/lib/dashboard/website.ts:75
-#: src/lib/dashboard/website.ts:85
+#: src/lib/dashboard/website.ts:75 src/lib/dashboard/website.ts:85
 msgid "瀏覽次數"
 msgstr "Views"
 
@@ -1109,7 +1090,7 @@ msgstr "Social Media"
 #. js-lingui-id: m1u64o
 #: shsite.projects.ts:207
 msgid "立即造訪"
-msgstr ""
+msgstr "Website"
 
 #. js-lingui-id: 0qOJgp
 #: src/components/page/Projects/ProjectGallery.tsx:21
@@ -1127,16 +1108,15 @@ msgid "範例網站"
 msgstr "Example Website"
 
 #. js-lingui-id: LPeNmn
-#: src/lib/dashboard/instagram.ts:82
-#: src/lib/dashboard/instagram.ts:92
-#: src/lib/dashboard/threads.ts:85
-#: src/lib/dashboard/threads.ts:95
+#: src/lib/dashboard/instagram.ts:82 src/lib/dashboard/instagram.ts:92
+#: src/lib/dashboard/threads.ts:85 src/lib/dashboard/threads.ts:95
 msgid "粉絲人數"
 msgstr "Fans count"
 
 #. js-lingui-id: Y1taO0
 #: shsite.config.ts:196
-msgid "終末地，a.k.a.電工模擬器（X\n"
+msgid ""
+"終末地，a.k.a.電工模擬器（X\n"
 "明日方舟我是沒玩過啦，會入坑主要只是因為小陳很可愛（被揍），放心好了我不會移情別戀的ww，害我現在養成寒假每天都要上線拉電線的習慣www"
 msgstr "Endfield—a.k.a. \"Electrician Simulator\" (lol). I’ve never actually played *Arknights*; I only got into this because \"Little Ch'en\" is super cute (gets punched). Don't worry, though—I won't be straying! Haha. Now I’ve developed this habit during winter break where I have to log in every single day just to run electrical wires. lol"
 
@@ -1156,8 +1136,7 @@ msgid "網站各主要頁面一覽"
 msgstr "Page overview"
 
 #. js-lingui-id: ma4P_t
-#: shsite.config.ts:63
-#: src/components/core/MobileFloatMenu.astro:43
+#: shsite.config.ts:63 src/components/core/MobileFloatMenu.astro:43
 #: src/pages/sitemap/index.astro:37
 msgid "網站導覽"
 msgstr "Site Map"
@@ -1168,8 +1147,7 @@ msgid "網站的部分構成元件設計一覽"
 msgstr "Overview of Design Components for the Website"
 
 #. js-lingui-id: rDgmnB
-#: src/layouts/OgLayout.astro:27
-#: src/layouts/OgLayout.astro:42
+#: src/layouts/OgLayout.astro:27 src/layouts/OgLayout.astro:42
 msgid "網頁描述"
 msgstr "Descriptions"
 
@@ -1209,25 +1187,18 @@ msgstr "Self-introduction"
 msgid "自訂狀態"
 msgstr "Custom Status"
 
-#. js-lingui-id: GuOfL1
-#: shsite.projects.ts:171
-#~ msgid "臺中一中數位創作研習社 社網"
-#~ msgstr "TCDDC Official Club Website"
-
 #. js-lingui-id: TCKmdo
 #: src/components/page/Home/sections/SelfIntroSection.astro:164
 msgid "臺中市，臺灣"
 msgstr "Taichung, Taiwan"
 
 #. js-lingui-id: gjLPHP
-#: shsite.config.ts:72
-#: shsite.config.ts:84
+#: shsite.config.ts:72 shsite.config.ts:84
 msgid "臺中市中小學資訊網路應用競賽"
 msgstr "game.tc.edu.tw"
 
 #. js-lingui-id: JoBjjc
-#: shsite.config.ts:77
-#: shsite.config.ts:89
+#: shsite.config.ts:77 shsite.config.ts:89
 msgid "臺中市政府教育局"
 msgstr "Education Bureau, Tauchung City Government"
 
@@ -1272,8 +1243,7 @@ msgid "要交個朋友嗎？"
 msgstr "Want to make a friend?"
 
 #. js-lingui-id: 3mKWaH
-#: src/lib/dashboard/yt-feature.ts:57
-#: src/lib/dashboard/yt-feature.ts:66
+#: src/lib/dashboard/yt-feature.ts:57 src/lib/dashboard/yt-feature.ts:66
 msgid "訂閱人數"
 msgstr "Subscribes"
 
@@ -1290,17 +1260,17 @@ msgstr "Devices"
 #. js-lingui-id: hPuysI
 #: shsite.projects.ts:219
 msgid "設計文件"
-msgstr ""
+msgstr "Design files"
 
 #. js-lingui-id: iPgmVj
 #: src/components/page/Likes/FavoriteBook.astro:104
 msgid "評分"
-msgstr ""
+msgstr "Rating"
 
 #. js-lingui-id: ahF7_p
 #: src/components/page/Likes/FavoriteBook.astro:102
 msgid "評分 {0}，滿分 5 分"
-msgstr ""
+msgstr "Rated {0}/5"
 
 #. js-lingui-id: PXMKUo
 #: src/layouts/Layout.astro:146
@@ -1323,8 +1293,7 @@ msgid "跳至主要內容"
 msgstr "Go to main content"
 
 #. js-lingui-id: WNwVCy
-#: src/lib/dashboard/wakatime.ts:54
-#: src/lib/dashboard/wakatime.ts:74
+#: src/lib/dashboard/wakatime.ts:54 src/lib/dashboard/wakatime.ts:74
 #: src/lib/dashboard/yt-feature.ts:68
 msgid "載入中..."
 msgstr "Loading…"
@@ -1420,8 +1389,7 @@ msgid "這裡是我目前做過所有公開的東西，歡迎各位考古一下�
 msgstr "Here are all the public things I have done so far. You are welcome to do some archeology, but please give me a little more ww"
 
 #. js-lingui-id: lmCo2G
-#: src/pages/about.astro:17
-#: src/pages/sitemap/index.astro:39
+#: src/pages/about.astro:17 src/pages/sitemap/index.astro:39
 msgid "這裡是關於我的一些介紹，包含了我的背景、興趣、以及這個網站的故事。如果你想更了解我的話，可以參考看看。"
 msgstr "Here is a little bit about me, including my background, interests, and the story of this website. If you want to know more about me, you can refer to it."
 
@@ -1481,8 +1449,7 @@ msgid "開發工具"
 msgstr "Development Tools"
 
 #. js-lingui-id: 8sPQmX
-#: src/lib/dashboard/wakatime.ts:53
-#: src/lib/dashboard/wakatime.ts:73
+#: src/lib/dashboard/wakatime.ts:53 src/lib/dashboard/wakatime.ts:73
 msgid "開發時間"
 msgstr "Developement Times"
 
@@ -1494,9 +1461,7 @@ msgstr "Information about the game {0} (open in new window)"
 #. js-lingui-id: 3cHrBD
 #: src/components/core/Header.astro:69
 #: src/components/page/Home/sections/HeroSection.astro:86
-#: src/components/page/Home/sections/HeroSection.astro:86
-#: src/pages/about.astro:15
-#: src/pages/index.astro:37
+#: src/pages/about.astro:15 src/pages/index.astro:37
 msgid "關於我"
 msgstr "About me"
 
@@ -1532,8 +1497,7 @@ msgid "關注 SamHacker 的 GitHub 個人頁面（另開新視窗）"
 msgstr "Follow SamHacker's GitHub personal page (open in new window)"
 
 #. js-lingui-id: B2KEmH
-#: src/lib/dashboard/github.ts:81
-#: src/lib/dashboard/github.ts:91
+#: src/lib/dashboard/github.ts:81 src/lib/dashboard/github.ts:91
 msgid "關注者"
 msgstr "Followers"
 
@@ -1545,7 +1509,7 @@ msgstr "Close lightbox"
 #. js-lingui-id: 2C4mux
 #: src/components/page/Likes/FavoriteBook.astro:66
 msgid "關閉收藏心得"
-msgstr ""
+msgstr "Close my thoughts"
 
 #. js-lingui-id: lku-We
 #: src/components/page/Home/sections/SelfIntroSection.astro:60
@@ -1579,9 +1543,7 @@ msgid "電子郵件："
 msgstr "Email:"
 
 #. js-lingui-id: 5nYuE2
-#: shsite.config.ts:185
-#: shsite.config.ts:194
-#: shsite.config.ts:230
+#: shsite.config.ts:185 shsite.config.ts:194 shsite.config.ts:230
 msgid "電腦"
 msgstr "Computer"
 
@@ -1597,15 +1559,20 @@ msgstr "Avatar"
 
 #. js-lingui-id: -kwmjH
 #: src/components/ui/dynamic-breadcrumb.tsx:50
-#: src/components/ui/dynamic-breadcrumb.tsx:62
-#: src/lib/navigation/links.ts:30
+#: src/components/ui/dynamic-breadcrumb.tsx:62 src/lib/navigation/links.ts:30
 #: src/pages/sitemap/index.astro:17
 msgid "首頁"
 msgstr "Homepage"
 
 #. js-lingui-id: 0ZQw64
 #: shsite.config.ts:187
-msgid "麥塊，一個潛力被嚴重低估的遊戲。雖然說建築是真的很難，不過至少我還會玩紅石電路（應該玩得不差吧？）\n"
+msgid ""
+"麥塊，一個潛力被嚴重低估的遊戲。雖然說建築是真的很難，不過至少我還會玩紅石電路（應該玩得不差吧？）\n"
 "另外，我也很喜歡玩各種模組，像是工業模組、魔法模組之類的，學Java也有很大部分是因為想要自己寫模組來玩玩看。"
-msgstr "Wheat Cube, a game with seriously underestimated potential. Although building is really difficult, at least I can still play redstone circuits (it shouldn’t be a bad game, right?)\n"
+msgstr ""
+"Wheat Cube, a game with seriously underestimated potential. Although building is really difficult, at least I can still play redstone circuits (it shouldn’t be a bad game, right?)\n"
 "In addition, I also like to play with various modules, such as industrial modules, magic modules, etc. Most of the reason for learning Java is because I want to write my own modules to play with."
+
+#. js-lingui-id: GuOfL1
+#~ msgid "臺中一中數位創作研習社 社網"
+#~ msgstr "TCDDC Official Club Website"

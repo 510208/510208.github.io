@@ -12,7 +12,7 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #. js-lingui-id: s4Sa9O
-#: src/components/ui/astro/work/Album.astro:27
+#: src/components/ui/astro/work/Album.astro:29
 msgid "，收錄於 {0}"
 msgstr "，收錄於 {0}"
 
