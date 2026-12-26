@@ -12,16 +12,16 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #. js-lingui-id: s4Sa9O
-#: src/components/ui/astro/work/Album.astro:29
+#: src/components/ui/astro/work/Album.astro:37
 msgid "，收錄於 {0}"
 msgstr "，收錄於 {0}"
 
 #. js-lingui-id: 5eVXlZ
 #: src/components/core/Footer.astro:102
-#: src/components/page/About/GameListClient.tsx:80
+#: src/components/page/About/GameListClient.tsx:84
 #: src/components/page/sitemap/LinkCard.astro:48
 #: src/lib/projects/links.ts:16
-#: src/pages/projects/[slug].astro:165
+#: src/pages/projects/[slug].astro:177
 msgid "（另開新視窗）"
 msgstr "（另開新視窗）"
 
@@ -31,7 +31,7 @@ msgid "），惟部分頁面（如所有專案列表）需由其父級頁面（�
 msgstr "），惟部分頁面（如所有專案列表）需由其父級頁面（如專案概覽）前往之"
 
 #. js-lingui-id: aBfBE9
-#: src/components/page/About/GameListClient.tsx:84
+#: src/components/page/About/GameListClient.tsx:88
 msgid "{0} - 遊戲資訊（另開新視窗）"
 msgstr "{0} - 遊戲資訊（另開新視窗）"
 
@@ -46,17 +46,18 @@ msgid "{0} 圖片檢視器"
 msgstr "{0} 圖片檢視器"
 
 #. js-lingui-id: Xtu5tm
-#: src/pages/projects/[slug].astro:177
+#: src/pages/projects/[slug].astro:189
 msgid "{0} 專案簡介"
 msgstr "{0} 專案簡介"
 
 #. js-lingui-id: vPiVfA
-#: src/components/page/Home/compose/projects/ProjectCard.astro:132
+#: src/components/page/Home/compose/projects/ProjectCard.astro:148
+#: src/components/page/Home/compose/projects/ProjectCard.astro:157
 msgid "{0} 的圖示"
 msgstr "{0} 的圖示"
 
 #. js-lingui-id: 1Oh7UI
-#: src/components/page/Home/compose/projects/ProjectCard.astro:72
+#: src/components/page/Home/compose/projects/ProjectCard.astro:87
 msgid "{0} 的縮圖"
 msgstr "{0} 的縮圖"
 
@@ -353,7 +354,7 @@ msgid "你必須啟用 JavaScript 才能使用此網站。"
 msgstr "你必須啟用 JavaScript 才能使用此網站。"
 
 #. js-lingui-id: Tuh3ob
-#: src/pages/index.astro:92
+#: src/pages/index.astro:97
 msgid "你有想法嗎？或許可以聯絡我聊聊喔！"
 msgstr "你有想法嗎？或許可以聯絡我聊聊喔！"
 
@@ -363,7 +364,7 @@ msgid "個人網站"
 msgstr "個人網站"
 
 #. js-lingui-id: EVxIOL
-#: src/components/page/Home/sections/HeroSection.astro:51
+#: src/components/page/Home/sections/HeroSection.astro:56
 msgid "個人角色立繪"
 msgstr "個人角色立繪"
 
@@ -374,7 +375,7 @@ msgstr "做介面用的軟體，技術太爛寫不出個什麼我畫個圖做夢
 
 #. js-lingui-id: dRbnA3
 #: shsite.config.ts:98
-#: src/components/page/Home/sections/HeroSection.astro:111
+#: src/components/page/Home/sections/HeroSection.astro:116
 #: src/pages/dashboard.astro:9
 msgid "儀表板"
 msgstr "儀表板"
@@ -505,7 +506,7 @@ msgid "大學程式設計先修檢測"
 msgstr "大學程式設計先修檢測"
 
 #. js-lingui-id: Wiimd-
-#: src/pages/index.astro:90
+#: src/pages/index.astro:95
 msgid "好了，大概就寫到這裡吧！"
 msgstr "好了，大概就寫到這裡吧！"
 
@@ -520,7 +521,7 @@ msgid "好啦這也算遊戲對不對www，那我還是好好介紹一下：這�
 msgstr "好啦這也算遊戲對不對www，那我還是好好介紹一下：這是由微軟工作室推出的模擬類遊戲，擁有近乎無限的開放性、支援各國語言（我說程式），並且有不亞於Minecraft的龐大社群。重點是，它是免費的！（我到底在公三小）"
 
 #. js-lingui-id: ttcK9j
-#: src/pages/index.astro:129
+#: src/pages/index.astro:134
 msgid "好大概就寫到這裡吧畢竟我也不知道後面要寫些什麼你有想法嗎或許可以聯絡我聊聊喔"
 msgstr "好大概就寫到這裡吧畢竟我也不知道後面要寫些什麼你有想法嗎或許可以聯絡我聊聊喔"
 
@@ -551,23 +552,23 @@ msgstr "寄信聯絡我"
 
 #. js-lingui-id: KHnYXJ
 #: shsite.config.ts:75
-#: src/pages/index.astro:48
+#: src/pages/index.astro:53
 #: src/pages/projects/index.astro:33
 msgid "專案"
 msgstr "專案"
 
 #. js-lingui-id: 6xin1x
-#: src/components/page/Home/sections/HeroSection.astro:93
+#: src/components/page/Home/sections/HeroSection.astro:98
 msgid "專案列表"
 msgstr "專案列表"
 
 #. js-lingui-id: eyNv2E
-#: src/pages/projects/[slug].astro:148
+#: src/pages/projects/[slug].astro:160
 msgid "專案操作"
 msgstr "專案操作"
 
 #. js-lingui-id: 2nVwvx
-#: src/pages/projects/[slug].astro:79
+#: src/pages/projects/[slug].astro:81
 msgid "專案資訊與操作"
 msgstr "專案資訊與操作"
 
@@ -582,13 +583,13 @@ msgid "專業的Python IDE，提供強大的代碼輔助功能，但我不是很
 msgstr "專業的Python IDE，提供強大的代碼輔助功能，但我不是很熟就是了ww"
 
 #. js-lingui-id: PGtLlH
-#: src/components/page/Home/sections/HeroSection.astro:79
+#: src/components/page/Home/sections/HeroSection.astro:84
 msgid "專注於 Minecraft 開服、網站建設、開源軟體等領域。"
 msgstr "專注於 Minecraft 開服、網站建設、開源軟體等領域。"
 
 #. js-lingui-id: JVCDJX
-#: src/pages/projects/[slug].astro:124
-#: src/pages/projects/[slug].astro:138
+#: src/pages/projects/[slug].astro:136
+#: src/pages/projects/[slug].astro:150
 msgid "尚未提供"
 msgstr "尚未提供"
 
@@ -619,12 +620,12 @@ msgid "已終止維護 (EOL)"
 msgstr "已終止維護 (EOL)"
 
 #. js-lingui-id: y6o7fu
-#: src/pages/projects/[slug].astro:129
+#: src/pages/projects/[slug].astro:141
 msgid "建立日期"
 msgstr "建立日期"
 
 #. js-lingui-id: QP7zJN
-#: src/pages/index.astro:76
+#: src/pages/index.astro:81
 msgid "得獎經歷"
 msgstr "得獎經歷"
 
@@ -696,7 +697,7 @@ msgid "我平常使用的設備與工具。如果你有興趣的話，可以參�
 msgstr "我平常使用的設備與工具。如果你有興趣的話，可以參考看看。"
 
 #. js-lingui-id: 9CZs6U
-#: src/components/page/Home/sections/HeroSection.astro:78
+#: src/components/page/Home/sections/HeroSection.astro:83
 msgid "我是一個熱愛分享技術的高中生，"
 msgstr "我是一個熱愛分享技術的高中生，"
 
@@ -717,7 +718,7 @@ msgid "我的個人網站，展示我的專案作品集、技能和友好連結�
 msgstr "我的個人網站，展示我的專案作品集、技能和友好連結。"
 
 #. js-lingui-id: kuP-qA
-#: src/pages/index.astro:54
+#: src/pages/index.astro:59
 msgid "我的所有專案"
 msgstr "我的所有專案"
 
@@ -727,7 +728,7 @@ msgid "我的朋友們"
 msgstr "我的朋友們"
 
 #. js-lingui-id: VkqblS
-#: src/components/page/Home/sections/HeroSection.astro:80
+#: src/components/page/Home/sections/HeroSection.astro:85
 msgid "我的目標是讓更多人能夠輕鬆學習和應用技術。"
 msgstr "我的目標是讓更多人能夠輕鬆學習和應用技術。"
 
@@ -761,17 +762,17 @@ msgstr "手機"
 
 #. js-lingui-id: 46OfvL
 #: src/components/core/Footer.astro:40
-#: src/components/page/Home/sections/HeroSection.astro:145
+#: src/components/page/Home/sections/HeroSection.astro:150
 msgid "才會想為他人撐一把傘。"
 msgstr "才會想為他人撐一把傘。"
 
 #. js-lingui-id: qtJskk
-#: src/pages/projects/[slug].astro:95
+#: src/pages/projects/[slug].astro:97
 msgid "技術架構"
 msgstr "技術架構"
 
 #. js-lingui-id: ZDMTP7
-#: src/pages/projects/[slug].astro:87
+#: src/pages/projects/[slug].astro:89
 msgid "授權條款"
 msgstr "授權條款"
 
@@ -836,7 +837,7 @@ msgid "數字可以解釋很多事情，有些數字甚至可以解釋一切"
 msgstr "數字可以解釋很多事情，有些數字甚至可以解釋一切"
 
 #. js-lingui-id: 3gjvk7
-#: src/pages/index.astro:65
+#: src/pages/index.astro:70
 msgid "文章"
 msgstr "文章"
 
@@ -893,12 +894,12 @@ msgid "朋友"
 msgstr "朋友"
 
 #. js-lingui-id: hn7iie
-#: src/components/page/Home/sections/HeroSection.astro:102
+#: src/components/page/Home/sections/HeroSection.astro:107
 msgid "朋友列表"
 msgstr "朋友列表"
 
 #. js-lingui-id: 9_RB0M
-#: src/components/page/Home/compose/projects/ProjectCard.astro:152
+#: src/components/page/Home/compose/projects/ProjectCard.astro:180
 msgid "未知語言"
 msgstr "未知語言"
 
@@ -944,7 +945,7 @@ msgstr "概念3級分 / 實作3級分"
 
 #. js-lingui-id: IMgPtz
 #: src/components/core/Footer.astro:39
-#: src/components/page/Home/sections/HeroSection.astro:144
+#: src/components/page/Home/sections/HeroSection.astro:149
 msgid "正因為曾經淋過雨，"
 msgstr "正因為曾經淋過雨，"
 
@@ -1046,8 +1047,8 @@ msgid "瀏覽次數"
 msgstr "瀏覽次數"
 
 #. js-lingui-id: s6AaxO
-#: src/components/page/Home/compose/projects/ProjectCard.astro:167
-#: src/pages/projects/[slug].astro:90
+#: src/components/page/Home/compose/projects/ProjectCard.astro:195
+#: src/pages/projects/[slug].astro:92
 msgid "無授權資訊"
 msgstr "無授權資訊"
 
@@ -1087,7 +1088,7 @@ msgid "甲等"
 msgstr "甲等"
 
 #. js-lingui-id: FM6lvO
-#: src/pages/index.astro:91
+#: src/pages/index.astro:96
 msgid "畢竟我也不知道後面要寫些什麼？"
 msgstr "畢竟我也不知道後面要寫些什麼？"
 
@@ -1406,7 +1407,7 @@ msgid "這裡展示的專案只是我眾多專案中的一部分，如果你對�
 msgstr "這裡展示的專案只是我眾多專案中的一部分，如果你對我的其他專案感興趣，歡迎前往"
 
 #. js-lingui-id: K2WR6z
-#: src/pages/index.astro:25
+#: src/pages/index.astro:30
 msgid "這裡是SamHacker的個人網站，歡迎來小站坐坐~~也歡迎交流技術、分享生活、互相認識認識。"
 msgstr "這裡是SamHacker的個人網站，歡迎來小站坐坐~~也歡迎交流技術、分享生活、互相認識認識。"
 
@@ -1493,26 +1494,26 @@ msgid "關於"
 msgstr "關於"
 
 #. js-lingui-id: LPwRK8
-#: src/components/page/About/GameListClient.tsx:73
+#: src/components/page/About/GameListClient.tsx:77
 msgid "關於 {0} 這款遊戲的資訊（另開新視窗）"
 msgstr "關於 {0} 這款遊戲的資訊（另開新視窗）"
 
 #. js-lingui-id: 3cHrBD
 #: src/components/core/Header.astro:69
-#: src/components/page/Home/sections/HeroSection.astro:86
-#: src/components/page/Home/sections/HeroSection.astro:86
+#: src/components/page/Home/sections/HeroSection.astro:91
+#: src/components/page/Home/sections/HeroSection.astro:91
 #: src/pages/about.astro:15
-#: src/pages/index.astro:37
+#: src/pages/index.astro:42
 msgid "關於我"
 msgstr "關於我"
 
 #. js-lingui-id: lPClKB
-#: src/pages/projects/[slug].astro:83
+#: src/pages/projects/[slug].astro:85
 msgid "關於這個"
 msgstr "關於這個"
 
 #. js-lingui-id: QRtQKd
-#: src/components/page/About/GameListClient.tsx:78
+#: src/components/page/About/GameListClient.tsx:82
 msgid "關於這款遊戲"
 msgstr "關於這款遊戲"
 

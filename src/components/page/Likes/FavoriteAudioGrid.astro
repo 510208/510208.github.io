@@ -25,7 +25,7 @@ const { items, label } = Astro.props;
             aria-label={`前往${item.title}，${item.artist}`}
           >
             <Album
-              cover={item.cover.src}
+              cover={item.cover}
               title={item.title}
               artist={item.artist}
               album={item.album}

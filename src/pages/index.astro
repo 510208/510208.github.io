@@ -14,7 +14,12 @@ import SectionTitle from "@components/common/SectionTitle.astro";
 import WelcomeAnimation from "@components/core/WelcomeAnimation.astro";
 
 import bgImage from "@/assets/pages/home/dark_bg-intro.png";
-const optimizedBgImage = await getImage({ src: bgImage, width: 1200 });
+const optimizedBgImage = await getImage({
+  src: bgImage,
+  width: 1200,
+  format: "webp",
+  quality: 80,
+});
 
 import Button from "@/components/ui/astro/button/Button.astro";
 

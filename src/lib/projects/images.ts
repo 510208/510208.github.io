@@ -42,7 +42,7 @@ export async function optimizeProjectImages(
           .join(", "),
         width: source.width,
         height: source.height,
-        originalSrc: source.src,
+        originalSrc: full.src,
         alt: image.alt,
         caption: image.caption,
       };

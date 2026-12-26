@@ -7,11 +7,15 @@ import {
 import type { ShsiteConfig } from "@/types/shsite.config";
 import { cn } from "@lib/utils";
 
+type AwardItem = Omit<ShsiteConfig["rewards"][number], "logo"> & {
+  logoUrl: string;
+};
+
 const AwardCardContent = ({
   awardItem,
   className,
 }: {
-  awardItem: ShsiteConfig["rewards"][number];
+  awardItem: AwardItem;
   className?: string;
 }) => {
   const { text } = useSiteI18n();
@@ -40,7 +44,7 @@ const AwardCardContent = ({
         className="w-80 overflow-hidden p-0"
       >
         <img
-          src={awardItem.logo.src}
+          src={awardItem.logoUrl}
           alt={text(awardItem.title)}
           className="aspect-3/1 w-full object-cover"
         />

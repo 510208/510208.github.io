@@ -17,7 +17,11 @@ import {
 import type { ShsiteConfig } from "@/types/shsite.config";
 import { ExternalLink } from "lucide-react";
 
-const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
+type GameItem = Omit<ShsiteConfig["game"][number], "image"> & {
+  imageUrl: string;
+};
+
+const GameListClient = ({ game }: { game: GameItem }) => {
   const { t, text } = useSiteI18n();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -34,7 +38,7 @@ const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
           <Card
             className="aspect-2/3 h-auto w-full max-w-60 transition-all duration-300 hover:brightness-90"
             style={{
-              backgroundImage: `url(${game.image.src})`,
+              backgroundImage: `url(${game.imageUrl})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -53,7 +57,7 @@ const GameListClient = ({ game }: { game: ShsiteConfig["game"][0] }) => {
       >
         <div className="flex-shrink-0">
           <img
-            src={game.image.src}
+            src={game.imageUrl}
             alt={game.name}
             className="aspect-2/3 max-h-48 rounded-md"
           />
