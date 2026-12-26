@@ -1,0 +1,860 @@
+---
+interface Props {
+  /** 粒子與游標中心的距離 */
+  radius?: number;
+
+  /** 粒子旋轉速度 */
+  rotationSpeed?: number;
+
+  /** 各粒子的游標跟隨時間 */
+  followDurations?: number[];
+
+  /** 各粒子的交換動畫時間 */
+  swapDurations?: number[];
+
+  /** 幾何形狀變形時間 */
+  morphDuration?: number;
+
+  /** 隨機動畫觸發間隔（秒） */
+  eventInterval?: [number, number];
+
+  /** 觸發幾何變形的機率 */
+  morphChance?: number;
+
+  /** Hover 環繞軌道的速度倍率 */
+  hoverOrbitSpeed?: number;
+
+  /** Hover 轉換時間；未指定時使用最長跟隨時間 */
+  hoverTransitionDuration?: number;
+
+  /** Hover 時粒子與元素邊界的間距 */
+  hoverPadding?: number;
+
+  /** 互動元素選擇器 */
+  interactiveSelector?: string;
+
+  /** 粒子顏色 */
+  colors?: string[];
+
+  /** 是否顯示真實游標指示點 */
+  showIndicator?: boolean;
+
+  /** 是否啟用自訂游標 */
+  enabled?: boolean;
+}
+
+const {
+  radius = 22,
+  rotationSpeed = 0.8,
+  followDurations = [0.45, 0.7, 0.9, 1.15],
+  swapDurations = [0.8, 1.0, 0.9, 1.15],
+  morphDuration = 1.2,
+  eventInterval = [2.5, 5],
+  morphChance = 0.65,
+  hoverOrbitSpeed,
+  hoverTransitionDuration,
+  hoverPadding = 0,
+  interactiveSelector = [
+    "a",
+    "button",
+    "[role='button']",
+    "input",
+    "select",
+    "textarea",
+    "label",
+    "[tabindex]:not([tabindex='-1'])",
+    ".sh-cursor-interactive",
+  ].join(","),
+  colors = ["#ff5252", "#4fc3f7", "#b388ff", "#69f0ae"],
+  showIndicator = true,
+  enabled = true,
+} = Astro.props;
+
+const settings = {
+  radius,
+  rotationSpeed,
+  followDurations,
+  swapDurations,
+  morphDuration,
+  eventInterval,
+  morphChance,
+  hoverOrbitSpeed: hoverOrbitSpeed ?? radius * rotationSpeed,
+  hoverTransitionDuration:
+    hoverTransitionDuration ?? Math.max(...followDurations),
+  hoverPadding,
+  interactiveSelector,
+  colors,
+  showIndicator,
+  enabled,
+};
+---
+
+{
+  enabled && (
+    <div
+      class="pointer-events-none fixed inset-0 z-[9999]"
+      data-cursor-animation
+      data-settings={JSON.stringify(settings)}
+      aria-hidden="true"
+    >
+      {colors.slice(0, 4).map((color, index) => (
+        <span
+          class="absolute top-0 left-0 size-[10px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[4px] will-change-transform"
+          data-cursor-dot
+          style={{
+            backgroundColor: color,
+            boxShadow: `0 0 15px ${color}80`,
+          }}
+        />
+      ))}
+
+      {showIndicator && (
+        <span
+          class="absolute top-0 left-0 size-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-500"
+          data-cursor-indicator
+        />
+      )}
+    </div>
+  )
+}
+
+<style is:global>
+  html.sh-cursor-active,
+  html.sh-cursor-active * {
+    cursor: none !important;
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+
+  const formations = [
+    // 正方形
+    [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ],
+
+    // 菱形
+    [
+      [0, -1.4],
+      [1.4, 0],
+      [0, 1.4],
+      [-1.4, 0],
+    ],
+
+    // 水平直線
+    [
+      [-1.5, 0],
+      [-0.5, 0],
+      [0.5, 0],
+      [1.5, 0],
+    ],
+
+    // 垂直直線
+    [
+      [0, -1.5],
+      [0, -0.5],
+      [0, 0.5],
+      [0, 1.5],
+    ],
+
+    // 緊密正方形
+    [
+      [-0.55, -0.55],
+      [0.55, -0.55],
+      [0.55, 0.55],
+      [-0.55, 0.55],
+    ],
+  ];
+
+  function initializeCursor(root: HTMLElement) {
+    const settings = JSON.parse(root.dataset.settings ?? "{}");
+
+    const dots = gsap.utils.toArray<HTMLElement>(
+      root.querySelectorAll("[data-cursor-dot]"),
+    );
+
+    const indicator = root.querySelector<HTMLElement>(
+      "[data-cursor-indicator]",
+    );
+
+    if (dots.length !== 4) return;
+
+    const {
+      radius,
+      rotationSpeed,
+      followDurations,
+      swapDurations,
+      morphDuration,
+      eventInterval,
+      morphChance,
+      hoverOrbitSpeed,
+      hoverTransitionDuration,
+      hoverPadding,
+      interactiveSelector,
+      showIndicator,
+    } = settings;
+
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    let reduceMotion = motionPreference.matches;
+
+    const pointer = {
+      x: innerWidth / 2,
+      y: innerHeight / 2,
+    };
+
+    const hoverState = {
+      element: null as Element | null,
+      blend: 0,
+      distance: 0,
+      tween: null as gsap.core.Tween | null,
+      transitionId: 0,
+    };
+
+    let rotation = 0;
+    let currentFormation = 0;
+    let geometryTimer: gsap.core.Tween | null = null;
+
+    const formationOrigin = {
+      x: 0,
+      y: 0,
+    };
+
+    function getFormationOrigin(index: number) {
+      if (index === 2 || index === 3) {
+        return {
+          x: formations[index][0][0],
+          y: formations[index][0][1],
+        };
+      }
+
+      return { x: 0, y: 0 };
+    }
+
+    const particles = dots.map((element, index) => {
+      const anchor = {
+        x: pointer.x,
+        y: pointer.y,
+      };
+
+      const particle = {
+        element,
+        anchor,
+        u: formations[0][index][0],
+        v: formations[0][index][1],
+        slot: index,
+        followX: null as ((value: number) => void) | null,
+        followY: null as ((value: number) => void) | null,
+        followDuration: followDurations[index],
+        swapDuration: swapDurations[index],
+      };
+
+      particle.followX = gsap.quickTo(anchor, "x", {
+        duration: particle.followDuration,
+        ease: "power3.out",
+      });
+
+      particle.followY = gsap.quickTo(anchor, "y", {
+        duration: particle.followDuration,
+        ease: "power3.out",
+      });
+
+      return particle;
+    });
+
+    gsap.set(dots, {
+      xPercent: -50,
+      yPercent: -50,
+    });
+
+    if (indicator) {
+      gsap.set(indicator, {
+        xPercent: -50,
+        yPercent: -50,
+      });
+    }
+
+    // ==========================================
+    // 游標追蹤
+    // ==========================================
+
+    function updatePointer(event: MouseEvent) {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+
+      if (indicator) {
+        gsap.set(indicator, {
+          x: pointer.x,
+          y: pointer.y,
+        });
+      }
+
+      if (reduceMotion) return;
+
+      particles.forEach((particle) => {
+        particle.followX?.(pointer.x);
+        particle.followY?.(pointer.y);
+      });
+    }
+
+    // ==========================================
+    // 圓角矩形軌道
+    // ==========================================
+
+    function createLine(x1: number, y1: number, x2: number, y2: number) {
+      return {
+        type: "line" as const,
+        x1,
+        y1,
+        x2,
+        y2,
+        length: Math.hypot(x2 - x1, y2 - y1),
+      };
+    }
+
+    function createArc(
+      cx: number,
+      cy: number,
+      r: number,
+      startAngle: number,
+      endAngle: number,
+    ) {
+      return {
+        type: "arc" as const,
+        cx,
+        cy,
+        radius: r,
+        startAngle,
+        endAngle,
+        length: r * Math.abs(endAngle - startAngle),
+      };
+    }
+
+    function getCornerRadius(value: string, maxRadius: number) {
+      return Math.min(Number.parseFloat(value) || 0, maxRadius);
+    }
+
+    function createRoundedRectPath(element: Element) {
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+
+      const left = rect.left - hoverPadding;
+      const top = rect.top - hoverPadding;
+      const right = rect.right + hoverPadding;
+      const bottom = rect.bottom + hoverPadding;
+
+      const width = right - left;
+      const height = bottom - top;
+
+      if (width <= 0 || height <= 0) return null;
+
+      const maxRadius = Math.min(width, height) / 2;
+
+      const tl = getCornerRadius(style.borderTopLeftRadius, maxRadius);
+
+      const tr = getCornerRadius(style.borderTopRightRadius, maxRadius);
+
+      const br = getCornerRadius(style.borderBottomRightRadius, maxRadius);
+
+      const bl = getCornerRadius(style.borderBottomLeftRadius, maxRadius);
+
+      const segments = [
+        createLine(left + tl, top, right - tr, top),
+
+        ...(tr > 0
+          ? [createArc(right - tr, top + tr, tr, -Math.PI / 2, 0)]
+          : []),
+
+        createLine(right, top + tr, right, bottom - br),
+
+        ...(br > 0
+          ? [createArc(right - br, bottom - br, br, 0, Math.PI / 2)]
+          : []),
+
+        createLine(right - br, bottom, left + bl, bottom),
+
+        ...(bl > 0
+          ? [createArc(left + bl, bottom - bl, bl, Math.PI / 2, Math.PI)]
+          : []),
+
+        createLine(left, bottom - bl, left, top + tl),
+
+        ...(tl > 0
+          ? [createArc(left + tl, top + tl, tl, Math.PI, Math.PI * 1.5)]
+          : []),
+      ].filter((segment) => segment.length > 0);
+
+      const perimeter = segments.reduce(
+        (total, segment) => total + segment.length,
+        0,
+      );
+
+      return { segments, perimeter };
+    }
+
+    function getPointOnPath(
+      path: ReturnType<typeof createRoundedRectPath>,
+      distance: number,
+    ) {
+      if (!path || path.perimeter <= 0) return pointer;
+
+      let remaining =
+        ((distance % path.perimeter) + path.perimeter) % path.perimeter;
+
+      for (const segment of path.segments) {
+        if (remaining > segment.length) {
+          remaining -= segment.length;
+          continue;
+        }
+
+        const progress = segment.length > 0 ? remaining / segment.length : 0;
+
+        if (segment.type === "line") {
+          return {
+            x: gsap.utils.interpolate(segment.x1, segment.x2, progress),
+            y: gsap.utils.interpolate(segment.y1, segment.y2, progress),
+          };
+        }
+
+        const angle = gsap.utils.interpolate(
+          segment.startAngle,
+          segment.endAngle,
+          progress,
+        );
+
+        return {
+          x: segment.cx + Math.cos(angle) * segment.radius,
+          y: segment.cy + Math.sin(angle) * segment.radius,
+        };
+      }
+
+      return pointer;
+    }
+
+    // ==========================================
+    // Hover 狀態
+    // ==========================================
+
+    function setHoverTarget(element: Element | null) {
+      if (reduceMotion) return;
+      if (hoverState.element === element) return;
+
+      hoverState.tween?.kill();
+
+      const transitionId = ++hoverState.transitionId;
+
+      if (!element) {
+        hoverState.tween = gsap.to(hoverState, {
+          blend: 0,
+          duration: hoverTransitionDuration,
+          ease: "expo.inOut",
+          onComplete() {
+            if (hoverState.transitionId !== transitionId) return;
+
+            hoverState.element = null;
+            hoverState.tween = null;
+          },
+        });
+
+        return;
+      }
+
+      if (hoverState.element && hoverState.blend > 0) {
+        hoverState.tween = gsap.to(hoverState, {
+          blend: 0,
+          duration: hoverTransitionDuration * 0.5,
+          ease: "expo.inOut",
+          onComplete() {
+            if (hoverState.transitionId !== transitionId) return;
+
+            hoverState.element = element;
+
+            hoverState.tween = gsap.to(hoverState, {
+              blend: 1,
+              duration: hoverTransitionDuration,
+              ease: "expo.inOut",
+            });
+          },
+        });
+
+        return;
+      }
+
+      hoverState.element = element;
+
+      hoverState.tween = gsap.to(hoverState, {
+        blend: 1,
+        duration: hoverTransitionDuration,
+        ease: "expo.inOut",
+      });
+    }
+
+    function findInteractiveElement(event: Event) {
+      const target = event.target;
+
+      if (target instanceof Element) {
+        const matched = target.closest(interactiveSelector);
+
+        if (matched) return matched;
+      }
+
+      const pointerEvent = event as PointerEvent;
+
+      const element = document.elementFromPoint(
+        pointerEvent.clientX,
+        pointerEvent.clientY,
+      );
+
+      return element?.closest(interactiveSelector) ?? null;
+    }
+
+    function updateHoverTarget(event: PointerEvent) {
+      if (reduceMotion) return;
+
+      if (
+        event.pointerType &&
+        event.pointerType !== "mouse" &&
+        event.pointerType !== "pen"
+      ) {
+        return;
+      }
+
+      setHoverTarget(findInteractiveElement(event));
+    }
+
+    // ==========================================
+    // 幾何動畫
+    // ==========================================
+
+    function getPosition(slot: number) {
+      return formations[currentFormation][slot];
+    }
+
+    function morphParticles(
+      indices: number[],
+      duration: number,
+      onComplete?: () => void,
+    ) {
+      let completed = 0;
+
+      indices.forEach((index) => {
+        const particle = particles[index];
+        const target = getPosition(particle.slot);
+
+        gsap.to(particle, {
+          u: target[0],
+          v: target[1],
+          duration,
+          ease: "sine.inOut",
+          onComplete() {
+            completed++;
+
+            if (completed === indices.length) {
+              onComplete?.();
+            }
+          },
+        });
+      });
+    }
+
+    function swapSlots(a: number, b: number) {
+      const temp = particles[a].slot;
+
+      particles[a].slot = particles[b].slot;
+      particles[b].slot = temp;
+    }
+
+    function performSwap() {
+      if (Math.random() < 0.5) {
+        swapSlots(0, 2);
+        swapSlots(1, 3);
+
+        morphParticles(
+          [0, 1, 2, 3],
+          Math.max(...swapDurations),
+          scheduleGeometry,
+        );
+      } else {
+        const pair = Math.random() < 0.5 ? [0, 2] : [1, 3];
+
+        swapSlots(pair[0], pair[1]);
+
+        morphParticles(
+          pair,
+          Math.max(...pair.map((index) => particles[index].swapDuration)),
+          scheduleGeometry,
+        );
+      }
+    }
+
+    function performMorph() {
+      let next: number;
+
+      do {
+        next = Math.floor(Math.random() * formations.length);
+      } while (next === currentFormation);
+
+      const nextOrigin = getFormationOrigin(next);
+
+      currentFormation = next;
+
+      gsap.killTweensOf(formationOrigin);
+
+      gsap.to(formationOrigin, {
+        x: nextOrigin.x,
+        y: nextOrigin.y,
+        duration: morphDuration,
+        ease: "sine.inOut",
+      });
+
+      morphParticles([0, 1, 2, 3], morphDuration, scheduleGeometry);
+    }
+
+    function scheduleGeometry() {
+      geometryTimer?.kill();
+
+      if (reduceMotion) return;
+
+      const delay = gsap.utils.random(eventInterval[0], eventInterval[1]);
+
+      geometryTimer = gsap.delayedCall(delay, () => {
+        if (reduceMotion) return;
+
+        if (Math.random() < morphChance) {
+          performMorph();
+        } else {
+          performSwap();
+        }
+      });
+    }
+
+    // ==========================================
+    // 動態偏好
+    // ==========================================
+
+    function applyMotionPreference() {
+      reduceMotion = motionPreference.matches;
+
+      if (reduceMotion) {
+        geometryTimer?.kill();
+        geometryTimer = null;
+
+        hoverState.tween?.kill();
+        hoverState.element = null;
+        hoverState.blend = 0;
+        hoverState.tween = null;
+        hoverState.transitionId++;
+
+        particles.forEach((particle) => {
+          gsap.killTweensOf(particle);
+          gsap.killTweensOf(particle.anchor);
+        });
+
+        gsap.killTweensOf(formationOrigin);
+
+        gsap.set(dots, {
+          opacity: 0,
+          scale: 0,
+        });
+
+        if (indicator) {
+          gsap.set(indicator, {
+            opacity: 1,
+            scale: 1,
+          });
+        }
+
+        return;
+      }
+
+      particles.forEach((particle) => {
+        particle.anchor.x = pointer.x;
+        particle.anchor.y = pointer.y;
+      });
+
+      gsap.to(dots, {
+        opacity: 0.6,
+        scale: 1,
+        duration: 0.5,
+        ease: "expo.inOut",
+      });
+
+      scheduleGeometry();
+    }
+
+    // ==========================================
+    // 持續旋轉與渲染
+    // ==========================================
+
+    function render(_time: number, deltaTime: number) {
+      if (reduceMotion) return;
+
+      rotation += (deltaTime / 1000) * rotationSpeed;
+
+      const target = hoverState.element;
+
+      const path = target ? createRoundedRectPath(target) : null;
+
+      if (path && hoverState.blend > 0) {
+        hoverState.distance += (deltaTime / 1000) * hoverOrbitSpeed;
+      }
+
+      const cos = Math.cos(rotation);
+      const sin = Math.sin(rotation);
+
+      particles.forEach((particle, index) => {
+        const u = (particle.u - formationOrigin.x) * radius;
+
+        const v = (particle.v - formationOrigin.y) * radius;
+
+        const normalX = particle.anchor.x + u * cos - v * sin;
+
+        const normalY = particle.anchor.y + u * sin + v * cos;
+
+        let x = normalX;
+        let y = normalY;
+
+        if (hoverState.blend > 0 && path) {
+          const distance =
+            hoverState.distance + path.perimeter * (index / particles.length);
+
+          const point = getPointOnPath(path, distance);
+
+          x = gsap.utils.interpolate(normalX, point.x, hoverState.blend);
+
+          y = gsap.utils.interpolate(normalY, point.y, hoverState.blend);
+        }
+
+        gsap.set(particle.element, {
+          x,
+          y,
+        });
+      });
+    }
+
+    // ==========================================
+    // 視窗進出
+    // ==========================================
+
+    function onMouseLeave() {
+      setHoverTarget(null);
+
+      gsap.to(dots, {
+        opacity: 0,
+        scale: 0,
+        duration: 0.2,
+      });
+
+      if (indicator) {
+        gsap.to(indicator, {
+          opacity: 0,
+          duration: 0.2,
+        });
+      }
+    }
+
+    function onMouseEnter() {
+      if (reduceMotion) return;
+
+      gsap.to(dots, {
+        opacity: 0.6,
+        scale: 1,
+        duration: 0.2,
+      });
+
+      if (indicator) {
+        gsap.to(indicator, {
+          opacity: 1,
+          duration: 0.2,
+        });
+      }
+    }
+
+    // ==========================================
+    // 初始化與清理
+    // ==========================================
+
+    document.documentElement.classList.add("sh-cursor-active");
+
+    window.addEventListener("mousemove", updatePointer);
+    document.addEventListener("pointermove", updateHoverTarget, true);
+    document.addEventListener("pointerover", updateHoverTarget, true);
+
+    window.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("mouseenter", onMouseEnter);
+
+    motionPreference.addEventListener("change", applyMotionPreference);
+
+    gsap.ticker.add(render);
+
+    if (!showIndicator && indicator) {
+      gsap.set(indicator, { display: "none" });
+    }
+
+    if (reduceMotion) {
+      applyMotionPreference();
+    } else {
+      scheduleGeometry();
+    }
+
+    return () => {
+      geometryTimer?.kill();
+      hoverState.tween?.kill();
+
+      gsap.ticker.remove(render);
+
+      window.removeEventListener("mousemove", updatePointer);
+      document.removeEventListener("pointermove", updateHoverTarget, true);
+      document.removeEventListener("pointerover", updateHoverTarget, true);
+
+      window.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("mouseenter", onMouseEnter);
+
+      motionPreference.removeEventListener("change", applyMotionPreference);
+
+      particles.forEach((particle) => {
+        gsap.killTweensOf(particle);
+        gsap.killTweensOf(particle.anchor);
+      });
+
+      gsap.killTweensOf(formationOrigin);
+
+      document.documentElement.classList.remove("sh-cursor-active");
+    };
+  }
+
+  const cleanups = new WeakMap<HTMLElement, () => void>();
+
+  function initializeAll() {
+    document
+      .querySelectorAll<HTMLElement>("[data-cursor-animation]")
+      .forEach((root) => {
+        if (cleanups.has(root)) return;
+
+        const cleanup = initializeCursor(root);
+
+        if (cleanup) {
+          cleanups.set(root, cleanup);
+        }
+      });
+  }
+
+  initializeAll();
+
+  document.addEventListener("astro:page-load", initializeAll);
+
+  document.addEventListener("astro:before-swap", () => {
+    document
+      .querySelectorAll<HTMLElement>("[data-cursor-animation]")
+      .forEach((root) => {
+        cleanups.get(root)?.();
+        cleanups.delete(root);
+      });
+  });
+</script>

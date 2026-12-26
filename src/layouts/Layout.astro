@@ -8,6 +8,7 @@ import MobileFloatMenu from "@components/core/MobileFloatMenu.astro";
 import "@styles/global.css";
 
 import OgLayout from "./OgLayout.astro";
+import CursorAnimation from "@/components/core/CursorAnimation.astro";
 
 const baseUrl = Astro.site;
 const locale = localeFromPath(Astro.url.pathname);
@@ -128,6 +129,8 @@ import { Font } from "astro:assets";
   </head>
 
   <body id="page-top" tabindex="-1" class="dark">
+    <CursorAnimation />
+
     <a
       href="#main-content"
       class="skip-link fixed top-4 left-4 z-100 px-10 py-5">跳至主要內容</a
