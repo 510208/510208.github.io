@@ -1,0 +1,97 @@
+name: 友情連結交換邀請
+description: 拉友鏈嗎？可以在這拉喔～
+title: "[Friend-Link] "
+type: Feature
+labels:
+  - link
+  - help wanted
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        ### 提交之前
+        喔嗨～感謝你願意跟我拉友鏈
+
+        這個網站是我的個人網站，雖然應該沒什麼流量，但不覺得交朋友也是個樂趣嗎？
+
+        以下是一些我個人判斷網站的規則，放心，不會很難：
+
+        - 腥羶色的網站當然是不行ww
+        - 不要討論太多爭議話題，我只想好好寫我的軟體
+        - 我個人不在意國家、不過如果可以的話中文語系會比較好，至少我看得懂
+        - 畢竟我也沒啥流量，所以就算你網站沒人看我也不介意
+        - 用AI我是不介意，但希望可以稍微有點自己動手的部分，就是要有個人特色的意思啦（不過這點還好）
+
+        這個連結會被放在 [這裡](https://samhacker.xyz/friends/)，你可以來看看
+  - type: input
+    id: input-2
+    attributes:
+      label: 稱呼
+      description: 我該怎麼稱呼你？
+      placeholder: 某不具名網路用戶
+    validations:
+      required: true
+  - type: input
+    id: input-4
+    attributes:
+      label: 代稱
+      description: 一個類似IG那個＠後面的名稱，我會放在卡片底下灰色的地方，不填我會自己找
+      placeholder: john-doe
+  - type: input
+    id: input-4-2
+    attributes:
+      label: 頭像
+      description: 你的頭像網址，建議是一個固定連結且不是被壓縮過的，未來你換這個圖片就可以改頭像（不知道的話也可以用Gravatar之類的）
+      placeholder: https://example.com/path/to/your/image.png
+    validations:
+      required: true
+  - type: textarea
+    id: textarea-3
+    attributes:
+      label: 介紹
+      description: 可以從自己網站上複製，也可以自己寫。長度看情況
+      placeholder: 我個人認為義大利麵就應該拌42號混泥土，因為這個螺絲釘的長度很容易直接影響到挖掘機的扭矩。你往裡砸的時候，一瞬間他就會產生大量的高能蛋白，俗稱UFO，會嚴重影響經濟的發展，以至於對整個太平洋，和充電器的核污染。再或者說透過這勾股定理很容易推斷出人工飼養的東條英機，他是可以捕獲野生的三角函數，所以說不管這秦始皇的切面是否具有放射性，川普的N次方是否有沈澱物，都不會影響到沃爾瑪跟維爾康在南極匯合。
+    validations:
+      required: true
+  - type: textarea
+    id: textarea-6
+    attributes:
+      label: 網址列表
+      description: 你可以列出自己所有的網址，我網站的欄位不跑版最多接受9組，用條列式或表格，好複製為主
+      placeholder: |-
+        圖示 平台 網址 簡短說明
+        Earth 個人網站 https://example.com 我的個人網站
+
+        可用圖示可以在 /src/types/shsite.friends.d.ts 檔案找到
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |-
+        ### 我的連結
+
+        我個人是希望可以達到一個交換連結互助的目的，所以我會希望你也能把我放上你的網站某個地方互相分享。
+
+        如果需要資料的話以下：
+
+        - 名字： `SamHacker` / `御坂糸紗奈`（擇一或全放都可）
+        - 代稱： `samhacker`
+        - 短介紹：
+        > 某不具名高中廢物
+        - 完整介紹：
+        > 嗨我Sam，一個熱愛Coding的高中生。常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。
+        - 連結：
+          - 個人網站：`https://samhacker.xyz` （只能放一個的話這個）
+          - 連結列表：`https://lib.samhacker.xyz`
+          - 部落格：`https://blog.samhacker.xyz`
+        - 頭像： `https://gravatar.com/avatar/f7598bd8d4aba38d7219341f81a162fc842376b3b556b1995cbb97271d9e2915`
+        - 圖片下載：如果需要靜態的圖片可以在頭像那個網址直接載
+  - type: input
+    id: input-7
+    attributes:
+      label: 你的網站
+      description: 你的網站網址，我會去看看你有沒有把我放上去，謝囉！
+      placeholder: https://example.com/friends
+    validations:
+      required: true
