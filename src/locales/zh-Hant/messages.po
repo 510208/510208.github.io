@@ -348,7 +348,7 @@ msgid "你可能不知道台灣在哪裡，看看這張圖吧！"
 msgstr "你可能不知道台灣在哪裡，看看這張圖吧！"
 
 #. js-lingui-id: G1U9mx
-#: src/layouts/Layout.astro:142
+#: src/layouts/Layout.astro:145
 msgid "你必須啟用 JavaScript 才能使用此網站。"
 msgstr "你必須啟用 JavaScript 才能使用此網站。"
 
@@ -1304,7 +1304,7 @@ msgid "評分 {0}，滿分 5 分"
 msgstr "評分 {0}，滿分 5 分"
 
 #. js-lingui-id: PXMKUo
-#: src/layouts/Layout.astro:146
+#: src/layouts/Layout.astro:149
 msgid "請啟用 JavaScript 後重新載入頁面。"
 msgstr "請啟用 JavaScript 後重新載入頁面。"
 
@@ -1319,7 +1319,7 @@ msgid "護照"
 msgstr "護照"
 
 #. js-lingui-id: BaoRn8
-#: src/layouts/Layout.astro:133
+#: src/layouts/Layout.astro:136
 msgid "跳至主要內容"
 msgstr "跳至主要內容"
 
