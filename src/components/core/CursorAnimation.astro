@@ -41,6 +41,9 @@ interface Props {
 
   /** 是否啟用自訂游標 */
   enabled?: boolean;
+
+  clickScale?: number;
+  clickDuration?: number;
 }
 
 const {
@@ -68,6 +71,8 @@ const {
   colors = ["#ff5252", "#4fc3f7", "#b388ff", "#69f0ae"],
   showIndicator = true,
   enabled = true,
+  clickScale = 0.82,
+  clickDuration = 0.12,
 } = Astro.props;
 
 const settings = {
@@ -86,6 +91,8 @@ const settings = {
   colors,
   showIndicator,
   enabled,
+  clickScale,
+  clickDuration,
 };
 ---
 
@@ -99,7 +106,7 @@ const settings = {
     >
       {colors.slice(0, 4).map((color, index) => (
         <span
-          class="absolute top-0 left-0 size-[10px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[4px] will-change-transform"
+          class="absolute top-0 left-0 size-[10px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-[1px] will-change-transform"
           data-cursor-dot
           style={{
             backgroundColor: color,
@@ -196,6 +203,8 @@ const settings = {
       hoverPadding,
       interactiveSelector,
       showIndicator,
+      clickScale,
+      clickDuration,
     } = settings;
 
     const motionPreference = window.matchMedia(
@@ -495,6 +504,43 @@ const settings = {
       });
     }
 
+    function handleCursorClick() {
+      // 減少動態效果時不觸發
+      if (reduceMotion) return;
+
+      // Hover 時不觸發
+      if (hoverState.element || hoverState.blend > 0.01) {
+        return;
+      }
+
+      // 只在四邊形排列時觸發
+      if (
+        currentFormation !== 0 &&
+        currentFormation !== 1 &&
+        currentFormation !== 4
+      ) {
+        return;
+      }
+
+      // 停止尚未完成的縮放動畫
+      gsap.killTweensOf(dots);
+
+      gsap
+        .timeline()
+        .to(dots, {
+          scale: clickScale,
+          duration: clickDuration,
+          ease: "power2.out",
+          overwrite: true,
+        })
+        .to(dots, {
+          scale: 1,
+          duration: clickDuration * 1.5,
+          ease: "power2.inOut",
+          overwrite: true,
+        });
+    }
+
     function findInteractiveElement(event: Event) {
       const target = event.target;
 
@@ -788,6 +834,8 @@ const settings = {
 
     window.addEventListener("mouseleave", onMouseLeave);
     window.addEventListener("mouseenter", onMouseEnter);
+
+    window.addEventListener("click", handleCursorClick);
 
     motionPreference.addEventListener("change", applyMotionPreference);
 
