@@ -348,7 +348,7 @@ msgid "你可能不知道台灣在哪裡，看看這張圖吧！"
 msgstr "You may not know where Taiwan is, take a look at this picture!"
 
 #. js-lingui-id: G1U9mx
-#: src/layouts/Layout.astro:145
+#: src/layouts/Layout.astro:148
 msgid "你必須啟用 JavaScript 才能使用此網站。"
 msgstr "You should enable JavaScript to view this website."
 
@@ -1304,7 +1304,7 @@ msgid "評分 {0}，滿分 5 分"
 msgstr "Rated {0}/5"
 
 #. js-lingui-id: PXMKUo
-#: src/layouts/Layout.astro:149
+#: src/layouts/Layout.astro:152
 msgid "請啟用 JavaScript 後重新載入頁面。"
 msgstr "Please enable JavaScript and reload the page."
 
@@ -1319,7 +1319,7 @@ msgid "護照"
 msgstr "Passport"
 
 #. js-lingui-id: BaoRn8
-#: src/layouts/Layout.astro:136
+#: src/layouts/Layout.astro:139
 msgid "跳至主要內容"
 msgstr "Go to main content"
 
