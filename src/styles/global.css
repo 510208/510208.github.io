@@ -66,6 +66,9 @@
 }
 
 :root {
+  --font-noto: "NotoSansTC";
+  --font-chenyuluoyan: "ChenYuLuoYan";
+  --font-lxgw-heart: "LXGWHeartSerif";
   --radius: 0.625rem;
 
   /* 網站固定深色模式；每個提示色變數必須是單一有效色值。 */
