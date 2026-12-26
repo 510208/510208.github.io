@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
     description:
       "LigHTTP是一款開源的HTTP請求工具，目的是成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。",
     html_url: "https://github.com/510208/lighttp",
-    opengraphImageUrl: LigHttpCover.src,
+    opengraphImageUrl: LigHttpCover,
     images: [
       {
         src: LigHttpCover,
@@ -462,7 +462,7 @@ export const PROJECTS: Project[] = [
     description:
       "這是一款參考Forge平台的WorldHandler模組設計的Minecraft指令GUI版的輔助模組。它為有權限的玩家提供了一個方便的GUI介面來快速執行各種指令。",
     html_url: "https://github.com/510208/SamHacker-s-Command-GUI",
-    language: [{ name: "MCreator", icon: SiMcreator.src }],
+    language: [{ name: "MCreator", icon: SiMcreator }],
     topics: [
       "minecraft",
       "minecraft-mod",

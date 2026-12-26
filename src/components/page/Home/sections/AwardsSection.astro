@@ -1,8 +1,23 @@
 ---
 import config from "@shConfig";
 import AwardCard from "@components/page/Home/compose/awards/AwardCard.tsx";
+import { getImage } from "astro:assets";
+
+const awards = await Promise.all(
+  config.rewards.map(async (award) => {
+    const logo = await getImage({
+      src: award.logo,
+      width: Math.min(award.logo.width, 640),
+      format: "webp",
+      quality: 80,
+    });
+
+    const { logo: _source, ...awardData } = award;
+    return { ...awardData, logoUrl: logo.src };
+  }),
+);
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-10 lg:py-6 lg:min-h-50">
-  {config.rewards.map((award) => <AwardCard awardItem={award} client:load />)}
+  {awards.map((award) => <AwardCard awardItem={award} client:load />)}
 </div>

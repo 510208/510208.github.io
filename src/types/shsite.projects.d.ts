@@ -5,12 +5,12 @@ import type { buttonVariants } from "@/components/ui/variants";
 
 export interface LanguageProps {
   name: string;
-  icon: AstroComponentFactory | string;
+  icon: AstroComponentFactory | ImageMetadata | string;
 }
 
 interface ProjectBase {
   slug: string;
-  opengraphImageUrl: string;
+  opengraphImageUrl: ImageMetadata | string;
   name: string;
   description: string | null;
   html_url: string;

@@ -1,8 +1,10 @@
 ---
 import Badge from "@/components/ui/astro/badge/Badge.astro";
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 
 interface Props {
-  cover: string;
+  cover: ImageMetadata;
   title: string;
   artist: string;
   album?: string;
@@ -20,12 +22,18 @@ const {
 } = Astro.props;
 
 const cardId = `album-card-${crypto.randomUUID()}`;
+const optimizedCover = await getImage({
+  src: cover,
+  width: Math.min(cover.width, 600),
+  format: "webp",
+  quality: 80,
+});
 ---
 
 <div
   class="album-card"
   id={cardId}
-  style={`--album-image: url("${cover}")`}
+  style={`--album-image: url("${optimizedCover.src}")`}
   aria-label={`${title}，${artist}${album ? `，收錄於 ${album}` : ""}`}
 >
   <!-- 專輯封面 -->

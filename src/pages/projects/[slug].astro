@@ -8,6 +8,8 @@ import { localizedContent } from "@/i18n/content";
 import { localeFromPath } from "@/i18n/config";
 import TranslationNotice from "@/components/common/TranslationNotice.astro";
 import { optimizeProjectImages } from "@/lib/projects/images";
+import { Image } from "astro:assets";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import Layout from "@/layouts/Layout.astro";
 import ProjectGallery from "@/components/page/Projects/ProjectGallery";
 import DevelopmentStatusBadge from "@/components/page/Home/compose/projects/DevelopmentStatusBadge.astro";
@@ -98,6 +100,7 @@ const ogImage = images[0]?.src ?? "/assets/website_og/projects_og.png";
                 {
                   project.language.map((language) => {
                     const Icon = language.icon;
+                    const IconComponent = Icon as AstroComponentFactory;
                     return (
                       <Tooltip>
                         <span
@@ -111,8 +114,17 @@ const ogImage = images[0]?.src ?? "/assets/website_og/projects_og.png";
                               alt=""
                               class="size-5 object-contain"
                             />
+                          ) : "format" in Icon && Icon.format !== "svg" ? (
+                            <Image
+                              src={Icon}
+                              alt=""
+                              width={20}
+                              format="webp"
+                              quality={80}
+                              class="size-5 object-contain"
+                            />
                           ) : (
-                            <Icon size={20} aria-hidden="true" />
+                            <IconComponent size={20} aria-hidden="true" />
                           )}
                           <span class="sr-only">{language.name}</span>
                         </span>

@@ -7,6 +7,8 @@ import Badge from "@/components/ui/astro/badge/Badge.astro";
 import type { Project } from "@/types/shsite.projects";
 import DevelopmentStatusBadge from "./DevelopmentStatusBadge.astro";
 import { Code, Scale, SquareArrowOutUpRight } from "@lucide/astro";
+import { getImage, Image } from "astro:assets";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 
 interface DisplaySectionProps {
   showStatus?: boolean;
@@ -37,6 +39,19 @@ const showDescription = displaySection?.showDescription !== false;
 const languages = project.language;
 
 const isDimmed = project.status === "eol" || project.status === "archived";
+const optimizedProjectImage =
+  typeof project.opengraphImageUrl === "string"
+    ? null
+    : await getImage({
+        src: project.opengraphImageUrl,
+        width: Math.min(project.opengraphImageUrl.width, 800),
+        format: "webp",
+        quality: 80,
+      });
+const projectImageUrl =
+  typeof project.opengraphImageUrl === "string"
+    ? project.opengraphImageUrl
+    : optimizedProjectImage!.src;
 ---
 
 <Tooltip class="contents">
@@ -57,7 +72,7 @@ const isDimmed = project.status === "eol" || project.status === "archived";
         class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-stone-800"
       >
         <img
-          src={project.opengraphImageUrl}
+          src={projectImageUrl}
           alt={project.name}
           class="h-full w-full scale-125 object-cover opacity-10 blur-lg transition-all duration-300 group-hover:blur-[2px]"
         />
@@ -68,7 +83,7 @@ const isDimmed = project.status === "eol" || project.status === "archived";
         showImage && (
           <div class="pointer-events-none absolute -right-5 -bottom-0 z-0 origin-top-right -rotate-6 overflow-hidden rounded-xl bg-gray-300 shadow-lg transition-all duration-300 ease-in-out group-hover:-rotate-2">
             <img
-              src={project.opengraphImageUrl}
+              src={projectImageUrl}
               alt={`${project.name} 的縮圖`}
               class="block aspect-[2/1] h-40 max-w-none scale-110 object-cover brightness-70"
             />
@@ -116,7 +131,8 @@ const isDimmed = project.status === "eol" || project.status === "archived";
                             ? languages
                             : [languages]
                           ).map((lang) => {
-                            const CustomIcon = lang.icon;
+                            const CustomIcon =
+                              lang.icon as AstroComponentFactory;
 
                             return (
                               <Tooltip>
@@ -130,6 +146,18 @@ const isDimmed = project.status === "eol" || project.status === "archived";
                                       <img
                                         src={lang.icon}
                                         alt={`${lang.name} 的圖示`}
+                                        class="h-4 w-4 object-contain"
+                                      />
+                                    </div>
+                                  ) : "format" in lang.icon &&
+                                    lang.icon.format !== "svg" ? (
+                                    <div class="size-4">
+                                      <Image
+                                        src={lang.icon}
+                                        alt={`${lang.name} 的圖示`}
+                                        width={16}
+                                        format="webp"
+                                        quality={80}
                                         class="h-4 w-4 object-contain"
                                       />
                                     </div>

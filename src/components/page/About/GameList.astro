@@ -1,9 +1,24 @@
 ---
 import config from "@shConfig";
+import { getImage } from "astro:assets";
 
 import GameListClient from "@components/page/About/GameListClient";
+
+const games = await Promise.all(
+  config.game.map(async (game) => {
+    const image = await getImage({
+      src: game.image,
+      width: Math.min(game.image.width, 480),
+      format: "webp",
+      quality: 80,
+    });
+
+    const { image: _source, ...gameData } = game;
+    return { ...gameData, imageUrl: image.src };
+  }),
+);
 ---
 
 <div class="grid w-full grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
-  {config.game.map((game) => <GameListClient client:load game={game} />)}
+  {games.map((game) => <GameListClient client:load game={game} />)}
 </div>

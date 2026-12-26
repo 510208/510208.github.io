@@ -24,34 +24,13 @@ export default defineConfig({
 
   fonts: [
     {
-      name: 'Noto Sans TC',
-      cssVariable: '--font-noto',
-      provider: fontProviders.fontsource(),
-      weights: ['100', '200', '400', '500', '700', '900'],
-      subsets: ['chinese-traditional', 'latin'],
-      fallbacks: [],
-    },
-    {
       name: 'Inter',
       cssVariable: '--font-inter',
       provider: fontProviders.fontsource(),
-      weights: ['100', '200', '400', '500', '700'],
+      weights: ['400', '500', '700'],
+      styles: ['normal'],
       subsets: ['latin'],
       fallbacks: [],
-    },
-    {
-      provider: fontProviders.local(),
-      name: "ChenYuluoyan 2.0",
-      cssVariable: "--font-chenyuluoyan",
-      subsets: ['chinese-traditional', 'latin'],
-      fallbacks: ["sans-serif"],
-      options: {
-        variants: [{
-          src: ['./src/assets/fonts/ChenYuluoyan-2.0-Thin.woff2?subsets'],
-          weight: 'normal',
-          style: 'normal'
-        }]
-      },
     },
     {
       provider: fontProviders.local(),
@@ -61,19 +40,6 @@ export default defineConfig({
       options: {
         variants: [{
           src: ['./src/assets/fonts/SamhackerMapleFontMono-Regular.woff2'],
-          weight: 'normal',
-          style: 'normal'
-        }]
-      }
-    },
-    {
-      provider: fontProviders.local(),
-      name: "LXGW Heart Serif CL",
-      cssVariable: "--font-lxgw-heart",
-      subsets: ['latin'],
-      options: {
-        variants: [{
-          src: ['./src/assets/fonts/LXGWHeartSerifCL.woff2'],
           weight: 'normal',
           style: 'normal'
         }]
@@ -103,10 +69,6 @@ export default defineConfig({
     critters(),
     mdx(),
     fontSubsetPlugin([
-      {
-        targetClass: 'font-funny',
-        targetFontPrefix: 'ChenYuluoyan',
-      },
       { targetFontPrefix: 'Maple Font' },
     ]),
   ],

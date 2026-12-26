@@ -2,10 +2,20 @@
 import Card from "@/components/ui/astro/card/Card.astro";
 import { UserAvatar, UserLinks } from "./FriendCardInteractive";
 import type { FriendCardProps } from "@/types/shsite.friends";
+import { getImage } from "astro:assets";
 
 const { image, name, slug, description, links } =
   Astro.props as FriendCardProps;
-const imageUrl = typeof image === "string" ? image : image.src;
+const optimizedImage =
+  typeof image === "string"
+    ? null
+    : await getImage({
+        src: image,
+        width: Math.min(image.width, 342),
+        format: "webp",
+        quality: 80,
+      });
+const imageUrl = typeof image === "string" ? image : optimizedImage!.src;
 ---
 
 <Card
