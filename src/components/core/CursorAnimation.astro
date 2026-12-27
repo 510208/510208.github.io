@@ -56,7 +56,7 @@ const {
   morphChance = 0.65,
   hoverOrbitSpeed,
   hoverTransitionDuration,
-  hoverPadding = 0,
+  hoverPadding = 8,
   interactiveSelector = [
     "a",
     "button",
@@ -84,8 +84,7 @@ const settings = {
   eventInterval,
   morphChance,
   hoverOrbitSpeed: hoverOrbitSpeed ?? radius * rotationSpeed,
-  hoverTransitionDuration:
-    hoverTransitionDuration ?? Math.max(...followDurations),
+  hoverTransitionDuration: hoverTransitionDuration ?? 0.4,
   hoverPadding,
   interactiveSelector,
   colors,
@@ -222,6 +221,8 @@ const settings = {
       element: null as Element | null,
       blend: 0,
       distance: 0,
+      switchBlend: 1,
+      fromPositions: null as { x: number; y: number }[] | null,
       tween: null as gsap.core.Tween | null,
       transitionId: 0,
     };
@@ -262,6 +263,8 @@ const settings = {
         followY: null as ((value: number) => void) | null,
         followDuration: followDurations[index],
         swapDuration: swapDurations[index],
+        renderedX: pointer.x,
+        renderedY: pointer.y,
       };
 
       particle.followX = gsap.quickTo(anchor, "x", {
@@ -352,11 +355,12 @@ const settings = {
     function createRoundedRectPath(element: Element) {
       const rect = element.getBoundingClientRect();
       const style = getComputedStyle(element);
+      const pathPadding = Math.max(0, hoverPadding);
 
-      const left = rect.left - hoverPadding;
-      const top = rect.top - hoverPadding;
-      const right = rect.right + hoverPadding;
-      const bottom = rect.bottom + hoverPadding;
+      const left = rect.left - pathPadding;
+      const top = rect.top - pathPadding;
+      const right = rect.right + pathPadding;
+      const bottom = rect.bottom + pathPadding;
 
       const width = right - left;
       const height = bottom - top;
@@ -365,13 +369,25 @@ const settings = {
 
       const maxRadius = Math.min(width, height) / 2;
 
-      const tl = getCornerRadius(style.borderTopLeftRadius, maxRadius);
+      const tl = Math.min(
+        getCornerRadius(style.borderTopLeftRadius, maxRadius) + pathPadding,
+        maxRadius,
+      );
 
-      const tr = getCornerRadius(style.borderTopRightRadius, maxRadius);
+      const tr = Math.min(
+        getCornerRadius(style.borderTopRightRadius, maxRadius) + pathPadding,
+        maxRadius,
+      );
 
-      const br = getCornerRadius(style.borderBottomRightRadius, maxRadius);
+      const br = Math.min(
+        getCornerRadius(style.borderBottomRightRadius, maxRadius) + pathPadding,
+        maxRadius,
+      );
 
-      const bl = getCornerRadius(style.borderBottomLeftRadius, maxRadius);
+      const bl = Math.min(
+        getCornerRadius(style.borderBottomLeftRadius, maxRadius) + pathPadding,
+        maxRadius,
+      );
 
       const segments = [
         createLine(left + tl, top, right - tr, top),
@@ -459,10 +475,13 @@ const settings = {
       const transitionId = ++hoverState.transitionId;
 
       if (!element) {
+        hoverState.fromPositions = null;
+        hoverState.switchBlend = 1;
+
         hoverState.tween = gsap.to(hoverState, {
           blend: 0,
           duration: hoverTransitionDuration,
-          ease: "expo.inOut",
+          ease: "power3.out",
           onComplete() {
             if (hoverState.transitionId !== transitionId) return;
 
@@ -475,20 +494,24 @@ const settings = {
       }
 
       if (hoverState.element && hoverState.blend > 0) {
+        // 保留粒子當下位置，直接飛向新元件，不先退回一般游標軌道。
+        hoverState.fromPositions = particles.map((particle) => ({
+          x: particle.renderedX,
+          y: particle.renderedY,
+        }));
+        hoverState.element = element;
+        hoverState.blend = 1;
+        hoverState.switchBlend = 0;
+
         hoverState.tween = gsap.to(hoverState, {
-          blend: 0,
-          duration: hoverTransitionDuration * 0.5,
-          ease: "expo.inOut",
+          switchBlend: 1,
+          duration: hoverTransitionDuration,
+          ease: "power3.out",
           onComplete() {
             if (hoverState.transitionId !== transitionId) return;
 
-            hoverState.element = element;
-
-            hoverState.tween = gsap.to(hoverState, {
-              blend: 1,
-              duration: hoverTransitionDuration,
-              ease: "expo.inOut",
-            });
+            hoverState.fromPositions = null;
+            hoverState.tween = null;
           },
         });
 
@@ -496,11 +519,13 @@ const settings = {
       }
 
       hoverState.element = element;
+      hoverState.fromPositions = null;
+      hoverState.switchBlend = 1;
 
       hoverState.tween = gsap.to(hoverState, {
         blend: 1,
         duration: hoverTransitionDuration,
-        ease: "expo.inOut",
+        ease: "power3.out",
       });
     }
 
@@ -694,6 +719,8 @@ const settings = {
         hoverState.tween?.kill();
         hoverState.element = null;
         hoverState.blend = 0;
+        hoverState.switchBlend = 1;
+        hoverState.fromPositions = null;
         hoverState.tween = null;
         hoverState.transitionId++;
 
@@ -771,11 +798,29 @@ const settings = {
             hoverState.distance + path.perimeter * (index / particles.length);
 
           const point = getPointOnPath(path, distance);
+          const fromPosition = hoverState.fromPositions?.[index];
 
-          x = gsap.utils.interpolate(normalX, point.x, hoverState.blend);
+          if (fromPosition && hoverState.switchBlend < 1) {
+            x = gsap.utils.interpolate(
+              fromPosition.x,
+              point.x,
+              hoverState.switchBlend,
+            );
 
-          y = gsap.utils.interpolate(normalY, point.y, hoverState.blend);
+            y = gsap.utils.interpolate(
+              fromPosition.y,
+              point.y,
+              hoverState.switchBlend,
+            );
+          } else {
+            x = gsap.utils.interpolate(normalX, point.x, hoverState.blend);
+
+            y = gsap.utils.interpolate(normalY, point.y, hoverState.blend);
+          }
         }
+
+        particle.renderedX = x;
+        particle.renderedY = y;
 
         gsap.set(particle.element, {
           x,
