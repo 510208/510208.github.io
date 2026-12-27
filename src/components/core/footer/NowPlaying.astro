@@ -38,7 +38,7 @@ import { Music2 } from "@lucide/astro";
     class="min-w-0 truncate text-base leading-normal text-[color:var(--neutral-600,#57534d)]"
     data-status-text
   >
-    正在取得聆聽狀態…
+    等我看看她有沒有在聽歌......
   </p>
 </a>
 
@@ -118,14 +118,14 @@ import { Music2 } from "@lucide/astro";
 
     function render(data: NowPlayingData) {
       if (!data.title && !data.artist) {
-        elements.statusText.textContent = "目前沒有聆聽紀錄";
+        elements.statusText.textContent = "她沒在聽歌吧？";
         elements.link.removeAttribute("href");
         elements.link.removeAttribute("target");
         setCover(null);
         return;
       }
 
-      const prefix = data.isPlaying ? "正在聆聽" : "最近聆聽";
+      const prefix = data.isPlaying ? "她正在聽" : "之前在聽";
       const title = data.title ?? "未知曲目";
       const artist = data.artist ? ` (${data.artist})` : "";
 
@@ -160,7 +160,7 @@ import { Music2 } from "@lucide/astro";
         render(data);
       } catch (error) {
         console.error("[NowPlaying] Failed to fetch:", error);
-        elements.statusText.textContent = "無法取得聆聽狀態";
+        elements.statusText.textContent = "搞不到她聽啥呢？";
         setCover(null);
       }
     }
