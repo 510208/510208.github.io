@@ -5,9 +5,14 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import { Toaster } from "@/components/ui/sonner";
 
 import "@styles/content.css";
-import Card from "@/components/ui/astro/card/Card.astro";
 import FriendCardPreview from "@/components/page/Friends/FriendCardPreview.astro";
 import FriendCopyField from "@/components/page/Friends/FriendCopyField.astro";
+
+import Card from "@/components/ui/astro/card/Card.astro";
+import Button from "@/components/ui/astro/button/Button.astro";
+
+import { CircleDot } from "@lucide/astro";
+import { Discord } from "simple-icons-astro";
 
 const myInfo = {
   image:
@@ -23,7 +28,7 @@ const myInfo = {
   links: [
     {
       icon: "Earth" as const,
-      to: "https://samhacker.xyz",
+      to: "#",
       label: "個人網站",
     },
     {
@@ -53,6 +58,7 @@ const myInfo = {
     <p class="text-stone-400">
       歡迎大家來與我拉友鏈～如果你想要的話，可以先把我的網站加進你的友情連結裡面，然後告訴我。我會再把你加進來喔～
     </p>
+
     <div class="mt-2 flex flex-col gap-4 lg:flex-row" data-friend-editor>
       <!-- 示範卡片 -->
       <div class="w-full shrink-0 lg:w-1/3">
@@ -141,6 +147,41 @@ const myInfo = {
       </div>
 
       <p class="sr-only" aria-live="polite" data-copy-status></p>
+    </div>
+
+    <div class="flex justify-end">
+      <div class="flex flex-col justify-center">
+        <p class="text-stone-400">你可以在這些地方找到我：</p>
+
+        <div class="mt-1 flex justify-center gap-2">
+          <Button
+            size="default"
+            variant="default"
+            href="https://github.com/510208/510208.github.io/issues"
+          >
+            <CircleDot />
+            儲存庫Issue
+          </Button>
+
+          <Button
+            size="default"
+            variant="outline"
+            href="https://discord.gg/nTjj5M6PN2"
+          >
+            <Discord />
+            Discord伺服器
+          </Button>
+
+          <Button
+            size="default"
+            variant="outline"
+            href="https://discord.com/users/959977374471028779"
+          >
+            <Discord />
+            Discord私訊
+          </Button>
+        </div>
+      </div>
     </div>
   </Card>
 
