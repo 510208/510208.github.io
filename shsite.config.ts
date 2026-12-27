@@ -7,7 +7,7 @@ import {
   LaptopMinimal,
   Gauge,
   MapPin,
-  FolderHeart,
+  Star,
 } from "lucide-react";
 import {
   Astro,
@@ -89,7 +89,7 @@ const config: ShsiteConfig = {
         title: "Favorites",
         alt: "收藏",
         href: "/likes",
-        icon: FolderHeart,
+        icon: Star,
         description:
           "此頁面列出我目前使用的電腦與相關周邊、以及開發過程中使用的軟體等，非商業推廣",
       },
@@ -101,20 +101,20 @@ const config: ShsiteConfig = {
         description:
           "此頁面會動態更新，提供我的各種統計。如開發總時長、YouTube訂閱、GitHub等",
       },
-      {
-        title: "Map",
-        alt: "網站導覽",
-        href: "/sitemap",
-        icon: MapPin,
-        description:
-          "目前頁面。此頁面列出當前本網站所有頁面的整理，以符合a11y要求",
-      },
-      {
-        title: "Blog",
-        alt: "部落格",
-        href: "https://blog.samhacker.xyz/",
-        icon: Newspaper,
-      },
+      // {
+      //   title: "Map",
+      //   alt: "網站導覽",
+      //   href: "/sitemap",
+      //   icon: MapPin,
+      //   description:
+      //     "目前頁面。此頁面列出當前本網站所有頁面的整理，以符合a11y要求",
+      // },
+      // {
+      //   title: "Blog",
+      //   alt: "部落格",
+      //   href: "https://blog.samhacker.xyz/",
+      //   icon: Newspaper,
+      // },
     ],
   },
 
