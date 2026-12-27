@@ -17,7 +17,7 @@ export const buttonVariants = cva(
       },
       shape: { pill: "rounded-full", rounded: "rounded-lg" },
       size: {
-        default: "min-h-[33px] gap-4 py-2 pl-4 pr-2 text-sm leading-[17px] [&_svg]:size-4",
+        default: "min-h-[33px] gap-4 py-2 pl-4 pr-4 text-sm leading-[17px] [&_svg]:size-4",
         sm: "min-h-6 gap-2 py-1 pl-3 pr-4 text-[10px] leading-[14px] [&_svg]:size-3.5",
         xs: "min-h-6 gap-2 py-1 pl-3 pr-4 text-[10px] leading-[14px] [&_svg]:size-3.5",
         lg: "min-h-12 min-w-[150px] justify-between gap-4 px-4 py-3 text-xl leading-6 [&_svg]:size-6",
