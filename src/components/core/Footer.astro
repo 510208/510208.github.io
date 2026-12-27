@@ -14,30 +14,32 @@ const year = new Date().getFullYear();
 <FooterMarquee />
 
 <footer
-  class="site-footer relative min-h-100 w-full bg-stone-950 px-8 pt-4 max-[480px]:px-6 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
+  class="site-footer relative min-h-100 w-full overflow-hidden bg-stone-950 px-8 pt-4 max-[480px]:px-6 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
   transition:name="footer"
+  data-site-footer
 >
-  <LightRays
-    className="absolute -inset-10 z-0"
-    raysOrigin="bottom-center"
-    raysColor="#ffffff"
-    raysSpeed={1}
-    lightSpread={0.5}
-    rayLength={0.5}
-    glow={0.75}
-    atmosphere={1}
-    fadeDistance={0.3}
-    haze={0.1}
-    intensity={0.7}
-    followMouse={true}
-    mouseInfluence={0.1}
-  />
-  <!-- <Image
-    src={backgroundImage}
-    alt=""
+  <div
+    data-footer-rays
+    class="pointer-events-none absolute -inset-x-10 -inset-y-32 z-0 will-change-transform"
     aria-hidden="true"
-    class="pointer-events-none absolute inset-0 size-full object-cover object-top opacity-30"
-  /> -->
+  >
+    <LightRays
+      className="absolute inset-0"
+      raysOrigin="bottom-center"
+      raysColor="#ffffff"
+      raysSpeed={1}
+      lightSpread={0.5}
+      rayLength={0.5}
+      glow={0.75}
+      atmosphere={1}
+      fadeDistance={0.3}
+      haze={0.1}
+      intensity={0.7}
+      followMouse={true}
+      mouseInfluence={0.1}
+    />
+  </div>
+
   <!-- 頁尾主內容 -->
   <div data-footer-content class="relative z-10 mx-auto max-w-7xl py-12">
     <div
@@ -145,3 +147,76 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  let animationContext: gsap.Context | undefined;
+
+  function initializeFooterAnimation() {
+    const footer = document.querySelector<HTMLElement>("[data-site-footer]");
+
+    const rays = footer?.querySelector<HTMLElement>("[data-footer-rays]");
+
+    if (!footer || !rays) return;
+
+    animationContext?.revert();
+
+    animationContext = gsap.context(() => {
+      const media = gsap.matchMedia();
+
+      media.add(
+        {
+          reduceMotion: "(prefers-reduced-motion: reduce)",
+          desktop: "(min-width: 768px)",
+          mobile: "(max-width: 767px)",
+        },
+        (context) => {
+          const { reduceMotion, mobile } = context.conditions as {
+            reduceMotion: boolean;
+            desktop: boolean;
+            mobile: boolean;
+          };
+
+          if (reduceMotion) return;
+
+          const distance = mobile ? 50 : 120;
+
+          // 數值 scrub 會讓動畫位置稍晚追上捲軸，形成有重量感的視差。
+          gsap.fromTo(
+            rays,
+            {
+              y: distance,
+            },
+            {
+              y: -distance,
+              ease: "none",
+              scrollTrigger: {
+                trigger: footer,
+                start: "top bottom",
+                end: "bottom bottom",
+                scrub: mobile ? 0.6 : 1.1,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        },
+      );
+
+      return () => media.revert();
+    }, footer);
+  }
+
+  function cleanupFooterAnimation() {
+    animationContext?.revert();
+    animationContext = undefined;
+  }
+
+  initializeFooterAnimation();
+
+  document.addEventListener("astro:page-load", initializeFooterAnimation);
+  document.addEventListener("astro:before-swap", cleanupFooterAnimation);
+</script>
