@@ -18,7 +18,7 @@ msgid "，收錄於 {0}"
 msgstr ", which was included in {0}"
 
 #. js-lingui-id: 5eVXlZ
-#: src/components/core/Footer.astro:102
+#: src/components/core/Footer.astro:123
 #: src/components/page/About/GameListClient.tsx:84
 #: src/components/page/sitemap/LinkCard.astro:48
 #: src/lib/projects/links.ts:16
@@ -196,12 +196,12 @@ msgid "SamHacker 的瀏覽器首頁"
 msgstr "SamHacker's Browser Homepage"
 
 #. js-lingui-id: ogN-tq
-#: src/components/core/FooterMarquee.astro:18
+#: src/components/core/footer/Marquee.astro:18
 msgid "SamHacker 的隨想"
 msgstr "SamHacker's Thoughts"
 
 #. js-lingui-id: jP1_RB
-#: src/components/core/Footer.astro:35
+#: src/components/core/Footer.astro:52
 #: src/components/core/Header.astro:21
 msgid "SamHacker，首頁"
 msgstr "SamHacker, Homepage"
@@ -327,6 +327,11 @@ msgstr "Main Page"
 msgid "主題功能的介紹圖"
 msgstr "The introduction of Theme feature"
 
+#. js-lingui-id: pZc8Dm
+#: src/components/core/footer/NowPlaying.astro:128
+msgid "之前在聽"
+msgstr "Listened before: "
+
 #. js-lingui-id: 3TlZBQ
 #: shsite.projects.ts:62
 msgid "介紹與請求操作畫面"
@@ -348,7 +353,7 @@ msgid "你可能不知道台灣在哪裡，看看這張圖吧！"
 msgstr "You may not know where Taiwan is, take a look at this picture!"
 
 #. js-lingui-id: G1U9mx
-#: src/layouts/Layout.astro:148
+#: src/layouts/Layout.astro:151
 msgid "你必須啟用 JavaScript 才能使用此網站。"
 msgstr "You should enable JavaScript to view this website."
 
@@ -395,8 +400,8 @@ msgid "最近在學習 Next.js、Vite、React、GSAP 等框架，也計畫要涉
 msgstr "Currently learning frameworks and libraries such as Next.js, Vite, React, and GSAP, with plans to explore Svelte, Vue, and more in the future."
 
 #. js-lingui-id: g9nHQ_
-#: src/components/core/LanguageSwitcher.astro:21
-#: src/components/core/LanguageSwitcher.astro:30
+#: src/components/core/header/LanguageSwitcher.astro:21
+#: src/components/core/header/LanguageSwitcher.astro:30
 msgid "切換語言"
 msgstr "Switch language"
 
@@ -503,6 +508,16 @@ msgstr "AFK. Probably watching anime or slacking off, as usual."
 #: shsite.config.ts:149
 msgid "大學程式設計先修檢測"
 msgstr "APCS"
+
+#. js-lingui-id: 9tchrT
+#: src/components/core/footer/NowPlaying.astro:128
+msgid "她正在聽"
+msgstr "Listening: "
+
+#. js-lingui-id: oLxgQM
+#: src/components/core/footer/NowPlaying.astro:121
+msgid "她沒在聽歌吧？"
+msgstr "Not listening?"
 
 #. js-lingui-id: Wiimd-
 #: src/pages/index.astro:95
@@ -688,7 +703,7 @@ msgid "我不是沒有失敗，只是沒有被失敗打敗而已"
 msgstr "It's not that I never fail; I just don't let failure defeat me."
 
 #. js-lingui-id: FLH3YR
-#: src/components/core/FooterMarquee.astro:8
+#: src/components/core/footer/Marquee.astro:8
 msgid "我個人認為義大利麵要拌四十二號混凝土"
 msgstr "Personally, I believe pasta should be mixed with Type 42 concrete."
 
@@ -762,7 +777,7 @@ msgid "手機"
 msgstr "Phone"
 
 #. js-lingui-id: 46OfvL
-#: src/components/core/Footer.astro:40
+#: src/components/core/Footer.astro:57
 #: src/components/page/Home/sections/HeroSection.astro:150
 msgid "才會想為他人撐一把傘。"
 msgstr "know the value of an umbrella."
@@ -776,6 +791,11 @@ msgstr "Tech Stacks"
 #: src/pages/projects/[slug].astro:89
 msgid "授權條款"
 msgstr "License"
+
+#. js-lingui-id: P_rGc7
+#: src/components/core/footer/NowPlaying.astro:163
+msgid "搞不到她聽啥呢？"
+msgstr "Idk what she listened?"
 
 #. js-lingui-id: bA5C7C
 #: src/components/ui/icon-cloud.tsx:343
@@ -858,7 +878,7 @@ msgid "暫停 3D 圖示旋轉動畫"
 msgstr "Pause 3D icon rotation animation"
 
 #. js-lingui-id: Gw-GTk
-#: src/components/core/FooterMarquee.astro:48
+#: src/components/core/footer/Marquee.astro:48
 #: src/scripts/navigation/footer-marquee.ts:29
 msgid "暫停跑馬燈"
 msgstr "Pause Marquee"
@@ -899,6 +919,11 @@ msgstr "Friends"
 msgid "朋友列表"
 msgstr "Friend List"
 
+#. js-lingui-id: ExFruF
+#: src/components/core/footer/NowPlaying.astro:129
+msgid "未知曲目"
+msgstr "Unknown Track"
+
 #. js-lingui-id: 9_RB0M
 #: src/components/page/Home/compose/projects/ProjectCard.astro:180
 msgid "未知語言"
@@ -915,7 +940,7 @@ msgid "本站並未提供站內搜尋功能，所有頁面皆可從頁首導覽�
 msgstr "This site does not provide an in-site search function. All pages can be accessed from the top navigation bar, this page or the footer menu."
 
 #. js-lingui-id: gNDsGp
-#: src/components/core/Footer.astro:45
+#: src/components/core/Footer.astro:66
 msgid "本站連結"
 msgstr "Link to this site"
 
@@ -939,13 +964,18 @@ msgstr "See more!"
 msgid "查看更多專案"
 msgstr "View more projects"
 
+#. js-lingui-id: iJbzIe
+#: src/components/core/footer/NowPlaying.astro:13
+msgid "查看目前播放的歌曲"
+msgstr "Knowing what SamHacker listening"
+
 #. js-lingui-id: 3tdEU4
 #: shsite.config.ts:150
 msgid "概念3級分 / 實作3級分"
 msgstr "3/3"
 
 #. js-lingui-id: IMgPtz
-#: src/components/core/Footer.astro:39
+#: src/components/core/Footer.astro:56
 #: src/components/page/Home/sections/HeroSection.astro:149
 msgid "正因為曾經淋過雨，"
 msgstr "Those who have weathered the storm"
@@ -956,7 +986,7 @@ msgid "正因為曾經淋過雨，才會想為他人撐一把傘"
 msgstr "Those who have weathered the storm know the value of an umbrella"
 
 #. js-lingui-id: r357lF
-#: src/components/core/FooterMarquee.astro:12
+#: src/components/core/footer/Marquee.astro:12
 msgid "正因為曾經淋過雨，才會想為他人撐一把傘。"
 msgstr "Those who have weathered the storm know the value of an umbrella."
 
@@ -1094,9 +1124,8 @@ msgid "畢竟我也不知道後面要寫些什麼？"
 msgstr "After all, I don’t know what to write next?"
 
 #. js-lingui-id: CA14i2
-#: shsite.config.ts:110
-msgid "目前頁面。此頁面列出當前本網站所有頁面的整理，以符合a11y要求"
-msgstr "Current page. This page lists the current arrangement of all pages on this website to comply with a11y requirements"
+#~ msgid "目前頁面。此頁面列出當前本網站所有頁面的整理，以符合a11y要求"
+#~ msgstr "Current page. This page lists the current arrangement of all pages on this website to comply with a11y requirements"
 
 #. js-lingui-id: VB2T9u
 #: shsite.projects.ts:184
@@ -1122,6 +1151,11 @@ msgstr "{0} of {1} in total"
 #: src/components/page/Projects/ProjectGallery.tsx:25
 msgid "第 {0} 張：{1}"
 msgstr "{0} picture: {1}"
+
+#. js-lingui-id: J_kXkj
+#: src/components/core/footer/NowPlaying.astro:40
+msgid "等我看看她有沒有在聽歌......"
+msgstr "Wait...Let me see see"
 
 #. js-lingui-id: 4H2XqS
 #: shsite.projects.ts:142
@@ -1157,8 +1191,12 @@ msgstr "Under mantaince"
 msgid "網站各主要頁面一覽"
 msgstr "Page overview"
 
+#. js-lingui-id: QH56MK
+#: src/components/core/Footer.astro:130
+msgid "網站地圖 (Sitemap)"
+msgstr "Sitemap"
+
 #. js-lingui-id: ma4P_t
-#: shsite.config.ts:106
 #: src/components/core/MobileFloatMenu.astro:43
 #: src/pages/sitemap/index.astro:37
 msgid "網站導覽"
@@ -1186,7 +1224,7 @@ msgid "縮放比例"
 msgstr "Scale"
 
 #. js-lingui-id: iUkS05
-#: src/components/core/LanguageSwitcher.astro:13
+#: src/components/core/header/LanguageSwitcher.astro:13
 msgid "繁體中文"
 msgstr "Chinese Traditional"
 
@@ -1196,7 +1234,7 @@ msgid "翻譯錯誤"
 msgstr "Translate Error"
 
 #. js-lingui-id: g21A3I
-#: src/components/core/Footer.astro:71
+#: src/components/core/Footer.astro:92
 #: src/components/page/Home/sections/SelfIntroSection.astro:121
 msgid "聯絡我"
 msgstr "Contact me"
@@ -1238,7 +1276,7 @@ msgid "臺中市立臺中第一高級中學"
 msgstr "TCFSH"
 
 #. js-lingui-id: iyBPss
-#: src/components/core/Footer.astro:101
+#: src/components/core/Footer.astro:122
 msgid "萌ICP備20269810號"
 msgstr "萌ICP備20269810號"
 
@@ -1304,7 +1342,7 @@ msgid "評分 {0}，滿分 5 分"
 msgstr "Rated {0}/5"
 
 #. js-lingui-id: PXMKUo
-#: src/layouts/Layout.astro:152
+#: src/layouts/Layout.astro:155
 msgid "請啟用 JavaScript 後重新載入頁面。"
 msgstr "Please enable JavaScript and reload the page."
 
@@ -1319,7 +1357,7 @@ msgid "護照"
 msgstr "Passport"
 
 #. js-lingui-id: BaoRn8
-#: src/layouts/Layout.astro:139
+#: src/layouts/Layout.astro:142
 msgid "跳至主要內容"
 msgstr "Go to main content"
 
@@ -1437,7 +1475,7 @@ msgid "通過"
 msgstr "Passed"
 
 #. js-lingui-id: mL5kYo
-#: src/components/core/Footer.astro:113
+#: src/components/core/Footer.astro:141
 msgid "通過 AA 無障礙網頁檢測，查看認證資訊"
 msgstr "Pass the AA web accessibility test and view certification information"
 
@@ -1447,9 +1485,8 @@ msgid "選擇專案圖片"
 msgstr "Choose Project Images"
 
 #. js-lingui-id: xyHTCW
-#: shsite.config.ts:114
-msgid "部落格"
-msgstr "Blog"
+#~ msgid "部落格"
+#~ msgstr "Blog"
 
 #. js-lingui-id: au-AYM
 #: src/components/page/Projects/ProjectGallery.tsx:451
@@ -1467,7 +1504,7 @@ msgid "鍵後按"
 msgstr "key and press"
 
 #. js-lingui-id: 6SGPMF
-#: src/components/core/FooterMarquee.astro:11
+#: src/components/core/footer/Marquee.astro:11
 msgid "開放原始碼"
 msgstr "Open-source"
 
