@@ -7,6 +7,7 @@ import a11yBadge from "@/assets/core/footer/accessibility.svg?url";
 import Logo from "@/assets/core/samhacker.svg";
 import FooterMarquee from "./FooterMarquee.astro";
 import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
+import LightRays from "../animations/LightRays.astro";
 
 const year = new Date().getFullYear();
 ---
@@ -17,6 +18,21 @@ const year = new Date().getFullYear();
   class="site-footer relative min-h-100 w-full bg-stone-950 px-8 pt-4 max-[480px]:px-6 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
   transition:name="footer"
 >
+  <LightRays
+    className="absolute -inset-10 z-0"
+    raysOrigin="bottom-center"
+    raysColor="#ffffff"
+    raysSpeed={1}
+    lightSpread={0.5}
+    rayLength={0.5}
+    glow={0.75}
+    atmosphere={1}
+    fadeDistance={0.3}
+    haze={0.1}
+    intensity={0.7}
+    followMouse={true}
+    mouseInfluence={0.1}
+  />
   <!-- <Image
     src={backgroundImage}
     alt=""
@@ -24,7 +40,7 @@ const year = new Date().getFullYear();
     class="pointer-events-none absolute inset-0 size-full object-cover object-top opacity-30"
   /> -->
   <!-- 頁尾主內容 -->
-  <div data-footer-content class="relative mx-auto max-w-7xl py-12">
+  <div data-footer-content class="relative z-10 mx-auto max-w-7xl py-12">
     <div
       class="grid grid-cols-[minmax(0,1fr)_200px_200px] gap-8 pb-10 max-[900px]:grid-cols-2 max-[480px]:gap-x-4 max-[480px]:gap-y-6 [&_h2]:border-b [&_h2]:border-stone-600 [&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold"
     >
@@ -87,7 +103,7 @@ const year = new Date().getFullYear();
     </div>
     <!-- 版權與無障礙標章 -->
     <div
-      class="flex flex-wrap items-center justify-between gap-6 border-t border-stone-600 pt-10 pr-20 max-[480px]:pr-12"
+      class="flex flex-wrap items-center justify-between gap-6 border-t border-stone-600 pt-10 pr-20 max-[480px]:pr-12 xl:pr-0"
     >
       <div>
         <p class="text-sm text-gray-400">
@@ -102,17 +118,25 @@ const year = new Date().getFullYear();
           萌ICP備20269810號<span class="sr-only">（另開新視窗）</span>
         </a>
       </div>
-      <a
-        href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
-        class="shrink-0"
-      >
-        <img
-          src={a11yBadge}
-          width="89"
-          height="31"
-          alt="通過 AA 無障礙網頁檢測，查看認證資訊"
-        />
-      </a>
+      <div class="flex justify-center gap-2">
+        <a
+          href="/sitemap"
+          class="text-stone-400 underline underline-offset-2 transition-colors"
+          >網站地圖 (Sitemap)
+        </a>
+
+        <a
+          href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
+          class="shrink-0"
+        >
+          <img
+            src={a11yBadge}
+            width="89"
+            height="31"
+            alt="通過 AA 無障礙網頁檢測，查看認證資訊"
+          />
+        </a>
+      </div>
     </div>
   </div>
 </footer>
