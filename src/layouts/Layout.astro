@@ -1,7 +1,7 @@
 ---
 import { localeFromPath, localePath, sourcePath } from "@/i18n/config";
 import Footer from "@components/core/Footer.astro";
-import HeaderBackground from "@components/core/HeaderBackground.astro";
+import HeaderBackground from "@/components/core/header/HeaderBackground.astro";
 import Header from "@components/core/Header.astro";
 import MobileFloatMenu from "@components/core/MobileFloatMenu.astro";
 
@@ -109,7 +109,10 @@ import { Font } from "astro:assets";
     <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC/700" />
     <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC/900" />
     <link rel="stylesheet" href="https://font.emtech.cc/css/ChenYuLuoYan/100" />
-    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWHeartSerif/400" />
+    <link
+      rel="stylesheet"
+      href="https://font.emtech.cc/css/LXGWHeartSerif/400"
+    />
 
     <Font cssVariable="--font-inter" />
     <Font cssVariable="--font-maple" />
