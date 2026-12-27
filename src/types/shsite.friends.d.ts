@@ -8,9 +8,10 @@ interface FriendCardProps {
   links: {
     icon:
       | "Earth"
+      | "Link"
+      | "Newspaper"
       | "Github"
       | "Instagram"
-      | "Newspaper"
       | "Twitch"
       | "Youtube"
       | "Discord";
