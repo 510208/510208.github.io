@@ -39,6 +39,8 @@ import { Music2 } from "@lucide/astro";
 </div>
 
 <script>
+  import { gsap } from "gsap";
+
   type NowPlayingData = {
     isPlaying: boolean;
     title: string | null;
@@ -79,18 +81,25 @@ import { Music2 } from "@lucide/astro";
 
     function setCover(src: string | null) {
       if (!src) {
+        stopCoverRotation();
+
         elements.coverImage.hidden = true;
         elements.coverImage.removeAttribute("src");
         elements.coverFallback.hidden = false;
+
         return;
       }
 
       elements.coverImage.onload = () => {
         elements.coverImage.hidden = false;
         elements.coverFallback.hidden = true;
+
+        startCoverRotation();
       };
 
       elements.coverImage.onerror = () => {
+        stopCoverRotation();
+
         elements.coverImage.hidden = true;
         elements.coverImage.removeAttribute("src");
         elements.coverFallback.hidden = false;
@@ -135,6 +144,28 @@ import { Music2 } from "@lucide/astro";
         elements.statusText.textContent = "無法取得聆聽狀態";
         setCover(null);
       }
+    }
+
+    let coverRotation: gsap.core.Tween | null = null;
+
+    function startCoverRotation() {
+      coverRotation?.kill();
+
+      coverRotation = gsap.to(elements.coverImage, {
+        rotation: 360,
+        duration: 12,
+        ease: "none",
+        repeat: -1,
+      });
+    }
+
+    function stopCoverRotation() {
+      coverRotation?.kill();
+      coverRotation = null;
+
+      gsap.set(elements.coverImage, {
+        rotation: 0,
+      });
     }
 
     fetchNowPlaying();
