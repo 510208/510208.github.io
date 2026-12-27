@@ -148,6 +148,10 @@ const myInfo = {
 </PageLayout>
 
 <script>
+  import { browserTranslator } from "@/i18n/runtime";
+  const { t } = browserTranslator();
+  import { toast } from "sonner";
+
   async function copyText(value: string) {
     if (!navigator.clipboard?.writeText) {
       return false;
@@ -251,6 +255,7 @@ const myInfo = {
 
                 if (status) {
                   status.textContent = `已複製${label}`;
+                  toast.info(t("複製完成！"));
                 }
 
                 window.setTimeout(() => {
