@@ -2,11 +2,15 @@
 import { Music2 } from "@lucide/astro";
 ---
 
-<div
+<a
+  href="#"
+  target="_blank"
+  rel="noopener noreferrer"
   class="flex min-w-0 items-center gap-2"
   data-now-playing
   aria-live="polite"
   aria-atomic="true"
+  aria-label="查看目前播放的歌曲"
 >
   <div
     class="relative size-7 shrink-0 overflow-hidden rounded-full bg-stone-200"
@@ -36,7 +40,7 @@ import { Music2 } from "@lucide/astro";
   >
     正在取得聆聽狀態…
   </p>
-</div>
+</a>
 
 <script>
   import { gsap } from "gsap";
@@ -55,7 +59,10 @@ import { Music2 } from "@lucide/astro";
   const API_URL = "https://api.samhacker.xyz/listenbrainz/now-playing";
 
   function initNowPlaying() {
-    const root = document.querySelector<HTMLElement>("[data-now-playing]");
+    const root =
+      document.querySelector<HTMLAnchorElement>("[data-now-playing]");
+
+    const link = root;
 
     if (!root || root.dataset.initialized === "true") {
       return;
@@ -69,7 +76,7 @@ import { Music2 } from "@lucide/astro";
       "[data-cover-fallback]",
     );
 
-    if (statusText === null || coverImage === null || coverFallback === null) {
+    if (!link || !statusText || !coverImage || !coverFallback) {
       return;
     }
 
@@ -77,6 +84,7 @@ import { Music2 } from "@lucide/astro";
       statusText,
       coverImage,
       coverFallback,
+      link,
     };
 
     function setCover(src: string | null) {
@@ -111,6 +119,8 @@ import { Music2 } from "@lucide/astro";
     function render(data: NowPlayingData) {
       if (!data.title && !data.artist) {
         elements.statusText.textContent = "目前沒有聆聽紀錄";
+        elements.link.removeAttribute("href");
+        elements.link.removeAttribute("target");
         setCover(null);
         return;
       }
@@ -120,6 +130,15 @@ import { Music2 } from "@lucide/astro";
       const artist = data.artist ? ` (${data.artist})` : "";
 
       elements.statusText.textContent = `${prefix} - ${title}${artist}`;
+
+      if (data.trackUrl) {
+        elements.link.href = data.trackUrl;
+        elements.link.target = "_blank";
+        elements.link.rel = "noopener noreferrer";
+      } else {
+        elements.link.removeAttribute("href");
+        elements.link.removeAttribute("target");
+      }
 
       setCover(data.cover);
     }
