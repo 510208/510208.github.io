@@ -173,3 +173,4 @@ const friends: FriendCardProps[] = [
   },
 ];
 export default friends;
+export { link };
