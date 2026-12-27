@@ -17,7 +17,7 @@ msgid "，收錄於 {0}"
 msgstr "，收錄於 {0}"
 
 #. js-lingui-id: 5eVXlZ
-#: src/components/core/Footer.astro:123
+#: src/components/core/Footer.astro:125
 #: src/components/page/About/GameListClient.tsx:84
 #: src/components/page/sitemap/LinkCard.astro:48
 #: src/lib/projects/links.ts:16
@@ -61,6 +61,11 @@ msgstr "{0} 的圖示"
 msgid "{0} 的縮圖"
 msgstr "{0} 的縮圖"
 
+#. js-lingui-id: ApFwRT
+#: src/components/page/Friends/FriendCardPreview.astro:63
+msgid "{0} 的頭像"
+msgstr "{0} 的頭像"
+
 #. js-lingui-id: UiNEdW
 #: src/components/ui/astro/work/Album.astro:27
 #~ msgid "{0}，{1}，收錄於 {2}"
@@ -75,9 +80,10 @@ msgid "{0}（另開新視窗）"
 msgstr "{0}（另開新視窗）"
 
 #. js-lingui-id: tNOnGZ
-#: src/components/page/Friends/FriendCardInteractive.tsx:63
-#: src/components/page/Friends/FriendCardInteractive.tsx:72
-#: src/components/page/Friends/FriendCardInteractive.tsx:83
+#: src/components/page/Friends/FriendCardInteractive.tsx:64
+#: src/components/page/Friends/FriendCardInteractive.tsx:73
+#: src/components/page/Friends/FriendCardInteractive.tsx:84
+#: src/components/page/Friends/FriendCardPreview.astro:111
 msgid "{0}的{1}（另開新視窗）"
 msgstr "{0}的{1}（另開新視窗）"
 
@@ -126,13 +132,23 @@ msgstr "Astro主題列表"
 
 #. js-lingui-id: wzZ1ui
 #: src/pages/friends.astro:26
-msgid "Discord（推薦）："
-msgstr "Discord（推薦）："
+#~ msgid "Discord（推薦）："
+#~ msgstr "Discord（推薦）："
+
+#. js-lingui-id: QD1ULd
+#: src/pages/friends.astro:171
+msgid "Discord伺服器"
+msgstr "Discord伺服器"
+
+#. js-lingui-id: 2ES_li
+#: src/pages/friends.astro:180
+msgid "Discord私訊"
+msgstr "Discord私訊"
 
 #. js-lingui-id: TyHp0n
 #: src/pages/friends.astro:31
-msgid "Discord私訊："
-msgstr "Discord私訊："
+#~ msgid "Discord私訊："
+#~ msgstr "Discord私訊："
 
 #. js-lingui-id: gDSfHK
 #: src/lib/dashboard/github.ts:104
@@ -191,6 +207,11 @@ msgstr "Nether（原名 ObsidianCraftCoreBot）是一個提供給Minecraft社群
 #: shsite.config.ts:258
 msgid "Phigros，俗稱屁股肉，是一款判定線患有嚴重過動症的音遊。重點是，完全免費啊你各位，每張譜都能享受到譜師的用（惡）心（意）。雖然我不是鴿遊，但這聽起來很不錯對吧（是在M幾點）"
 msgstr "Phigros，俗稱屁股肉，是一款判定線患有嚴重過動症的音遊。重點是，完全免費啊你各位，每張譜都能享受到譜師的用（惡）心（意）。雖然我不是鴿遊，但這聽起來很不錯對吧（是在M幾點）"
+
+#. js-lingui-id: u7hUlX
+#: src/pages/friends.astro:22
+msgid "SamHacker / 御坂糸紗奈"
+msgstr "SamHacker / 御坂糸紗奈"
 
 #. js-lingui-id: DArG4N
 #: shsite.projects.ts:262
@@ -263,6 +284,12 @@ msgstr "一個開箱即用的瀏覽器首頁，把舊版Browser Homepage的界�
 msgid "一個非常簡單土炮的 MRZ 產生器，用來產生符合「微國國際民航組織（MSICAO）」Doc 01 規定的微國護照可機讀區（MRZ）格式。並獲得MSICAO官方認可。"
 msgstr "一個非常簡單土炮的 MRZ 產生器，用來產生符合「微國國際民航組織（MSICAO）」Doc 01 規定的微國護照可機讀區（MRZ）格式。並獲得MSICAO官方認可。"
 
+#. js-lingui-id: -RTpl1
+#: src/pages/friends.astro:105
+#: src/pages/friends.astro:107
+msgid "一句"
+msgstr "一句"
+
 #. js-lingui-id: m1MkGn
 #: shsite.projects.ts:112
 msgid "一款簡潔輕巧、專為亞洲語系內容打造的Astro個人部落格模板，高度可客製化，適合個人部落格使用。"
@@ -289,7 +316,7 @@ msgid "下載體驗"
 msgstr "下載體驗"
 
 #. js-lingui-id: nUOUeq
-#: src/pages/friends.astro:57
+#: src/pages/friends.astro:371
 msgid "不好意思，這個頁面因為有些朋友的資訊不想被複製，所以禁止右鍵選單。請尊重大家，不要破解右鍵，謝謝。"
 msgstr "不好意思，這個頁面因為有些朋友的資訊不想被複製，所以禁止右鍵選單。請尊重大家，不要破解右鍵，謝謝。"
 
@@ -329,7 +356,7 @@ msgid "主題功能的介紹圖"
 msgstr "主題功能的介紹圖"
 
 #. js-lingui-id: pZc8Dm
-#: src/components/core/footer/NowPlaying.astro:128
+#: src/components/core/footer/NowPlaying.astro:137
 msgid "之前在聽"
 msgstr "之前在聽"
 
@@ -337,6 +364,12 @@ msgstr "之前在聽"
 #: shsite.projects.ts:62
 msgid "介紹與請求操作畫面"
 msgstr "介紹與請求操作畫面"
+
+#. js-lingui-id: _-CnZZ
+#: src/pages/friends.astro:89
+#: src/pages/friends.astro:91
+msgid "代稱"
+msgstr "代稱"
 
 #. js-lingui-id: CNZJdJ
 #: src/pages/sitemap/index.astro:77
@@ -347,6 +380,11 @@ msgstr "以下是本站的網站導覽，您可以透過這個導覽快速前往
 #: src/components/page/Likes/FavoriteBook.astro:91
 msgid "作品標籤"
 msgstr "作品標籤"
+
+#. js-lingui-id: gEuggQ
+#: src/pages/friends.astro:154
+msgid "你可以在這些地方找到我："
+msgstr "你可以在這些地方找到我："
 
 #. js-lingui-id: PfnhU9
 #: src/components/page/Home/sections/SelfIntroSection.astro:168
@@ -365,6 +403,7 @@ msgstr "你有想法嗎？或許可以聯絡我聊聊喔！"
 
 #. js-lingui-id: ORETFi
 #: shsite.projects.ts:326
+#: src/pages/friends.astro:32
 msgid "個人網站"
 msgstr "個人網站"
 
@@ -389,6 +428,16 @@ msgstr "儀表板"
 #: shsite.config.ts:138
 msgid "優等"
 msgstr "優等"
+
+#. js-lingui-id: GX2Q7I
+#: src/pages/friends.astro:162
+msgid "儲存庫Issue"
+msgstr "儲存庫Issue"
+
+#. js-lingui-id: _yaqDz
+#: src/pages/friends.astro:277
+msgid "內容"
+msgstr "內容"
 
 #. js-lingui-id: 86pN68
 #: shsite.config.ts:373
@@ -434,8 +483,8 @@ msgstr "前端可能還算可以，但做後端就真的完全不行。 說是�
 
 #. js-lingui-id: -52ERv
 #: src/pages/friends.astro:27
-msgid "加入我的 Discord 伺服器"
-msgstr "加入我的 Discord 伺服器"
+#~ msgid "加入我的 Discord 伺服器"
+#~ msgstr "加入我的 Discord 伺服器"
 
 #. js-lingui-id: OhiSr9
 #: shsite.projects.ts:99
@@ -445,7 +494,7 @@ msgid "原始碼"
 msgstr "原始碼"
 
 #. js-lingui-id: QhDtvH
-#: src/pages/friends.astro:12
+#: src/pages/friends.astro:50
 msgid "友情是生命中的一盞明燈，沒了它，生命就失去了光彩"
 msgstr "友情是生命中的一盞明燈，沒了它，生命就失去了光彩"
 
@@ -464,6 +513,13 @@ msgstr "吃豆人出沒注意！"
 msgid "各主要頁面一覽"
 msgstr "各主要頁面一覽"
 
+#. js-lingui-id: lWl-yg
+#: src/pages/friends.astro:71
+#: src/pages/friends.astro:73
+#: src/pages/friends.astro:82
+msgid "名稱"
+msgstr "名稱"
+
 #. js-lingui-id: aSFGd9
 #: src/pages/equipments.astro:58
 msgid "周邊設備"
@@ -478,6 +534,16 @@ msgstr "啊哦，你要找的頁面不見了！請確認網址是否正確，或
 #: src/components/page/Home/sections/SelfIntroSection.astro:49
 msgid "嗨！我是 SamHacker，一個熱愛 Coding 的高中生。"
 msgstr "嗨！我是 SamHacker，一個熱愛 Coding 的高中生。"
+
+#. js-lingui-id: rE0EgP
+#: src/pages/friends.astro:120
+msgid "嗨我Sam，一個熱愛Coding的高中生。"
+msgstr "嗨我Sam，一個熱愛Coding的高中生。"
+
+#. js-lingui-id: M2dXRq
+#: src/pages/friends.astro:27
+msgid "嗨我Sam，一個熱愛Coding的高中生。常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。"
+msgstr "嗨我Sam，一個熱愛Coding的高中生。常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。"
 
 #. js-lingui-id: _l_F_N
 #: src/components/common/ToTop.astro:23
@@ -516,12 +582,12 @@ msgid "大學程式設計先修檢測"
 msgstr "大學程式設計先修檢測"
 
 #. js-lingui-id: 9tchrT
-#: src/components/core/footer/NowPlaying.astro:128
+#: src/components/core/footer/NowPlaying.astro:137
 msgid "她正在聽"
 msgstr "她正在聽"
 
 #. js-lingui-id: oLxgQM
-#: src/components/core/footer/NowPlaying.astro:121
+#: src/components/core/footer/NowPlaying.astro:130
 msgid "她沒在聽歌吧？"
 msgstr "她沒在聽歌吧？"
 
@@ -547,8 +613,8 @@ msgstr "好大概就寫到這裡吧畢竟我也不知道後面要寫些什麼你
 
 #. js-lingui-id: uH1JOf
 #: src/pages/friends.astro:23
-msgid "如果你也想成為我的朋友，歡迎透過以下方式聯絡我："
-msgstr "如果你也想成為我的朋友，歡迎透過以下方式聯絡我："
+#~ msgid "如果你也想成為我的朋友，歡迎透過以下方式聯絡我："
+#~ msgstr "如果你也想成為我的朋友，歡迎透過以下方式聯絡我："
 
 #. js-lingui-id: TH8bfg
 #: src/components/page/Home/sections/SelfIntroSection.astro:85
@@ -566,7 +632,7 @@ msgid "定位點與快速鍵"
 msgstr "定位點與快速鍵"
 
 #. js-lingui-id: _NDX58
-#: src/components/core/Header.astro:60
+#: src/components/core/Header.astro:64
 msgid "寄信聯絡我"
 msgstr "寄信聯絡我"
 
@@ -639,6 +705,11 @@ msgstr "已封存"
 msgid "已終止維護 (EOL)"
 msgstr "已終止維護 (EOL)"
 
+#. js-lingui-id: sry2Gq
+#: src/pages/friends.astro:121
+msgid "常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。"
+msgstr "常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。"
+
 #. js-lingui-id: y6o7fu
 #: src/pages/projects/[slug].astro:141
 msgid "建立日期"
@@ -652,6 +723,7 @@ msgstr "得獎經歷"
 #. js-lingui-id: okZ1Tm
 #: shsite.config.ts:252
 #: src/components/page/Home/compose/hero/AnimateTitle.astro:11
+#: src/pages/friends.astro:21
 msgid "御坂糸紗奈"
 msgstr "御坂糸紗奈"
 
@@ -762,6 +834,11 @@ msgstr "我的能力"
 msgid "我的部落格"
 msgstr "我的部落格"
 
+#. js-lingui-id: lL419k
+#: src/pages/friends.astro:77
+msgid "或"
+msgstr "或"
+
 #. js-lingui-id: 6B5RS_
 #: src/pages/projects/list.astro:10
 msgid "所以我說了什麼？我說我只是沒有被失敗打敗而已啊"
@@ -781,7 +858,7 @@ msgid "手機"
 msgstr "手機"
 
 #. js-lingui-id: 46OfvL
-#: src/components/core/Footer.astro:57
+#: src/components/core/Footer.astro:59
 #: src/components/page/Home/sections/HeroSection.astro:150
 msgid "才會想為他人撐一把傘。"
 msgstr "才會想為他人撐一把傘。"
@@ -797,7 +874,7 @@ msgid "授權條款"
 msgstr "授權條款"
 
 #. js-lingui-id: P_rGc7
-#: src/components/core/footer/NowPlaying.astro:163
+#: src/components/core/footer/NowPlaying.astro:172
 msgid "搞不到她聽啥呢？"
 msgstr "搞不到她聽啥呢？"
 
@@ -914,7 +991,7 @@ msgstr "有線機械鍵盤，打起來很爽，現在用來取代K380當主要�
 
 #. js-lingui-id: hT96ub
 #: shsite.config.ts:68
-#: src/pages/friends.astro:11
+#: src/pages/friends.astro:49
 msgid "朋友"
 msgstr "朋友"
 
@@ -924,7 +1001,7 @@ msgid "朋友列表"
 msgstr "朋友列表"
 
 #. js-lingui-id: ExFruF
-#: src/components/core/footer/NowPlaying.astro:129
+#: src/components/core/footer/NowPlaying.astro:138
 msgid "未知曲目"
 msgstr "未知曲目"
 
@@ -944,9 +1021,14 @@ msgid "本站並未提供站內搜尋功能，所有頁面皆可從頁首導覽�
 msgstr "本站並未提供站內搜尋功能，所有頁面皆可從頁首導覽列、本頁面或頁尾選單中前往"
 
 #. js-lingui-id: gNDsGp
-#: src/components/core/Footer.astro:66
+#: src/components/core/Footer.astro:68
 msgid "本站連結"
 msgstr "本站連結"
+
+#. js-lingui-id: hY5Qvb
+#: src/pages/friends.astro:25
+msgid "某不具名高中廢物"
+msgstr "某不具名高中廢物"
 
 #. js-lingui-id: 72w0wQ
 #: src/components/page/Dashboard/DashboardCard.tsx:88
@@ -978,8 +1060,13 @@ msgstr "查看目前播放的歌曲"
 msgid "概念3級分 / 實作3級分"
 msgstr "概念3級分 / 實作3級分"
 
+#. js-lingui-id: zb2BUW
+#: src/pages/friends.astro:58
+msgid "歡迎大家來與我拉友鏈～如果你想要的話，可以先把我的網站加進你的友情連結裡面，然後告訴我。我會再把你加進來喔～"
+msgstr "歡迎大家來與我拉友鏈～如果你想要的話，可以先把我的網站加進你的友情連結裡面，然後告訴我。我會再把你加進來喔～"
+
 #. js-lingui-id: IMgPtz
-#: src/components/core/Footer.astro:56
+#: src/components/core/Footer.astro:58
 #: src/components/page/Home/sections/HeroSection.astro:149
 msgid "正因為曾經淋過雨，"
 msgstr "正因為曾經淋過雨，"
@@ -1173,7 +1260,7 @@ msgid "第 {0} 張：{1}"
 msgstr "第 {0} 張：{1}"
 
 #. js-lingui-id: J_kXkj
-#: src/components/core/footer/NowPlaying.astro:40
+#: src/components/core/footer/NowPlaying.astro:47
 msgid "等我看看她有沒有在聽歌......"
 msgstr "等我看看她有沒有在聽歌......"
 
@@ -1207,13 +1294,19 @@ msgstr "終端打Code的工具，雖然還在學習中，但高效與輕量是�
 msgid "維護中"
 msgstr "維護中"
 
+#. js-lingui-id: kk17yJ
+#: src/pages/friends.astro:97
+#: src/pages/friends.astro:99
+msgid "網址"
+msgstr "網址"
+
 #. js-lingui-id: AkW-tV
 #: shsite.projects.ts:127
 msgid "網站各主要頁面一覽"
 msgstr "網站各主要頁面一覽"
 
 #. js-lingui-id: QH56MK
-#: src/components/core/Footer.astro:130
+#: src/components/core/Footer.astro:132
 msgid "網站地圖 (Sitemap)"
 msgstr "網站地圖 (Sitemap)"
 
@@ -1255,10 +1348,16 @@ msgid "翻譯錯誤"
 msgstr "翻譯錯誤"
 
 #. js-lingui-id: g21A3I
-#: src/components/core/Footer.astro:92
+#: src/components/core/Footer.astro:94
 #: src/components/page/Home/sections/SelfIntroSection.astro:121
 msgid "聯絡我"
 msgstr "聯絡我"
+
+#. js-lingui-id: XauugV
+#: src/pages/friends.astro:113
+#: src/pages/friends.astro:118
+msgid "自介"
+msgstr "自介"
 
 #. js-lingui-id: afjrbR
 #: src/components/page/Home/sections/SelfIntroSection.astro:42
@@ -1298,7 +1397,7 @@ msgid "臺中市立臺中第一高級中學"
 msgstr "臺中市立臺中第一高級中學"
 
 #. js-lingui-id: iyBPss
-#: src/components/core/Footer.astro:122
+#: src/components/core/Footer.astro:124
 msgid "萌ICP備20269810號"
 msgstr "萌ICP備20269810號"
 
@@ -1327,8 +1426,19 @@ msgstr "裝備"
 msgid "裝置"
 msgstr "裝置"
 
+#. js-lingui-id: Ep6TY2
+#: src/components/page/Friends/FriendCopyField.astro:31
+#: src/components/page/Friends/FriendCopyField.astro:32
+msgid "複製{0}"
+msgstr "複製{0}"
+
+#. js-lingui-id: 4JYPbj
+#: src/pages/friends.astro:299
+msgid "複製完成！"
+msgstr "複製完成！"
+
 #. js-lingui-id: BuzQvk
-#: src/pages/friends.astro:22
+#: src/pages/friends.astro:57
 msgid "要交個朋友嗎？"
 msgstr "要交個朋友嗎？"
 
@@ -1406,12 +1516,12 @@ msgid "這個網站有一部份是它幫我的，教育版真的好棒（我有�
 msgstr "這個網站有一部份是它幫我的，教育版真的好棒（我有自己寫啦 (>///<) 放心）"
 
 #. js-lingui-id: sk3jbd
-#: src/pages/friends.astro:13
+#: src/pages/friends.astro:51
 msgid "這個頁面列出了我的所有朋友們，順便幫他們宣傳一下下。歡迎來逛逛喔~~"
 msgstr "這個頁面列出了我的所有朋友們，順便幫他們宣傳一下下。歡迎來逛逛喔~~"
 
 #. js-lingui-id: EPJnF9
-#: src/pages/friends.astro:55
+#: src/pages/friends.astro:369
 msgid "這個頁面禁止複製"
 msgstr "這個頁面禁止複製"
 
@@ -1497,9 +1607,14 @@ msgid "通過"
 msgstr "通過"
 
 #. js-lingui-id: mL5kYo
-#: src/components/core/Footer.astro:141
+#: src/components/core/Footer.astro:143
 msgid "通過 AA 無障礙網頁檢測，查看認證資訊"
 msgstr "通過 AA 無障礙網頁檢測，查看認證資訊"
+
+#. js-lingui-id: GoO1GQ
+#: src/pages/friends.astro:42
+msgid "連結列表"
+msgstr "連結列表"
 
 #. js-lingui-id: s6Yj-A
 #: src/components/page/Projects/ProjectGallery.tsx:24
@@ -1507,9 +1622,9 @@ msgid "選擇專案圖片"
 msgstr "選擇專案圖片"
 
 #. js-lingui-id: xyHTCW
-#: shsite.config.ts:114
-#~ msgid "部落格"
-#~ msgstr "部落格"
+#: src/pages/friends.astro:37
+msgid "部落格"
+msgstr "部落格"
 
 #. js-lingui-id: au-AYM
 #: src/components/page/Projects/ProjectGallery.tsx:451
@@ -1558,7 +1673,7 @@ msgid "關於 {0} 這款遊戲的資訊（另開新視窗）"
 msgstr "關於 {0} 這款遊戲的資訊（另開新視窗）"
 
 #. js-lingui-id: 3cHrBD
-#: src/components/core/Header.astro:69
+#: src/components/core/Header.astro:73
 #: src/components/page/Home/sections/HeroSection.astro:91
 #: src/components/page/Home/sections/HeroSection.astro:91
 #: src/pages/about.astro:15
@@ -1640,7 +1755,6 @@ msgstr "雖然沒在打電競，反正人家送了就用嘛awa"
 
 #. js-lingui-id: ToLuKa
 #: src/components/page/Home/sections/SelfIntroSection.astro:124
-#: src/pages/friends.astro:36
 msgid "電子郵件："
 msgstr "電子郵件："
 
@@ -1658,8 +1772,14 @@ msgstr "頁面操作"
 
 #. js-lingui-id: Q0kLCo
 #: src/components/page/Home/compose/self-intro/SelfAvatar.tsx:10
+#: src/pages/friends.astro:129
 msgid "頭像"
 msgstr "頭像"
+
+#. js-lingui-id: 6i8hmq
+#: src/pages/friends.astro:131
+msgid "頭像網址"
+msgstr "頭像網址"
 
 #. js-lingui-id: -kwmjH
 #: src/components/ui/dynamic-breadcrumb.tsx:50
