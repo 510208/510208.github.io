@@ -21,7 +21,11 @@ import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
       aria-label="SamHacker，首頁"
     >
       <img src="/favicon.png" width="36" height="36" alt="" />
-      <Logo aria-hidden="true" class="h-5 w-auto sm:h-6" />
+      <Logo
+        data-logo-draw="immediate"
+        aria-hidden="true"
+        class="h-5 w-auto sm:h-6"
+      />
     </a>
     <div class="flex items-center gap-2">
       <div
@@ -78,6 +82,7 @@ import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
 
 <script>
   import "@/scripts/navigation/chrome-transitions";
+  import "@/scripts/navigation/logo-draw";
 </script>
 
 <style>
