@@ -1,0 +1,145 @@
+---
+import { Music2 } from "@lucide/astro";
+---
+
+<div
+  class="flex min-w-0 items-center gap-2"
+  data-now-playing
+  aria-live="polite"
+  aria-atomic="true"
+>
+  <div
+    class="relative size-7 shrink-0 overflow-hidden rounded-full bg-stone-200"
+    data-cover-container
+  >
+    <img
+      data-cover
+      src=""
+      alt=""
+      width="28"
+      height="28"
+      class="size-full object-cover"
+      hidden
+      decoding="async"
+    />
+    <div
+      data-cover-fallback
+      class="flex size-full items-center justify-center text-stone-500"
+    >
+      <Music2 size={15} aria-hidden="true" />
+    </div>
+  </div>
+
+  <p
+    class="min-w-0 truncate text-base leading-normal text-[color:var(--neutral-600,#57534d)]"
+    style="font-family: 'Noto Sans TC', sans-serif;"
+    data-status-text
+  >
+    正在取得聆聽狀態…
+  </p>
+</div>
+
+<script>
+  type NowPlayingData = {
+    isPlaying: boolean;
+    title: string | null;
+    artist: string | null;
+    album: string | null;
+    cover: string | null;
+    trackUrl: string | null;
+    listenedAt: number | null;
+    profileUrl: string;
+  };
+
+  const API_URL = "https://api.samhacker.xyz/listenbrainz/now-playing";
+
+  function initNowPlaying() {
+    const root = document.querySelector<HTMLElement>("[data-now-playing]");
+
+    if (!root || root.dataset.initialized === "true") {
+      return;
+    }
+
+    root.dataset.initialized = "true";
+
+    const statusText = root.querySelector<HTMLElement>("[data-status-text]");
+    const coverImage = root.querySelector<HTMLImageElement>("[data-cover]");
+    const coverFallback = root.querySelector<HTMLElement>(
+      "[data-cover-fallback]",
+    );
+
+    if (statusText === null || coverImage === null || coverFallback === null) {
+      return;
+    }
+
+    const elements = {
+      statusText,
+      coverImage,
+      coverFallback,
+    };
+
+    function setCover(src: string | null) {
+      if (!src) {
+        elements.coverImage.hidden = true;
+        elements.coverImage.removeAttribute("src");
+        elements.coverFallback.hidden = false;
+        return;
+      }
+
+      elements.coverImage.onload = () => {
+        elements.coverImage.hidden = false;
+        elements.coverFallback.hidden = true;
+      };
+
+      elements.coverImage.onerror = () => {
+        elements.coverImage.hidden = true;
+        elements.coverImage.removeAttribute("src");
+        elements.coverFallback.hidden = false;
+      };
+
+      elements.coverImage.src = src;
+    }
+
+    function render(data: NowPlayingData) {
+      if (!data.title && !data.artist) {
+        elements.statusText.textContent = "目前沒有聆聽紀錄";
+        setCover(null);
+        return;
+      }
+
+      const prefix = data.isPlaying ? "正在聆聽" : "最近聆聽";
+      const title = data.title ?? "未知曲目";
+      const artist = data.artist ? ` (${data.artist})` : "";
+
+      elements.statusText.textContent = `${prefix} - ${title}${artist}`;
+
+      setCover(data.cover);
+    }
+
+    async function fetchNowPlaying() {
+      try {
+        const response = await fetch(API_URL, {
+          headers: {
+            Accept: "application/json",
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = (await response.json()) as NowPlayingData;
+
+        render(data);
+      } catch (error) {
+        console.error("[NowPlaying] Failed to fetch:", error);
+        elements.statusText.textContent = "無法取得聆聽狀態";
+        setCover(null);
+      }
+    }
+
+    fetchNowPlaying();
+  }
+
+  initNowPlaying();
+</script>
