@@ -16,21 +16,28 @@ import { Music2 } from "@lucide/astro";
     class="relative size-7 shrink-0 overflow-hidden rounded-full bg-stone-200"
     data-cover-container
   >
-    <img
-      data-cover
-      src=""
-      alt=""
-      width="28"
-      height="28"
-      class="size-full object-cover"
-      hidden
-      decoding="async"
-    />
+    <!-- 旋轉的光碟本體 -->
+    <div class="absolute inset-0 overflow-hidden rounded-full" data-disc>
+      <img
+        data-cover
+        src=""
+        alt=""
+        width="28"
+        height="28"
+        class="size-full object-cover"
+        hidden
+        decoding="async"
+      />
+
+      <!-- 沒有封面時顯示的 CSS 光碟 -->
+      <div data-cover-fallback class="now-playing-disc size-full"></div>
+    </div>
+
+    <!-- 中央 4px 小孔，不參與旋轉 -->
     <div
-      data-cover-fallback
-      class="flex size-full items-center justify-center text-stone-500"
+      class="pointer-events-none absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/20 bg-stone-200 shadow-sm"
+      aria-hidden="true"
     >
-      <Music2 size={15} aria-hidden="true" />
     </div>
   </div>
 
@@ -75,8 +82,9 @@ import { Music2 } from "@lucide/astro";
     const coverFallback = root.querySelector<HTMLElement>(
       "[data-cover-fallback]",
     );
+    const disc = root.querySelector<HTMLElement>("[data-disc]");
 
-    if (!link || !statusText || !coverImage || !coverFallback) {
+    if (!root || !statusText || !coverImage || !coverFallback || !disc) {
       return;
     }
 
@@ -84,7 +92,8 @@ import { Music2 } from "@lucide/astro";
       statusText,
       coverImage,
       coverFallback,
-      link,
+      disc,
+      link: root,
     };
 
     function setCover(src: string | null) {
@@ -170,7 +179,7 @@ import { Music2 } from "@lucide/astro";
     function startCoverRotation() {
       coverRotation?.kill();
 
-      coverRotation = gsap.to(elements.coverImage, {
+      coverRotation = gsap.to(elements.disc, {
         rotation: 360,
         duration: 12,
         ease: "none",
@@ -182,7 +191,7 @@ import { Music2 } from "@lucide/astro";
       coverRotation?.kill();
       coverRotation = null;
 
-      gsap.set(elements.coverImage, {
+      gsap.set(elements.disc, {
         rotation: 0,
       });
     }
@@ -192,3 +201,34 @@ import { Music2 } from "@lucide/astro";
 
   initNowPlaying();
 </script>
+
+<style>
+  .now-playing-disc {
+    background:
+      radial-gradient(
+        circle at 30% 25%,
+        rgb(255 255 255 / 90%),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 75% 70%,
+        rgb(120 200 180 / 45%),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 65% 25%,
+        rgb(180 160 220 / 45%),
+        transparent 40%
+      ),
+      repeating-radial-gradient(
+        circle at center,
+        #d6d6d6 0px,
+        #f5f5f5 1px,
+        #b9b9b9 2px,
+        #e8e8e8 3px,
+        #c4c4c4 4px
+      );
+
+    border-radius: 50%;
+  }
+</style>
