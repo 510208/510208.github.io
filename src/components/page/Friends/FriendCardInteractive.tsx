@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { IconButton } from "@/components/ui/icon-button";
-import { Earth } from "lucide-react";
+import { Earth, Link } from "lucide-react";
 import {
   SiDiscord,
   SiGithub,
@@ -25,6 +25,7 @@ const icons = {
   Twitch: SiTwitch,
   Youtube: SiYoutube,
   Discord: SiDiscord,
+  Link,
 };
 
 type UserAvatarProps = {
