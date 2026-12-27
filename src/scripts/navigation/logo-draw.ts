@@ -16,7 +16,6 @@ function createLogoTimeline(logo: SVGSVGElement) {
         trigger: logo,
         start: "top 70%",
         once: true,
-        markers: true,
       },
     });
   }
