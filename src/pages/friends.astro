@@ -5,6 +5,23 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import { Toaster } from "@/components/ui/sonner";
 
 import "@styles/content.css";
+import Card from "@/components/ui/astro/card/Card.astro";
+import FriendCard from "@/components/page/Friends/FriendCard.astro";
+import { link } from "@shFriends";
+
+const myInfo = {
+  image:
+    "https://gravatar.com/avatar/f7598bd8d4aba38d7219341f81a162fc842376b3b556b1995cbb97271d9e2915",
+  name: "SamHacker / 御坂糸紗奈",
+  slug: "samhacker",
+  description:
+    "嗨我Sam，一個熱愛Coding的高中生。常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。",
+  links: [
+    link("Earth", "https://samhacker.xyz", "個人網站"),
+    link("Newspaper", "https://blog.samhacker.xyz", "部落格"),
+    link("Link", "https://lib.samhacker.xyz", "連結列表"),
+  ],
+};
 ---
 
 <PageLayout
@@ -15,34 +32,132 @@ import "@styles/content.css";
 >
   <FriendList />
 
-  <div class="mt-8 flex">
-    <div
-      class="sh-sideline mx-auto w-full overflow-hidden rounded-lg border bg-stone-800/90 p-6 shadow-lg backdrop-blur-md"
-    >
-      <h2 class="text-3xl font-bold">要交個朋友嗎？</h2>
-      <p class="mt-4">如果你也想成為我的朋友，歡迎透過以下方式聯絡我：</p>
-      <ul class="mt-4 list-inside list-disc text-lg">
-        <li>
-          <span class="font-semibold">Discord（推薦）：</span><a
-            href="https://discord.gg/CWCjhRGJ2e">加入我的 Discord 伺服器</a
-          >
-        </li>
-        <li>
-          <span class="font-semibold">Discord私訊：</span><a
-            href="https://discord.com/users/959977374471028779">@samhacker</a
-          >
-        </li>
-        <li>
-          <span class="font-semibold">電子郵件：</span><a
-            href="mailto:xux510208@gmail.com">xux510208@gmail.com</a
-          >
-        </li>
-      </ul>
+  <Card class="mt-8 flex bg-stone-950 p-4 lg:p-6">
+    <h2 class="text-3xl font-bold">要交個朋友嗎？</h2>
+    <p class="text-stone-400">
+      歡迎大家來與我拉友鏈～如果你想要的話，可以先把我的網站加進你的友情連結裡面，然後告訴我。我會再把你加進來喔～
+    </p>
+    <div class="mt-2 flex gap-4">
+      <!-- 示範卡片 -->
+      <div class="w-1/3 shrink-0">
+        <FriendCard {...myInfo} />
+      </div>
+
+      <!-- 列表 -->
+      <div class="flex min-w-0 flex-1 flex-col gap-2">
+        <div class="info-container">
+          <span>名稱</span>
+
+          <span class="info-context">
+            <kbd>SamHacker</kbd>
+          </span>
+
+          <span class="text-stone-400">或</span>
+
+          <span class="info-context">
+            <kbd>御坂糸紗奈</kbd>
+          </span>
+        </div>
+
+        <div class="info-container">
+          <span>代稱</span>
+
+          <span class="info-context">
+            <kbd>@samhacker</kbd>
+          </span>
+        </div>
+
+        <div class="info-container">
+          <span>網址</span>
+
+          <span class="info-context">
+            <kbd>https://samhacker.xyz</kbd>
+          </span>
+        </div>
+
+        <div class="info-container">
+          <span>一句</span>
+
+          <span class="info-context">
+            <kbd>某不具名高中廢物</kbd>
+          </span>
+        </div>
+
+        <div class="info-container">
+          <span>自介</span>
+
+          <span class="info-context">
+            <kbd>
+              嗨我Sam，一個熱愛Coding的高中生。<br />
+              常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog
+              Next等專案。
+            </kbd>
+          </span>
+        </div>
+
+        <div class="info-container min-w-0">
+          <span class="shrink-0">頭像</span>
+
+          <span class="info-context min-w-0 flex-1">
+            <span class="relative block w-full min-w-0">
+              <kbd
+                class="block w-full overflow-x-auto text-nowrap"
+                data-avatar-url
+              >
+                https://gravatar.com/avatar/f7598bd8d4aba38d7219341f81a162fc842376b3b556b1995cbb97271d9e2915
+              </kbd>
+
+              <span
+                class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-stone-800 to-transparent transition-colors group-hover:from-stone-700"
+                aria-hidden="true"
+                data-scroll-mask></span>
+            </span>
+          </span>
+        </div>
+      </div>
     </div>
-  </div>
+  </Card>
 
   <Toaster client:load richColors position="bottom-center" />
 </PageLayout>
+
+<script>
+  function initAvatarUrlScroll() {
+    document
+      .querySelectorAll<HTMLElement>("[data-avatar-url]")
+      .forEach((element) => {
+        const mask =
+          element.parentElement?.querySelector<HTMLElement>(
+            "[data-scroll-mask]",
+          );
+
+        if (!mask || element.dataset.initialized === "true") {
+          return;
+        }
+
+        element.dataset.initialized = "true";
+
+        function updateMask() {
+          const hasOverflow = element.scrollWidth > element.clientWidth;
+
+          const hasMore =
+            element.scrollLeft + element.clientWidth < element.scrollWidth - 1;
+
+          mask!.hidden = !hasOverflow || !hasMore;
+        }
+
+        element.addEventListener("scroll", updateMask, {
+          passive: true,
+        });
+
+        new ResizeObserver(updateMask).observe(element);
+
+        updateMask();
+      });
+  }
+
+  initAvatarUrlScroll();
+</script>
 
 <script>
   import { browserTranslator } from "@/i18n/runtime";
@@ -61,6 +176,8 @@ import "@styles/content.css";
 </script>
 
 <style>
+  @reference "@/styles/global.css";
+
   .sh-sideline::before {
     content: "";
     position: absolute;
@@ -81,5 +198,22 @@ import "@styles/content.css";
   .toaster div[data-title] {
     font-weight: bold !important;
     font-size: 1.2rem !important;
+  }
+
+  .info-container {
+    @apply flex items-center gap-2;
+  }
+
+  .info-context {
+    @apply flex-1 rounded-xl bg-stone-800 px-3 py-2 transition-colors hover:bg-stone-700;
+  }
+
+  [data-avatar-url] {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(168 162 158 / 45%) transparent;
+  }
+
+  [data-scroll-mask][hidden] {
+    display: none;
   }
 </style>
