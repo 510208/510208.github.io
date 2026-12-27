@@ -8,6 +8,7 @@ import Logo from "@/assets/core/samhacker.svg";
 import FooterMarquee from "./footer/Marquee.astro";
 import { navigationLinks, isCurrentPage } from "@/lib/navigation/links";
 import LightRays from "../animations/LightRays.astro";
+import NowPlaying from "./footer/NowPlaying.astro";
 
 const year = new Date().getFullYear();
 ---
@@ -55,6 +56,8 @@ const year = new Date().getFullYear();
         >
           正因為曾經淋過雨，<br />才會想為他人撐一把傘。
         </p>
+
+        <NowPlaying />
       </div>
       <!-- 站內導覽 -->
       <nav aria-labelledby="footer-links-title">
