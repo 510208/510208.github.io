@@ -1,0 +1,47 @@
+---
+import { Check, Copy } from "@lucide/astro";
+
+import { cn } from "@/lib/utils";
+
+interface Props {
+  field: string;
+  value: string;
+  label: string;
+  class?: string;
+}
+
+const { field, value, label, class: className } = Astro.props;
+---
+
+<span
+  class={cn(
+    "group/copy flex min-w-0 flex-1 items-center gap-2 rounded-xl bg-stone-800 px-3 py-2 transition-colors hover:bg-stone-700 focus-within:bg-stone-700",
+    className,
+  )}
+  data-friend-field={field}
+  data-copy-field
+>
+  <span class="min-w-0 flex-1">
+    <slot />
+  </span>
+
+  <button
+    type="button"
+    class="grid size-7 shrink-0 place-items-center rounded-md text-stone-300 opacity-0 transition-[color,background-color,opacity] group-focus-within/copy:opacity-100 group-hover/copy:opacity-100 hover:bg-stone-600 hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-300"
+    aria-label={`複製${label}`}
+    title={`複製${label}`}
+    data-copy-button
+    data-copy-label={label}
+    data-copy-value={value}
+  >
+    <Copy class="size-4" aria-hidden="true" data-copy-icon />
+    <Check class="hidden size-4" aria-hidden="true" data-copy-check />
+  </button>
+</span>
+
+<style>
+  [data-copy-field].is-highlighted {
+    background-color: rgb(87 83 78);
+    box-shadow: 0 0 0 1px rgb(168 162 158 / 70%);
+  }
+</style>

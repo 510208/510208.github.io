@@ -1,0 +1,134 @@
+---
+import { Earth, Link, Newspaper } from "@lucide/astro";
+
+import Card from "@/components/ui/astro/card/Card.astro";
+import IconButton from "@/components/ui/astro/button/IconButton.astro";
+
+const icons = {
+  Earth,
+  Link,
+  Newspaper,
+};
+
+interface Props {
+  image: string;
+  displayName: string;
+  slug: string;
+  quote: string;
+  description: string;
+  links: {
+    icon: keyof typeof icons;
+    to: string;
+    label: string;
+  }[];
+}
+
+const { image, displayName, slug, quote, description, links } = Astro.props;
+---
+
+<Card
+  class="group relative overflow-hidden bg-stone-900/80 p-4 backdrop-blur-xs transition-transform duration-200 hover:-translate-y-2"
+  data-friend-preview
+>
+  <div
+    class="pointer-events-none absolute right-0 bottom-0 h-[171px] w-[171px] opacity-40"
+    data-friend-field="avatar"
+  >
+    <img
+      src={image}
+      alt=""
+      aria-hidden="true"
+      class="h-full w-full object-cover"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at bottom right, rgba(28,25,23,0) 0%, rgba(28,25,23,1) 68.75%);"
+    >
+    </div>
+  </div>
+
+  <div
+    class="absolute bottom-0 left-0 h-1 w-0 bg-stone-500/50 transition-all duration-200 group-hover:w-full"
+  >
+  </div>
+
+  <div class="relative z-10 flex justify-start gap-4">
+    <div
+      class="relative flex h-12 w-12 shrink-0 overflow-hidden rounded-full outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-300"
+      data-friend-field="avatar"
+      tabindex="0"
+    >
+      <img
+        src={image}
+        alt={`${displayName} 的頭像`}
+        class="h-full w-full object-cover"
+      />
+    </div>
+
+    <div class="w-full space-y-1">
+      <h3
+        class="text-lg font-bold outline-none focus-visible:underline"
+        data-friend-field="name"
+        tabindex="0"
+      >
+        {displayName}
+      </h3>
+      <h4
+        class="text-sm font-semibold text-stone-400 outline-none focus-visible:underline"
+        data-friend-field="slug"
+        tabindex="0"
+      >
+        {slug}
+      </h4>
+      <p
+        class="border-l-2 border-stone-600 pl-2 text-sm font-semibold text-stone-300 outline-none focus-visible:border-stone-300"
+        data-friend-field="quote"
+        tabindex="0"
+      >
+        {quote}
+      </p>
+      <p
+        class="text-sm outline-none focus-visible:underline"
+        data-friend-field="description"
+        tabindex="0"
+      >
+        {description}
+      </p>
+      <div
+        class="flex flex-wrap gap-2 text-xs outline-none"
+        data-friend-field="website"
+      >
+        {
+          links.map((link) => {
+            const Icon = icons[link.icon];
+
+            return (
+              <IconButton
+                href={link.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+                aria-label={`${displayName}的${link.label}（另開新視窗）`}
+              >
+                <Icon class="size-4" aria-hidden="true" />
+              </IconButton>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</Card>
+
+<style>
+  [data-friend-field] {
+    transition:
+      opacity 180ms ease,
+      filter 180ms ease;
+  }
+
+  [data-friend-field].is-dimmed {
+    opacity: 0.25;
+    filter: brightness(0.6);
+  }
+</style>

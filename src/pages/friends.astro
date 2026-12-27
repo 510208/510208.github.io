@@ -6,20 +6,36 @@ import { Toaster } from "@/components/ui/sonner";
 
 import "@styles/content.css";
 import Card from "@/components/ui/astro/card/Card.astro";
-import FriendCard from "@/components/page/Friends/FriendCard.astro";
-import { link } from "@shFriends";
+import FriendCardPreview from "@/components/page/Friends/FriendCardPreview.astro";
+import FriendCopyField from "@/components/page/Friends/FriendCopyField.astro";
 
 const myInfo = {
   image:
     "https://gravatar.com/avatar/f7598bd8d4aba38d7219341f81a162fc842376b3b556b1995cbb97271d9e2915",
-  name: "SamHacker / 御坂糸紗奈",
-  slug: "samhacker",
+  name: "SamHacker",
+  alternativeName: "御坂糸紗奈",
+  displayName: "SamHacker / 御坂糸紗奈",
+  slug: "@samhacker",
+  website: "https://samhacker.xyz",
+  quote: "某不具名高中廢物",
   description:
     "嗨我Sam，一個熱愛Coding的高中生。常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog Next等專案。",
   links: [
-    link("Earth", "https://samhacker.xyz", "個人網站"),
-    link("Newspaper", "https://blog.samhacker.xyz", "部落格"),
-    link("Link", "https://lib.samhacker.xyz", "連結列表"),
+    {
+      icon: "Earth" as const,
+      to: "https://samhacker.xyz",
+      label: "個人網站",
+    },
+    {
+      icon: "Newspaper" as const,
+      to: "https://blog.samhacker.xyz",
+      label: "部落格",
+    },
+    {
+      icon: "Link" as const,
+      to: "https://lib.samhacker.xyz",
+      label: "連結列表",
+    },
   ],
 };
 ---
@@ -37,10 +53,10 @@ const myInfo = {
     <p class="text-stone-400">
       歡迎大家來與我拉友鏈～如果你想要的話，可以先把我的網站加進你的友情連結裡面，然後告訴我。我會再把你加進來喔～
     </p>
-    <div class="mt-2 flex gap-4">
+    <div class="mt-2 flex flex-col gap-4 lg:flex-row" data-friend-editor>
       <!-- 示範卡片 -->
-      <div class="w-1/3 shrink-0">
-        <FriendCard {...myInfo} />
+      <div class="w-full shrink-0 lg:w-1/3">
+        <FriendCardPreview {...myInfo} />
       </div>
 
       <!-- 列表 -->
@@ -48,57 +64,65 @@ const myInfo = {
         <div class="info-container">
           <span>名稱</span>
 
-          <span class="info-context">
-            <kbd>SamHacker</kbd>
-          </span>
+          <FriendCopyField field="name" value={myInfo.name} label="名稱">
+            <kbd>{myInfo.name}</kbd>
+          </FriendCopyField>
 
           <span class="text-stone-400">或</span>
 
-          <span class="info-context">
-            <kbd>御坂糸紗奈</kbd>
-          </span>
+          <FriendCopyField
+            field="name"
+            value={myInfo.alternativeName}
+            label="名稱"
+          >
+            <kbd>{myInfo.alternativeName}</kbd>
+          </FriendCopyField>
         </div>
 
         <div class="info-container">
           <span>代稱</span>
 
-          <span class="info-context">
-            <kbd>@samhacker</kbd>
-          </span>
+          <FriendCopyField field="slug" value={myInfo.slug} label="代稱">
+            <kbd>{myInfo.slug}</kbd>
+          </FriendCopyField>
         </div>
 
         <div class="info-container">
           <span>網址</span>
 
-          <span class="info-context">
-            <kbd>https://samhacker.xyz</kbd>
-          </span>
+          <FriendCopyField field="website" value={myInfo.website} label="網址">
+            <kbd>{myInfo.website}</kbd>
+          </FriendCopyField>
         </div>
 
         <div class="info-container">
           <span>一句</span>
 
-          <span class="info-context">
-            <kbd>某不具名高中廢物</kbd>
-          </span>
+          <FriendCopyField field="quote" value={myInfo.quote} label="一句">
+            <kbd>{myInfo.quote}</kbd>
+          </FriendCopyField>
         </div>
 
         <div class="info-container">
           <span>自介</span>
 
-          <span class="info-context">
+          <FriendCopyField
+            field="description"
+            value={myInfo.description}
+            label="自介"
+          >
             <kbd>
               嗨我Sam，一個熱愛Coding的高中生。<br />
               常常寫奇怪的軟體，目前主要在做前端跟Python之類的專案，正在維護LigHTTP、SHBlog
               Next等專案。
             </kbd>
-          </span>
+          </FriendCopyField>
         </div>
 
         <div class="info-container min-w-0">
           <span class="shrink-0">頭像</span>
 
-          <span class="info-context group min-w-0 flex-1">
+          <FriendCopyField field="avatar" value={myInfo.image} label="頭像網址">
             <span class="relative block w-full min-w-0">
               <kbd
                 class="block w-full overflow-x-auto text-nowrap"
@@ -108,13 +132,15 @@ const myInfo = {
               </kbd>
 
               <span
-                class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-stone-800 to-transparent transition-colors group-hover:from-stone-700"
+                class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-stone-800 to-transparent transition-colors group-hover/copy:from-stone-700"
                 aria-hidden="true"
                 data-scroll-mask></span>
             </span>
-          </span>
+          </FriendCopyField>
         </div>
       </div>
+
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
     </div>
   </Card>
 
@@ -122,6 +148,129 @@ const myInfo = {
 </PageLayout>
 
 <script>
+  async function copyText(value: string) {
+    if (!navigator.clipboard?.writeText) {
+      return false;
+    }
+
+    await navigator.clipboard.writeText(value);
+    return true;
+  }
+
+  function initFriendEditor() {
+    document
+      .querySelectorAll<HTMLElement>("[data-friend-editor]")
+      .forEach((editor) => {
+        if (editor.dataset.initialized === "true") {
+          return;
+        }
+
+        editor.dataset.initialized = "true";
+
+        const fields = Array.from(
+          editor.querySelectorAll<HTMLElement>("[data-friend-field]"),
+        );
+        const previewFields = fields.filter((field) =>
+          field.closest("[data-friend-preview]"),
+        );
+        const copyFields = fields.filter((field) =>
+          field.matches("[data-copy-field]"),
+        );
+        const status = editor.querySelector<HTMLElement>("[data-copy-status]");
+        let hoveredField: string | null = null;
+        let focusedField: string | null = null;
+
+        function updateHighlight() {
+          const activeField = hoveredField ?? focusedField;
+
+          previewFields.forEach((field) => {
+            field.classList.toggle(
+              "is-dimmed",
+              activeField !== null && field.dataset.friendField !== activeField,
+            );
+          });
+
+          copyFields.forEach((field) => {
+            field.classList.toggle(
+              "is-highlighted",
+              activeField !== null && field.dataset.friendField === activeField,
+            );
+          });
+        }
+
+        fields.forEach((field) => {
+          field.addEventListener("pointerenter", () => {
+            hoveredField = field.dataset.friendField ?? null;
+            updateHighlight();
+          });
+
+          field.addEventListener("pointerleave", () => {
+            hoveredField = null;
+            updateHighlight();
+          });
+
+          field.addEventListener("focusin", () => {
+            focusedField = field.dataset.friendField ?? null;
+            updateHighlight();
+          });
+
+          field.addEventListener("focusout", (event) => {
+            if (field.contains(event.relatedTarget as Node | null)) {
+              return;
+            }
+
+            focusedField = null;
+            updateHighlight();
+          });
+        });
+
+        editor
+          .querySelectorAll<HTMLButtonElement>("[data-copy-button]")
+          .forEach((button) => {
+            button.addEventListener("click", async () => {
+              const value = button.dataset.copyValue;
+              const label = button.dataset.copyLabel ?? "內容";
+
+              if (!value) {
+                return;
+              }
+
+              try {
+                const copied = await copyText(value);
+
+                if (!copied) {
+                  throw new Error("無法寫入剪貼簿");
+                }
+
+                button
+                  .querySelector("[data-copy-icon]")
+                  ?.classList.add("hidden");
+                button
+                  .querySelector("[data-copy-check]")
+                  ?.classList.remove("hidden");
+
+                if (status) {
+                  status.textContent = `已複製${label}`;
+                }
+
+                window.setTimeout(() => {
+                  button
+                    .querySelector("[data-copy-icon]")
+                    ?.classList.remove("hidden");
+                  button
+                    .querySelector("[data-copy-check]")
+                    ?.classList.add("hidden");
+                }, 1500);
+              } catch {
+                if (status) {
+                  status.textContent = `${label}複製失敗，請稍後再試`;
+                }
+              }
+            });
+          });
+      });
+  }
+
   function initAvatarUrlScroll() {
     document
       .querySelectorAll<HTMLElement>("[data-avatar-url]")
@@ -156,7 +305,11 @@ const myInfo = {
       });
   }
 
+  initFriendEditor();
   initAvatarUrlScroll();
+
+  document.addEventListener("astro:page-load", initFriendEditor);
+  document.addEventListener("astro:page-load", initAvatarUrlScroll);
 </script>
 
 <script>
@@ -202,10 +355,6 @@ const myInfo = {
 
   .info-container {
     @apply flex items-center gap-2;
-  }
-
-  .info-context {
-    @apply flex-1 rounded-xl bg-stone-800 px-3 py-2 transition-colors hover:bg-stone-700;
   }
 
   [data-avatar-url] {
