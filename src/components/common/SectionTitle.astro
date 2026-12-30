@@ -6,7 +6,7 @@ interface Props {
   contentLocale?: "zh-Hant" | "en";
 }
 
-const { chinese, english, id } = Astro.props;
+const { chinese, english, id, contentLocale } = Astro.props;
 ---
 
 <div
@@ -18,7 +18,7 @@ const { chinese, english, id } = Astro.props;
     class="sh-title-animation flex items-center gap-4 text-3xl font-bold"
     aria-hidden="true"
   >
-    {chinese}
+    {contentLocale === "zh-Hant" ? chinese : english}
     <span
       class="sh-title-decoration-animation h-[2px] w-[100px] bg-white/30"
       aria-hidden="true"></span>
