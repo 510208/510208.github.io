@@ -6,7 +6,7 @@ interface Props {
   contentLocale?: "zh-Hant" | "en";
 }
 
-const { chinese, english, id, contentLocale } = Astro.props;
+const { chinese, english, id, contentLocale = "zh-Hant" } = Astro.props;
 ---
 
 <div
