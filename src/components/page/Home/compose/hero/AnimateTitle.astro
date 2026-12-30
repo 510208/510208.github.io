@@ -242,16 +242,7 @@ const {
   function setupTrigger() {
     initHeroAnimations();
 
-    const hasOverlay = document.querySelector(".welcome-animation");
-    console.log("Checking for welcome animation overlay:", hasOverlay);
-    const isAnimationAlreadyFinished =
-      (window as any).__welcomeFinished === true;
-    console.log(
-      "Is welcome animation already finished?",
-      isAnimationAlreadyFinished,
-    );
-
-    if (!hasOverlay || isAnimationAlreadyFinished) {
+    if (!document.querySelector(".welcome-animation:not([hidden])")) {
       playHeroAnimations();
     } else {
       window.addEventListener("welcomeFinished", playHeroAnimations, {
