@@ -10,6 +10,15 @@ import "@styles/global.css";
 import OgLayout from "./OgLayout.astro";
 import CursorAnimation from "@/components/core/CursorAnimation.astro";
 
+const fontStylesheets = [
+  "NotoSansTC/400",
+  "NotoSansTC/500",
+  "NotoSansTC/700",
+  "NotoSansTC/900",
+  "ChenYuLuoYan/100",
+  "LXGWHeartSerif/400",
+].map((font) => `https://font.emtech.cc/css/${font}`);
+
 const baseUrl = Astro.site;
 const locale = localeFromPath(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, baseUrl);
@@ -47,7 +56,7 @@ import { Font } from "astro:assets";
       //
     </script>
 
-    <script is:inline>
+    <script is:inline data-cfasync="false">
       // FOUC Protection
       document.documentElement.classList.remove("no-js");
     </script>
@@ -58,8 +67,6 @@ import { Font } from "astro:assets";
       content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
     />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <meta
       http-equiv="Cache-Control"
@@ -104,15 +111,22 @@ import { Font } from "astro:assets";
     <!-- Astro View Transitions -->
     <!-- <ClientRouter /> -->
 
-    <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC/400" />
-    <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC/500" />
-    <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC/700" />
-    <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC/900" />
-    <link rel="stylesheet" href="https://font.emtech.cc/css/ChenYuLuoYan/100" />
-    <link
-      rel="stylesheet"
-      href="https://font.emtech.cc/css/LXGWHeartSerif/400"
-    />
+    <link rel="preconnect" href="https://font.emtech.cc" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <!-- 中文字型載入期間先以備援字型繪製首屏。 -->
+    {
+      fontStylesheets.map((href) => (
+        <link
+          rel="stylesheet"
+          href={href}
+          media="print"
+          onload="this.media='all'"
+        />
+      ))
+    }
+    <noscript>
+      {fontStylesheets.map((href) => <link rel="stylesheet" href={href} />)}
+    </noscript>
 
     <Font cssVariable="--font-inter" />
     <Font cssVariable="--font-maple" />
