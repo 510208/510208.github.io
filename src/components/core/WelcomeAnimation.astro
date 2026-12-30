@@ -1,6 +1,12 @@
+---
+const words = ["DEV", "PAINT", "DESIGN", "BLOG", "HACKER"];
+---
+
 <div
   class="welcome-animation justify-bottom fixed top-0 left-0 z-999 flex h-dvh w-screen items-end bg-stone-900 text-stone-100"
   id="sh-welcome-animation"
+  aria-hidden="true"
+  hidden
 >
   <div class="welcome-animation__outer-wrapper relative overflow-hidden">
     <div class="welcome-animation__content flex items-center gap-6 p-2">
@@ -14,36 +20,13 @@
         <div
           class="sh-turning_container flex flex-col items-start justify-start"
         >
-          <span
-            class="font-inter sh-turning_item flex h-20 items-center text-6xl font-bold whitespace-nowrap text-stone-500 md:h-28 md:text-8xl"
-            data-turned="true"
-          >
-            DEV
-          </span>
-          <span
-            class="font-inter sh-turning_item flex h-20 items-center text-6xl font-bold whitespace-nowrap text-stone-500 md:h-28 md:text-8xl"
-            data-turned="false"
-          >
-            PAINT
-          </span>
-          <span
-            class="font-inter sh-turning_item flex h-20 items-center text-6xl font-bold whitespace-nowrap text-stone-500 md:h-28 md:text-8xl"
-            data-turned="false"
-          >
-            DESIGN
-          </span>
-          <span
-            class="font-inter sh-turning_item flex h-20 items-center text-6xl font-bold whitespace-nowrap text-stone-500 md:h-28 md:text-8xl"
-            data-turned="false"
-          >
-            BLOG
-          </span>
-          <span
-            class="font-inter sh-turning_item flex h-20 items-center text-6xl font-bold whitespace-nowrap text-stone-500 md:h-28 md:text-8xl"
-            data-turned="false"
-          >
-            HACKER
-          </span>
+          {
+            words.map((word) => (
+              <span class="font-inter sh-turning_item flex h-20 items-center text-6xl font-bold whitespace-nowrap text-stone-500 first:text-stone-100 md:h-28 md:text-8xl">
+                {word}
+              </span>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -51,6 +34,10 @@
 </div>
 
 <style>
+  .welcome-animation[hidden] {
+    display: none;
+  }
+
   .sh-turning_window {
     mask-image: linear-gradient(
       to bottom,
@@ -69,108 +56,80 @@
   }
 </style>
 
-<script>
-  import { gsap } from "gsap";
-
-  declare global {
-    interface Window {
-      __welcomeFinished?: boolean;
-    }
-  }
-
-  const animation = document.querySelector("#sh-welcome-animation");
-
-  document.addEventListener("DOMContentLoaded", () => {
-    // 檢查localStorage中是否已經播放過
-    const nextPlayTime = localStorage.getItem("nextWelcomeAnimationPlayTime");
-    if (nextPlayTime) {
-      gsap.to(animation, {
-        opacity: 0,
-        duration: 0.5,
-        ease: "power1.inOut",
-      });
-
-      (animation as HTMLElement).style.display = "none";
-      (animation as HTMLElement).style.opacity = "1";
-
-      window.__welcomeFinished = true;
-      window.dispatchEvent(new CustomEvent("welcomeFinished"));
-    }
-
-    const outerWrapper = document.querySelector(
-      ".welcome-animation__outer-wrapper",
-    );
-    const windowElement = document.querySelector(".sh-turning_window");
-    const container = document.querySelector(".sh-turning_container");
-    const items = document.querySelectorAll(".sh-turning_item");
+<script is:inline data-cfasync="false">
+  (() => {
+    const overlay = document.getElementById("sh-welcome-animation");
+    const wrapper = overlay.querySelector(".welcome-animation__outer-wrapper");
+    const container = overlay.querySelector(".sh-turning_container");
+    const items = Array.from(container.querySelectorAll(".sh-turning_item"));
+    const storageKey = "nextWelcomeAnimationPlayTime";
 
     if (
-      !animation ||
-      !outerWrapper ||
-      !windowElement ||
-      !container ||
-      items.length === 0
-    )
+      !overlay.animate ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
+    }
 
-    const itemHeight = (items[0] as HTMLElement).offsetHeight;
-
-    (windowElement as HTMLElement).style.height = `${itemHeight}px`;
-
-    // 建立 GSAP 主時間軸
-    const tl = gsap.timeline();
-
-    // 初始化第一個元素的顏色
-    gsap.set(items[0], { color: "#f5f5f4" });
-
-    // 文字輪播滾動動畫
-    items.forEach((item, index) => {
-      if (index > 0) {
-        tl.to(container, {
-          // 使用動態量測到的 itemHeight 進行精確位移
-          y: -index * itemHeight,
-          duration: 0.6,
-          ease: "power2.inOut",
-          delay: 0.4,
-          onStart: () => {
-            items[index - 1].setAttribute("data-turned", "false");
-            item.setAttribute("data-turned", "true");
-          },
-        });
-
-        // 當前文字變色高亮，前一個文字恢復暗色
-        tl.to(item, { color: "#f5f5f4", duration: 0.3 }, "<");
-        tl.to(items[index - 1], { color: "#78716c", duration: 0.3 }, "<");
+    try {
+      if (Date.parse(localStorage.getItem(storageKey)) > Date.now()) {
+        return;
       }
-    });
 
-    // 兩端向中間收合關起來
-    tl.to(outerWrapper, {
-      width: 0,
-      duration: 0.8,
-      ease: "power3.inOut",
-      delay: 0.5,
-    });
+      const nextPlay = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(storageKey, nextPlay.toISOString());
+    } catch {
+      // 儲存空間停用時仍可播放，首頁也會在動畫結束後正常顯示。
+    }
 
-    // 全體容器淡出
-    tl.to(animation, {
-      opacity: 0,
-      duration: 0.5,
-      ease: "power1.inOut",
-    });
+    async function playWelcome() {
+      overlay.hidden = false;
 
-    // 動畫結束後的回呼函式
-    tl.eventCallback("onComplete", () => {
-      (animation as HTMLElement).style.display = "none";
-      (animation as HTMLElement).style.opacity = "1";
+      try {
+        // 每個詞等高，以容器高度的比例位移，避免等待字型或量測版面。
+        for (let index = 1; index < items.length; index++) {
+          const from = -((index - 1) * 100) / items.length;
+          const to = -(index * 100) / items.length;
+          const motion = {
+            delay: 80,
+            duration: 220,
+            easing: "ease-in-out",
+            fill: "forwards",
+          };
 
-      window.__welcomeFinished = true;
-      window.dispatchEvent(new CustomEvent("welcomeFinished"));
+          await Promise.all([
+            container.animate(
+              { transform: [`translateY(${from}%)`, `translateY(${to}%)`] },
+              motion,
+            ).finished,
+            items[index - 1].animate(
+              { color: ["#f5f5f4", "#78716c"] },
+              motion,
+            ).finished,
+            items[index].animate(
+              { color: ["#78716c", "#f5f5f4"] },
+              motion,
+            ).finished,
+          ]);
+        }
 
-      // 動畫最多每周只顯示一次
-      let d = new Date();
-      d.setDate(d.getDate() + 7);
-      localStorage.setItem("nextWelcomeAnimationPlayTime", d.toISOString());
-    });
-  });
+        await wrapper.animate(
+          { clipPath: ["inset(0)", "inset(0 100% 0 0)"] },
+          { delay: 100, duration: 320, easing: "ease-in-out", fill: "forwards" },
+        ).finished;
+
+        await overlay.animate(
+          { opacity: [1, 0] },
+          { duration: 220, easing: "ease-in-out", fill: "forwards" },
+        ).finished;
+      } catch {
+        // 動畫被取消時，仍須解除覆蓋並通知首屏元件。
+      } finally {
+        overlay.hidden = true;
+        window.dispatchEvent(new Event("welcomeFinished"));
+      }
+    }
+
+    void playWelcome();
+  })();
 </script>
