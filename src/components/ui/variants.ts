@@ -72,7 +72,7 @@ export const badgeVariants = cva(
 );
 
 export const cardVariants = cva(
-  "relative flex min-w-0 flex-col gap-4 rounded-2xl bg-stone-900 py-4 text-stone-50",
+  "sh-cursor-interactive relative flex min-w-0 flex-col gap-4 rounded-2xl bg-stone-900 py-4 text-stone-50",
   {
     variants: {
       bordered: { true: "border border-stone-800", false: "border-0" },
