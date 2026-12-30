@@ -102,7 +102,7 @@ import config from "@shConfig";
     </div>
 
     <CardContent class="relative z-10 flex gap-4">
-      <GitHubInfo client:load />
+      <GitHubInfo client:visible={{ rootMargin: "200px" }} />
     </CardContent>
   </Card>
 
@@ -197,7 +197,7 @@ import config from "@shConfig";
       id="sh-about-skills-card-content"
       class="relative z-10 min-h-40 flex-1 items-center justify-center"
     >
-      <SkillCloud client:only="react" />
+      <SkillCloud client:visible={{ rootMargin: "200px" }} />
     </CardContent>
   </Card>
 
@@ -231,8 +231,6 @@ import config from "@shConfig";
 
 <!-- 地球儀 -->
 <script>
-  import createGlobe from "cobe";
-
   let phi = 0;
   const DEFAULT_SPEED = 1 / 200;
   const HOVER_SPEED = 1 / 1000;
@@ -253,15 +251,9 @@ import config from "@shConfig";
     }
   }
 
-  // 封裝初始化邏輯
-  document.addEventListener("DOMContentLoaded", () => {
-    canvas = document.getElementById(
-      "sh-about-location-cobe-canvas",
-    ) as HTMLCanvasElement;
-    const card = document.getElementById("sh-about-location-card");
-
-    if (!canvas || !card) return;
-
+  async function initGlobe(card: HTMLElement) {
+    if (!canvas.getContext("webgl2") && !canvas.getContext("webgl")) return;
+    const { default: createGlobe } = await import("cobe");
     // 動態獲取當前設備的像素比，若在手機上太消耗效能，可固定設為 2
     const dpr = window.devicePixelRatio || 2;
 
@@ -308,10 +300,32 @@ import config from "@shConfig";
       smoothTransition();
     });
 
-    return () => {
-      globe.destroy(); // 卸載時銷毀實例，防止記憶體洩漏
-    };
-  });
+    window.addEventListener("pagehide", (event) => {
+      if (event.persisted) return;
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      globe.destroy();
+    });
+  }
+
+  const globeCanvas = document.querySelector<HTMLCanvasElement>(
+    "#sh-about-location-cobe-canvas",
+  );
+  const locationCard = document.getElementById("sh-about-location-card");
+  if (globeCanvas && locationCard) {
+    canvas = globeCanvas;
+
+    // 地球儀會持續重繪，接近這張卡片時才開始載入與繪製。
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void initGlobe(locationCard);
+      },
+      { rootMargin: "200px" },
+    );
+
+    observer.observe(locationCard);
+  }
 </script>
 
 <!-- 年齡計算 -->

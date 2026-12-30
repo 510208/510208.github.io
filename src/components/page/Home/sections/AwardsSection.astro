@@ -19,5 +19,9 @@ const awards = await Promise.all(
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-10 lg:py-6 lg:min-h-50">
-  {awards.map((award) => <AwardCard awardItem={award} client:load />)}
+  {
+    awards.map((award) => (
+      <AwardCard awardItem={award} client:visible={{ rootMargin: "200px" }} />
+    ))
+  }
 </div>
