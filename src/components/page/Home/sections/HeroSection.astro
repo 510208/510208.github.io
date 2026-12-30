@@ -20,6 +20,33 @@ const optimizedImage = await getImage({
 });
 ---
 
+<style is:inline>
+  /* 首屏隨 HTML 開始進場，translate 與 GSAP 捲動使用的 transform 各自生效。 */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.no-js) #sh-hero-mf-left > [data-hero-enter] {
+      animation: sh-hero-left-enter 600ms cubic-bezier(0.215, 0.61, 0.355, 1)
+        var(--hero-enter-delay, 0ms) backwards;
+    }
+
+    #sh-welcome-animation:not([hidden]) ~ div #sh-hero-mf-left > [data-hero-enter] {
+      animation-name: none;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sh-hero-left-enter {
+    from {
+      opacity: 0;
+      translate: 0 30px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>
+
 <section
   id="sh-hero-section"
   class="hero-section relative h-svh overflow-hidden bg-white/7"
@@ -53,8 +80,11 @@ const optimizedImage = await getImage({
 
       <img
         src={optimizedImage.src}
+        width={optimizedImage.attributes.width}
+        height={optimizedImage.attributes.height}
+        fetchpriority="high"
         alt="個人角色立繪"
-        class="sh-don_t_ctxmenu gsap-reveal h-[90vh] w-auto max-w-none lg:h-[80vh]"
+        class="sh-don_t_ctxmenu h-[90vh] w-auto max-w-none lg:h-[80vh]"
       />
     </div>
 
@@ -65,7 +95,7 @@ const optimizedImage = await getImage({
     >
       <!-- 左區段 -->
       <div class="flex max-w-110 flex-col gap-5 lg:gap-15" id="sh-hero-mf-left">
-        <div class="gsap-reveal relative flex lg:-mb-10">
+        <div class="relative flex lg:-mb-10" data-hero-enter>
           <StatusBadge class="flex lg:hidden" />
         </div>
 
@@ -74,20 +104,30 @@ const optimizedImage = await getImage({
 
         <!-- 主標題 -->
         <div
-          class="h1-visual gsap-reveal text-6xl font-black text-stone-200 lg:text-[96px]/[120%]"
+          class="h1-visual text-6xl font-black text-stone-200 lg:text-[96px]/[120%]"
           aria-hidden="true"
+          data-hero-enter
+          style="--hero-enter-delay: 100ms"
         >
           Sam<br />Hacker
         </div>
 
-        <p class="gsap-reveal text-lg text-stone-300">
+        <p
+          class="text-lg text-stone-300"
+          data-hero-enter
+          style="--hero-enter-delay: 200ms"
+        >
           我是一個熱愛分享技術的高中生，<br />
           專注於 Minecraft 開服、網站建設、開源軟體等領域。<br />
           我的目標是讓更多人能夠輕鬆學習和應用技術。
         </p>
 
         <!-- 按鈕連結容器 -->
-        <div class="gsap-reveal flex gap-2.5">
+        <div
+          class="flex gap-2.5"
+          data-hero-enter
+          style="--hero-enter-delay: 300ms"
+        >
           <Button href="/about" aria-label="關於我" variant="default" size="lg">
             關於我
             <ArrowRight />
@@ -181,10 +221,6 @@ const optimizedImage = await getImage({
   gsap.registerPlugin(SplitText);
   gsap.registerPlugin(ScrollTrigger);
 
-  // 跨函式傳遞 SplitText
-  let titleSplitInstance: any = null;
-  let quoteSplitInstance: any = null;
-  let isInitialized = false;
   let cornerTween: gsap.core.Tween | undefined;
 
   function cleanupHeroCorners() {
@@ -215,66 +251,24 @@ const optimizedImage = await getImage({
     );
   }
 
-  // 初始化函式
-  function initHeroAnimations() {
-    if (isInitialized) return;
+  function playHeroAnimations() {
+    const quoteSplit = new SplitText("#sh-hero-mf-quote", { type: "chars" });
 
-    // SplitText
-    titleSplitInstance = new SplitText("#sh-hero-mf-left h1", {
-      type: "chars",
-    });
-    quoteSplitInstance = new SplitText("#sh-hero-mf-quote", { type: "chars" });
-
-    // 初始偏移
-    gsap.set("#sh-hero-tachie img", { y: 100, autoAlpha: 0 });
-    gsap.set("#sh-hero-mf-left > *:not(h1)", { y: 30, autoAlpha: 0 });
+    gsap.set("#sh-hero-tachie img", { y: 100 });
     gsap.set("#sh-hero-mf-right", { y: 50, autoAlpha: 0 });
     gsap.set("#sh-hero-mf-right-bracket", { x: -70, y: 30, autoAlpha: 0 });
     gsap.set("#sh-hero-mf-left-bracket", { x: 70, y: -30, autoAlpha: 0 });
 
-    // SplitText初始狀態
-    gsap.set(titleSplitInstance.chars, { y: 50, autoAlpha: 0 });
-
-    gsap.set("#sh-hero-mf-left h1", { autoAlpha: 1 });
     gsap.set("#sh-hero-mf-quote", { autoAlpha: 1 });
-
-    isInitialized = true;
-  }
-
-  // 播放時間軸
-  function playHeroAnimations() {
-    console.log("🎬 Starting hero timeline animations...");
-
-    // 安全檢查：確保播放前一定有完成初始化
-    if (!isInitialized || !titleSplitInstance || !quoteSplitInstance) {
-      initHeroAnimations();
-    }
 
     const tl = gsap.timeline({
       onComplete: beginParallaxScroll, // 動畫完成後啟用滾動事件監聽
-      delay: 0.5,
     });
 
     tl.to(
       "#sh-hero-tachie img",
-      { y: 0, autoAlpha: 1, duration: 0.7, ease: "power2.out" },
-      0.5,
-    );
-
-    tl.to(
-      "#sh-hero-mf-left > *:not(h1)",
-      { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out", stagger: 0.1 },
-      0.8,
-    ).to(
-      titleSplitInstance.chars, // 使用初始化好的實例
-      {
-        y: 0,
-        autoAlpha: 1,
-        duration: 1.2,
-        ease: "power3.out",
-        stagger: 0.05,
-      },
-      0.7,
+      { y: 0, duration: 0.7, ease: "power2.out" },
+      0,
     );
 
     tl.to(
@@ -282,8 +276,7 @@ const optimizedImage = await getImage({
       { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" },
       1.2,
     )
-      .from(quoteSplitInstance.chars, {
-        // 使用初始化好的實例
+      .from(quoteSplit.chars, {
         duration: 1.2,
         opacity: 0,
         x: (index, target, targets) => {
@@ -337,19 +330,8 @@ const optimizedImage = await getImage({
       });
 
       parallaxTl.to(
-        "#sh-hero-mf-left > *:not(h1)",
+        "#sh-hero-mf-left > [data-hero-enter]",
         { y: -150, duration: 0.8, ease: "none", stagger: 0.05 },
-        0.1,
-      );
-
-      parallaxTl.to(
-        titleSplitInstance.chars,
-        {
-          y: (index) => -220 - index * 20,
-          duration: 0.9,
-          ease: "none",
-          stagger: 0.01,
-        },
         0.1,
       );
 
@@ -369,18 +351,8 @@ const optimizedImage = await getImage({
   // 排程邏輯
   function setupTrigger() {
     setupHeroCorners();
-    initHeroAnimations();
 
-    const hasOverlay = document.querySelector(".welcome-animation");
-    console.log("Checking for welcome animation overlay:", hasOverlay);
-    const isAnimationAlreadyFinished =
-      (window as any).__welcomeFinished === true;
-    console.log(
-      "Is welcome animation already finished?",
-      isAnimationAlreadyFinished,
-    );
-
-    if (!hasOverlay || isAnimationAlreadyFinished) {
+    if (!document.querySelector(".welcome-animation:not([hidden])")) {
       playHeroAnimations();
     } else {
       window.addEventListener("welcomeFinished", playHeroAnimations, {
@@ -389,19 +361,9 @@ const optimizedImage = await getImage({
     }
   }
 
-  function resetState() {
-    isInitialized = false;
-    titleSplitInstance = null;
-    quoteSplitInstance = null;
-    setupTrigger();
-  }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", setupTrigger);
   } else {
     setupTrigger();
   }
-
-  document.addEventListener("astro:page-load", resetState);
-  document.addEventListener("astro:before-swap", cleanupHeroCorners);
 </script>
