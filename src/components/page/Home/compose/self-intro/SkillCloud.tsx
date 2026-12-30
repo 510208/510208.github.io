@@ -136,6 +136,5 @@ export const SkillCloud = () => {
   ];
   const sortedSkills = skills.sort((a, b) => a.title.localeCompare(b.title));
   const skillIcons = sortedSkills.map((skill) => skill.icon);
-  console.log("Skill Icons:", skillIcons);
   return <IconCloud icons={skillIcons} />;
 };
