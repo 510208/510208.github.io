@@ -171,6 +171,14 @@ const friends: FriendCardProps[] = [
     description: "群除我佬，我是肺霧",
     links: [link("Earth", "https://chuen666666.com/", "個人網站")],
   },
+  {
+    image: "https://ouob.org/avatar.png",
+    name: "Farmernet",
+    slug: "ouob",
+    description:
+      "The hungry purple dinosaur ate the kind, zingy fox, the jabbering crab, and the mad whale and started vending and quacking.",
+    links: [link("Earth", "https://ouob.org", "個人網站")],
+  },
 ];
 export default friends;
 export { link };
