@@ -10,22 +10,18 @@ function revealPage() {
   if (!content) return;
 
   gsap.killTweensOf(content);
+  gsap.set(content, { clearProps: "opacity,transform" });
   if (reduced.matches) {
-    gsap.set(content, { clearProps: "opacity,transform" });
     return;
   }
 
-  gsap.fromTo(
-    content,
-    { opacity: 0, y: 12 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.3,
-      ease: "power2.out",
-      clearProps: "opacity,transform",
-    },
-  );
+  // 模組載入較慢時，已繪製的內容仍保持可見。
+  gsap.from(content, {
+    y: 12,
+    duration: 0.3,
+    ease: "power2.out",
+    clearProps: "transform",
+  });
 }
 
 document.addEventListener("click", (event) => {
