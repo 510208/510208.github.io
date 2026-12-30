@@ -389,7 +389,7 @@ msgid "你可能不知道台灣在哪裡，看看這張圖吧！"
 msgstr "You may not know where Taiwan is, take a look at this picture!"
 
 #. js-lingui-id: G1U9mx
-#: src/layouts/Layout.astro:153
+#: src/layouts/Layout.astro:167
 msgid "你必須啟用 JavaScript 才能使用此網站。"
 msgstr "You should enable JavaScript to view this website."
 
@@ -405,7 +405,7 @@ msgid "個人網站"
 msgstr "Personal Website"
 
 #. js-lingui-id: EVxIOL
-#: src/components/page/Home/sections/HeroSection.astro:56
+#: src/components/page/Home/sections/HeroSection.astro:86
 msgid "個人角色立繪"
 msgstr "Character Portraits"
 
@@ -416,7 +416,7 @@ msgstr "The software used to make the interface is too poor to write anything. C
 
 #. js-lingui-id: dRbnA3
 #: shsite.config.ts:98
-#: src/components/page/Home/sections/HeroSection.astro:116
+#: src/components/page/Home/sections/HeroSection.astro:156
 #: src/pages/dashboard.astro:9
 msgid "儀表板"
 msgstr "Dashboard"
@@ -636,7 +636,7 @@ msgid "專案"
 msgstr "Projects"
 
 #. js-lingui-id: 6xin1x
-#: src/components/page/Home/sections/HeroSection.astro:98
+#: src/components/page/Home/sections/HeroSection.astro:138
 msgid "專案列表"
 msgstr "Project list"
 
@@ -661,7 +661,7 @@ msgid "專業的Python IDE，提供強大的代碼輔助功能，但我不是很
 msgstr "Professional Python IDE, providing powerful code assistance functions, but I am not very familiar with it"
 
 #. js-lingui-id: PGtLlH
-#: src/components/page/Home/sections/HeroSection.astro:84
+#: src/components/page/Home/sections/HeroSection.astro:120
 msgid "專注於 Minecraft 開服、網站建設、開源軟體等領域。"
 msgstr "Focus on Minecraft server opening, website construction, open source software and other fields."
 
@@ -781,7 +781,7 @@ msgid "我平常使用的設備與工具。如果你有興趣的話，可以參�
 msgstr "The devices and tools I use on a daily basis. Feel free to check them out if you're interested!"
 
 #. js-lingui-id: 9CZs6U
-#: src/components/page/Home/sections/HeroSection.astro:83
+#: src/components/page/Home/sections/HeroSection.astro:119
 msgid "我是一個熱愛分享技術的高中生，"
 msgstr "I'm a high school student who loves sharing my knowledge and passion for technology."
 
@@ -812,7 +812,7 @@ msgid "我的朋友們"
 msgstr "My friends"
 
 #. js-lingui-id: VkqblS
-#: src/components/page/Home/sections/HeroSection.astro:85
+#: src/components/page/Home/sections/HeroSection.astro:121
 msgid "我的目標是讓更多人能夠輕鬆學習和應用技術。"
 msgstr "My goal is make more people learn and use skills easier."
 
@@ -851,7 +851,7 @@ msgstr "Phone"
 
 #. js-lingui-id: 46OfvL
 #: src/components/core/Footer.astro:59
-#: src/components/page/Home/sections/HeroSection.astro:150
+#: src/components/page/Home/sections/HeroSection.astro:190
 msgid "才會想為他人撐一把傘。"
 msgstr "know the value of an umbrella."
 
@@ -988,7 +988,7 @@ msgid "朋友"
 msgstr "Friends"
 
 #. js-lingui-id: hn7iie
-#: src/components/page/Home/sections/HeroSection.astro:107
+#: src/components/page/Home/sections/HeroSection.astro:147
 msgid "朋友列表"
 msgstr "Friend List"
 
@@ -1059,7 +1059,7 @@ msgstr "Welcome to exchange link with me! If you want, you can add my site first
 
 #. js-lingui-id: IMgPtz
 #: src/components/core/Footer.astro:58
-#: src/components/page/Home/sections/HeroSection.astro:149
+#: src/components/page/Home/sections/HeroSection.astro:189
 msgid "正因為曾經淋過雨，"
 msgstr "Those who have weathered the storm"
 
@@ -1448,7 +1448,7 @@ msgid "評分 {0}，滿分 5 分"
 msgstr "Rated {0}/5"
 
 #. js-lingui-id: PXMKUo
-#: src/layouts/Layout.astro:157
+#: src/layouts/Layout.astro:171
 msgid "請啟用 JavaScript 後重新載入頁面。"
 msgstr "Please enable JavaScript and reload the page."
 
@@ -1463,7 +1463,7 @@ msgid "護照"
 msgstr "Passport"
 
 #. js-lingui-id: BaoRn8
-#: src/layouts/Layout.astro:143
+#: src/layouts/Layout.astro:157
 msgid "跳至主要內容"
 msgstr "Go to main content"
 
@@ -1648,8 +1648,8 @@ msgstr "Information about the game {0} (open in new window)"
 
 #. js-lingui-id: 3cHrBD
 #: src/components/core/Header.astro:73
-#: src/components/page/Home/sections/HeroSection.astro:91
-#: src/components/page/Home/sections/HeroSection.astro:91
+#: src/components/page/Home/sections/HeroSection.astro:131
+#: src/components/page/Home/sections/HeroSection.astro:131
 #: src/pages/about.astro:15
 #: src/pages/index.astro:42
 msgid "關於我"
