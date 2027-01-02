@@ -4,22 +4,8 @@ import Card from "@/components/ui/astro/card/Card.astro";
 import Button from "@/components/ui/astro/button/Button.astro";
 import IconButton from "@/components/ui/astro/button/IconButton.astro";
 
-const excerpts = [
-  {
-    quote:
-      "如果可以，\n我心中或許希望著仙台同學可以再次耍任性，硬是把約定往後推移吧？",
-    title: "《宮城難得的主動》─SamHacker 2027跨年特別篇",
-    href: "https://www.penana.com/user/234799/samhacker",
-    action: "查看作品",
-  },
-  {
-    quote:
-      "既然都學到了一個新框架，基本上以我的習性不寫個專案我是不可能會接受的。",
-    title: "《SHBlog Next》",
-    href: "/projects/sh-blog-next",
-    action: "閱讀全文",
-  },
-];
+import config from "@shConfig";
+const { excerpts } = config.home;
 ---
 
 <Card class="min-h-85 justify-end px-4 sm:min-h-105">
@@ -28,6 +14,7 @@ const excerpts = [
   >
   </div>
   <IconButton
+    hidden={excerpts.length < 2}
     data-next-excerpt
     variant="ghost"
     aria-label="換一段摘句"

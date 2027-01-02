@@ -1,42 +1,7 @@
 ---
 import Card from "@/components/ui/astro/card/Card.astro";
-import {
-  Anaconda,
-  Archlinux,
-  Astro as AstroIcon,
-  C,
-  Cloudflare,
-  Cloudflarepages,
-  Cloudflareworkers,
-  Cplusplus,
-  Css,
-  Curseforge,
-  Docker,
-  Dotnet,
-  Fedora,
-  Figma,
-  Git,
-  Github,
-  Gsap,
-  Html5,
-  Javascript,
-  Krita,
-  Linux,
-  Nodedotjs,
-  Python,
-  React,
-  Spigotmc,
-  Unity,
-  Vscodium,
-  Vuedotjs,
-} from "simple-icons-astro";
-
-const columns = [
-  [Vscodium, Krita, Anaconda, Docker, Vuedotjs, Linux, Fedora],
-  [Figma, Git, Github, Gsap, Html5, Javascript, Nodedotjs],
-  [Dotnet, Archlinux, AstroIcon, C, Cplusplus, Cloudflare, Cloudflarepages],
-  [Cloudflareworkers, Css, Python, React, Curseforge, Spigotmc, Unity],
-];
+import config from "@shConfig";
+const columns = config.home.skillColumns;
 ---
 
 <Card flush class="min-h-105 justify-center sm:col-span-2">
@@ -59,10 +24,10 @@ const columns = [
       {
         columns.map((icons) => (
           <div class="flex flex-col gap-8 odd:-translate-y-2 even:translate-y-2 sm:even:translate-y-6">
-            {icons.map((Icon) => (
+            {icons.map(({ icon: Icon, name }) => (
               <Icon
                 class:list={[
-                  Icon === Github && "fill-stone-50",
+                  name === "GitHub" && "fill-stone-50",
                   "size-5 hover:scale-125 motion-safe:transition-transform sm:size-8",
                 ]}
               />

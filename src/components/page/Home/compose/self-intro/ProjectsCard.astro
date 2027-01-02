@@ -4,8 +4,6 @@ import { ArrowRight, Megaphone } from "@lucide/astro";
 import { PROJECTS } from "@shProjects";
 import { projectLink } from "@/lib/projects/links";
 import { pageI18n } from "@/i18n/server";
-import Lighttp from "@/assets/pages/projects/logos/lighttp.svg";
-import SHBlog from "@/assets/pages/projects/logos/shblog-next.svg";
 import Card from "@/components/ui/astro/card/Card.astro";
 import Badge from "@/components/ui/astro/badge/Badge.astro";
 import Button from "@/components/ui/astro/button/Button.astro";
@@ -30,6 +28,7 @@ const projects = PROJECTS.filter((project) => project.type === "internal").sort(
   <Carousel label="專案輪播" items={projects}>
     {
       projects.map((project, index) => {
+        const Logo = project.logo;
         const cover = project.images[0]?.src ?? project.opengraphImageUrl;
         return (
           <article
@@ -41,10 +40,10 @@ const projects = PROJECTS.filter((project) => project.type === "internal").sort(
               class="flex min-h-12 items-center justify-center text-xl font-bold sm:text-2xl"
               aria-label={project.name}
             >
-              {project.slug === "lighttp" ? (
-                <Lighttp class="h-auto w-45 max-w-full" aria-hidden="true" />
-              ) : project.slug === "sh-blog-next" ? (
-                <SHBlog class="h-auto w-62 max-w-full" aria-hidden="true" />
+              {typeof Logo === "string" ? (
+                <img src={Logo} alt="" class="h-12 max-w-full" />
+              ) : Logo ? (
+                <Logo class="h-auto max-h-12 max-w-full" aria-hidden="true" />
               ) : (
                 project.name
               )}

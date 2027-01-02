@@ -20,6 +20,11 @@ import {
   Gsap,
 } from "simple-icons-astro";
 
+import LigHttpLogo from "@/assets/pages/projects/logos/lighttp.svg";
+import SHBlogLogo from "@/assets/pages/projects/logos/shblog-next.svg";
+import MinePlayerLogo from "@/assets/pages/projects/logos/mineplayer.svg";
+import CFBotLogo from "@/assets/pages/projects/logos/cfbot.svg";
+
 import LigHttpCover from "@/assets/pages/projects/intropage/lighttp/cover.png";
 import LigHttpBodyEditor from "@/assets/pages/projects/intropage/lighttp/body-editor.png";
 import LigHttpCookieManager from "@/assets/pages/projects/intropage/lighttp/cookie-manager.png";
@@ -51,6 +56,7 @@ export const PROJECTS: Project[] = [
   {
     type: "internal",
     slug: "lighttp",
+    logo: LigHttpLogo,
     name: "LigHTTP",
     description:
       "LigHTTP是一款開源的HTTP請求工具，目的是成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。",
@@ -107,6 +113,7 @@ export const PROJECTS: Project[] = [
   {
     type: "internal",
     slug: "sh-blog-next",
+    logo: SHBlogLogo,
     name: "SHBlog Next",
     description:
       "一款簡潔輕巧、專為亞洲語系內容打造的Astro個人部落格模板，高度可客製化，適合個人部落格使用。",
@@ -227,6 +234,7 @@ export const PROJECTS: Project[] = [
   {
     type: "url",
     slug: "cfbot",
+    logo: CFBotLogo,
     name: "CFBot",
     opengraphImageUrl:
       "https://repository-images.githubusercontent.com/821410004/21471c43-2afd-46f2-81cf-0f806047dfa0",
@@ -395,6 +403,7 @@ export const PROJECTS: Project[] = [
   {
     type: "url",
     slug: "mineplayer",
+    logo: MinePlayerLogo,
     name: "MinePlayer",
     opengraphImageUrl:
       "https://github.com/user-attachments/assets/505aa5a8-f301-4a03-8dd3-1f086dd769fe",

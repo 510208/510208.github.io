@@ -1,7 +1,27 @@
 import type { ImageMetadata } from "astro";
-import type { SimpleIcon } from "simple-icons-astro";
+import type { Github } from "simple-icons-astro";
+
+type SimpleIcon = typeof Github;
+export type SkillCategory = "frontend" | "backend" | "desktop" | "mobile";
+
+export interface Skill {
+  name: string;
+  icon: SimpleIcon;
+  color: string;
+  categories: SkillCategory[];
+}
 
 interface ShsiteConfig {
+  home: {
+    skillColumns: Skill[][];
+    excerpts: {
+      quote: string;
+      title: string;
+      href: string;
+      action: string;
+    }[];
+  };
+
   navBar: {
     links: {
       title: string;

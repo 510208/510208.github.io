@@ -14,7 +14,7 @@ interface ProjectBase {
   name: string;
   description: string | null;
   html_url: string;
-  logo?: string | null;
+  logo?: AstroComponentFactory | string | null;
   language: LanguageProps[];
   topics?: string[];
   license?: string | null;
