@@ -119,7 +119,7 @@
 }
 
 body {
-  @apply bg-background text-foreground;
+  @apply bg-stone-900 text-foreground;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -130,7 +130,7 @@ body {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-stone-900 text-foreground;
   }
 }
 
