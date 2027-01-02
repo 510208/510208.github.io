@@ -1,0 +1,22 @@
+---
+import { Pause, Play } from "@lucide/astro";
+import IconButton from "@/components/ui/astro/button/IconButton.astro";
+
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className } = Astro.props;
+---
+
+<IconButton
+  data-motion-toggle
+  variant="ghost"
+  size="sm"
+  class={`group/toggle text-stone-300 motion-reduce:hidden [.no-js_&]:hidden ${className ?? ""}`}
+  aria-label={label}
+  aria-pressed="false"
+>
+  <Pause aria-hidden="true" class="group-aria-pressed/toggle:hidden" />
+  <Play aria-hidden="true" class="hidden group-aria-pressed/toggle:block" />
+</IconButton>

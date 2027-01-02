@@ -11,6 +11,7 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
 ---
 
 <section
+  data-profile-grid
   aria-label="個人資訊"
   class="grid grid-cols-1 gap-5 pt-16 sm:grid-cols-2 lg:grid-cols-4 lg:pt-30 [&>[data-slot=card]]:isolate [&>[data-slot=card]]:overflow-clip"
 >
@@ -23,6 +24,7 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
     >
     </div>
     <SchoolBuilding
+      data-school
       class="pointer-events-none absolute -bottom-5 left-1/2 -z-10 h-auto w-4/5 max-w-60 -translate-x-1/2 text-stone-400 opacity-10 transition-opacity group-hover:opacity-20"
       aria-hidden="true"
     />
@@ -35,3 +37,81 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
   <ContributionsCard />
   <ProjectsCard />
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-profile-grid] :global(a svg),
+    [data-profile-grid] :global([data-prev] svg),
+    [data-profile-grid] :global([data-next] svg) {
+      transition: translate 200ms ease;
+    }
+    [data-profile-grid]
+      :global(:is(a, [data-next]):is(:hover, :focus-visible) svg) {
+      translate: 0.2rem;
+    }
+    [data-profile-grid] :global([data-prev]:is(:hover, :focus-visible) svg) {
+      translate: -0.2rem;
+    }
+  }
+</style>
+
+<script>
+  import gsap from "gsap";
+  import ScrollTrigger from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+  const media = gsap.matchMedia();
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+    const cards = document.querySelectorAll<HTMLElement>(
+      "[data-profile-grid] > [data-slot=card]",
+    );
+    cards.forEach((card) => {
+      const entrance = gsap.timeline({
+        defaults: {
+          duration: 0.55,
+          ease: "power3.out",
+          clearProps: "opacity,transform,clipPath",
+        },
+        scrollTrigger: { trigger: card, start: "top 95%", once: true },
+      });
+      // 只有同一列的卡片錯開進場，窄螢幕一列一張時立即播放。
+      const previous = card.previousElementSibling;
+      const sameRow =
+        previous instanceof HTMLElement &&
+        previous.offsetTop === card.offsetTop;
+      entrance.from(card, { opacity: 0, y: 24, delay: sameRow ? 0.08 : 0 });
+      const columns = card.querySelectorAll(".skill-column");
+      const globe = card.querySelector("[data-globe]");
+      const excerpt = card.querySelector("blockquote");
+      const school = card.querySelector("[data-school]");
+      const cover = card.querySelector(
+        "[data-slide]:not([hidden]) [data-cover-frame]",
+      );
+      if (columns.length) {
+        entrance.from(
+          columns,
+          { y: (index) => (index % 2 ? -48 : 48), stagger: 0.07 },
+          0.1,
+        );
+        entrance.from(card.querySelector("p"), { opacity: 0 }, 0.2);
+      }
+      if (globe) entrance.from(globe, { x: 48, y: 32, scale: 0.85 }, 0.1);
+      if (excerpt)
+        entrance.from(
+          excerpt,
+          { clipPath: "inset(0 0 100% 0)", ease: "steps(6)" },
+          0.15,
+        );
+      if (school) entrance.from(school, { y: 32, opacity: 0 }, 0.15);
+      if (cover)
+        entrance.from(
+          cover,
+          { scale: 0.9, clipPath: "inset(0 0 100% 0)" },
+          0.15,
+        );
+      card.addEventListener("focusin", () => entrance.progress(1), {
+        once: true,
+      });
+    });
+  });
+</script>

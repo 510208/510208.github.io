@@ -1,10 +1,13 @@
 ---
 import Card from "@/components/ui/astro/card/Card.astro";
 import config from "@shConfig";
-const columns = config.home.skillColumns;
+import MotionToggle from "./MotionToggle.astro";
+
+const columns = config.home.skillColumns.filter((column) => column.length);
+const durations = [24, 30, 27, 33];
 ---
 
-<Card flush class="min-h-105 justify-center sm:col-span-2">
+<Card data-skills flush class="min-h-105 justify-center sm:col-span-2">
   <div
     class="absolute -top-14 -right-5 -z-10 size-40 rounded-full bg-linear-to-tr from-orange-500 to-red-500 opacity-20 blur-3xl"
   >
@@ -19,22 +22,62 @@ const columns = config.home.skillColumns;
       <span class="[writing-mode:vertical-rl]">才會想為他人撐一把傘。</span>
     </p>
     <div
-      class="grid h-0 w-1/2 max-w-64 grid-cols-4 content-center justify-items-center"
+      class="absolute inset-y-0 right-0 flex w-1/2 max-w-64 justify-around text-stone-300"
+      aria-hidden="true"
     >
       {
-        columns.map((icons) => (
-          <div class="flex flex-col gap-8 odd:-translate-y-2 even:translate-y-2 sm:even:translate-y-6">
-            {icons.map(({ icon: Icon, name }) => (
-              <Icon
-                class:list={[
-                  name === "GitHub" && "fill-stone-50",
-                  "size-5 hover:scale-125 motion-safe:transition-transform sm:size-8",
-                ]}
-              />
-            ))}
+        columns.map((icons, index) => (
+          <div
+            class="skill-column"
+            style={{ "--period": `${durations[index % durations.length]}s` }}
+          >
+            <div class="skill-track">
+              {[0, 1].map(() => (
+                <div class="flex min-h-105 flex-col items-center justify-around gap-6 py-3 sm:gap-8 sm:py-4">
+                  {icons.map(({ icon: Icon, color }) => (
+                    <Icon
+                      fill="currentColor"
+                      style={{ "--brand": color }}
+                      class="size-5 hover:text-(--brand) motion-safe:transition-[scale,color] motion-safe:hover:scale-125 sm:size-8"
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         ))
       }
     </div>
   </div>
+  <MotionToggle class="absolute bottom-3 left-3" label="暫停技術圖示跑馬燈" />
 </Card>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.no-js)) .skill-track {
+      animation: scroll-icons var(--period) linear infinite;
+    }
+    .skill-column:nth-child(even) .skill-track {
+      animation-direction: reverse;
+      animation-delay: -4s;
+    }
+    :global([data-skills]:is(:hover, [data-paused])) .skill-track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes scroll-icons {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+</style>
+
+<script>
+  const card = document.querySelector<HTMLElement>("[data-skills]");
+  const toggle = card?.querySelector("[data-motion-toggle]");
+  if (card && toggle)
+    toggle.addEventListener("click", () => {
+      const paused = card.toggleAttribute("data-paused");
+      toggle.setAttribute("aria-pressed", String(paused));
+    });
+</script>

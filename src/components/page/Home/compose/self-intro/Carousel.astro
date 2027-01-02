@@ -48,7 +48,7 @@ const { label, items } = Astro.props;
               data-indicator
               aria-label={name}
               aria-pressed={index === 0 ? "true" : "false"}
-              class="grid size-6 cursor-pointer place-items-center rounded-full text-stone-500 hover:text-stone-300 focus-visible:outline-2 focus-visible:outline-stone-50 aria-pressed:text-stone-50"
+              class="grid size-6 cursor-pointer place-items-center rounded-full text-stone-400 hover:text-stone-200 focus-visible:outline-2 focus-visible:outline-stone-50 aria-pressed:text-stone-50 motion-safe:transition-transform motion-safe:hover:scale-110"
             >
               {Icon ? (
                 <Icon fill="currentColor" size={14} aria-hidden="true" />
@@ -83,8 +83,30 @@ const { label, items } = Astro.props;
         slide.hidden = false;
         indicators[next].setAttribute("aria-pressed", "true");
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          slide.getAnimations().forEach((animation) => animation.cancel());
+          slide
+            .getAnimations({ subtree: true })
+            .forEach((animation) => animation.cancel());
           const distance = target > current ? "12%" : "-12%";
+          const cover = slide.querySelector("[data-cover-frame]");
+          if (cover) {
+            const inset = target > current ? "0 0 0 100%" : "0 100% 0 0";
+            cover.animate(
+              [{ clipPath: `inset(${inset})` }, { clipPath: "inset(0)" }],
+              { duration: 520, easing: "ease-out" },
+            );
+            slide.querySelector("p")?.animate(
+              [
+                { opacity: 0, translate: "0 0.5rem" },
+                { opacity: 1, translate: "0 0" },
+              ],
+              {
+                duration: 300,
+                delay: 100,
+                fill: "backwards",
+                easing: "ease-out",
+              },
+            );
+          }
           slide.animate(
             [
               { opacity: 0, translate: distance },

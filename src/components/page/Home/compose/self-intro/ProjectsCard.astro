@@ -60,20 +60,23 @@ const projects = PROJECTS.filter((project) => project.type === "internal").sort(
               <ArrowRight aria-hidden="true" />
               了解更多
             </Button>
-            <div class="relative -mb-4 min-h-32 w-full flex-1 overflow-hidden rounded-t-lg">
+            <div
+              data-cover-frame
+              class="relative -mb-4 min-h-32 w-full flex-1 overflow-hidden rounded-t-lg"
+            >
               {typeof cover === "string" ? (
                 <img
                   src={cover}
                   loading="lazy"
                   alt=""
-                  class="absolute inset-0 size-full object-cover object-top"
+                  class="absolute inset-0 size-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-105"
                 />
               ) : (
                 <Image
                   src={cover}
                   width={824}
                   alt=""
-                  class="absolute inset-0 size-full object-cover object-top"
+                  class="absolute inset-0 size-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:scale-105"
                 />
               )}
             </div>

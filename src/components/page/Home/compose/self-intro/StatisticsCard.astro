@@ -27,7 +27,10 @@ const metrics = [
             data-metric={id}
             class="text-3xl font-bold tabular-nums xl:text-4xl"
           >
-            …
+            <>
+              <span class="sr-only" />
+              <span aria-hidden="true">…</span>
+            </>
           </span>
           <h2 class="text-stone-400">{name}</h2>
         </div>
@@ -49,15 +52,41 @@ const metrics = [
     website: async () => (await fetchWebsiteData())?.data?.totalViews,
   };
 
-  // 沿用 Dashboard 的五分鐘快取，每個來源完成後即可單獨顯示。
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      const value = Number(target.getAttribute("data-count"));
+      const digits = target.querySelector("[aria-hidden]");
+      if (!digits || reduced.matches) continue;
+      const start = performance.now();
+      function countUp(now: number) {
+        const progress = Math.min(1, Math.max(0, (now - start) / 750));
+        const eased = 1 - (1 - progress) ** 3;
+        digits!.textContent = format.format(Math.round(value * eased));
+        if (progress < 1) requestAnimationFrame(countUp);
+      }
+      requestAnimationFrame(countUp);
+    }
+  });
+
+  // 每個來源各自使用 Dashboard 的快取，讀屏只取得最終數值。
   for (const [id, fetchValue] of Object.entries(sources)) {
     const element = document.querySelector<HTMLElement>(
       `[data-metric="${id}"]`,
     );
     if (!element) continue;
     fetchValue().then((count) => {
-      element.textContent =
-        typeof count === "number" ? format.format(count) : "N/A";
+      if (typeof count !== "number" || !Number.isFinite(count)) {
+        element.textContent = "N/A";
+        return;
+      }
+      element.dataset.count = String(count);
+      element.querySelector(".sr-only")!.textContent = format.format(count);
+      element.querySelector("[aria-hidden]")!.textContent =
+        format.format(count);
+      observer.observe(element);
     });
   }
 </script>

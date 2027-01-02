@@ -1,4 +1,5 @@
 ---
+import MotionToggle from "./MotionToggle.astro";
 import { MapPin } from "@lucide/astro";
 import Card from "@/components/ui/astro/card/Card.astro";
 ---
@@ -8,6 +9,7 @@ import Card from "@/components/ui/astro/card/Card.astro";
     class="absolute -top-14 -left-15 -z-10 size-40 rounded-full bg-linear-to-tr from-indigo-500 via-violet-500 to-purple-500 opacity-20 blur-3xl"
   >
   </div>
+  <MotionToggle label="暫停地球自轉" class="absolute top-4 right-4" />
   <canvas
     data-globe
     class="pointer-events-none absolute top-1/2 left-1/6 -z-10 size-137.5 -translate-y-1/2"
@@ -25,6 +27,13 @@ import Card from "@/components/ui/astro/card/Card.astro";
     if (!canvas.isConnected) return;
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const card = canvas.closest("[data-slot=card]");
+    const toggle = card?.querySelector("[data-motion-toggle]");
+    let paused = false;
+    toggle?.addEventListener("click", () => {
+      paused = !paused;
+      toggle.setAttribute("aria-pressed", String(paused));
+    });
     const dpr = Math.min(devicePixelRatio, 2);
     let phi = 1.1;
     let speed = 0.005;
@@ -45,9 +54,9 @@ import Card from "@/components/ui/astro/card/Card.astro";
       scale: 1.05,
       opacity: 0.9,
       onRender(state) {
-        const target = canvas.parentElement?.matches(":hover") ? 0.001 : 0.005;
+        const target = card?.matches(":hover") ? 0.001 : 0.005;
         speed += (target - speed) * 0.05;
-        if (!reduced.matches) phi += speed;
+        if (!reduced.matches && !paused) phi += speed;
         state.phi = phi;
       },
     });

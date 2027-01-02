@@ -26,9 +26,17 @@ const levels = [
       >載入中…</span
     >
   </h2>
+  <input
+    type="range"
+    data-day-picker
+    aria-label="依日期查閱 GitHub 貢獻"
+    class="peer sr-only"
+    min="0"
+    disabled
+  />
   <div
     data-heatmap
-    class="grid grid-flow-col grid-rows-7 gap-0.5"
+    class="grid grid-flow-col grid-rows-7 gap-0.5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-stone-50"
     aria-hidden="true"
   >
   </div>
@@ -57,7 +65,9 @@ const levels = [
     const grid = document.querySelector<HTMLElement>("[data-heatmap]");
     const total = document.querySelector<HTMLElement>("[data-total]");
     const detail = document.querySelector<HTMLElement>("[data-day]");
-    if (!grid || !total || !detail) return;
+    const picker =
+      document.querySelector<HTMLInputElement>("[data-day-picker]");
+    if (!grid || !total || !detail || !picker) return;
     const legend = document.querySelectorAll<HTMLElement>("[data-level]");
     const period = detail.textContent;
     try {
@@ -72,25 +82,57 @@ const levels = [
       // API 日期為 UTC 日曆日，第一列從星期日開始，避免跨時區後錯位。
       const offset = new Date(days[0].date).getUTCDay();
       const cells = document.createDocumentFragment();
-      for (const day of days) {
+      days.forEach((day, index) => {
         const cell = document.createElement("span");
-        cell.className = `${legend[day.level].className} size-auto! aspect-square hover:outline hover:outline-white`;
-        if (day === days[0]) cell.style.gridRowStart = String(offset + 1);
-        cell.dataset.date = day.date;
-        cell.dataset.count = format.format(day.count);
+        cell.className = `${legend[day.level].className} size-auto! aspect-square`;
+        if (index === 0) cell.style.gridRowStart = String(offset + 1);
+        cell.dataset.index = String(index);
+        cell.style.animationDelay = `${Math.floor(index / 7) * 9}ms`;
         cells.append(cell);
-      }
+      });
       grid.replaceChildren(cells);
       total.textContent = t("{count} 次貢獻", {
         count: format.format(data.total.lastYear),
       });
-      grid.addEventListener("pointerover", (event) => {
-        const { date, count } = (event.target as HTMLElement).dataset;
-        if (date)
-          detail.textContent = `${date} · ${t("{count} 次貢獻", { count })}`;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        grid.dataset.visible = "";
+        observer.disconnect();
       });
-      grid.addEventListener("pointerleave", () => {
+      observer.observe(grid);
+
+      // 日期共用一個原生滑桿，鍵盤瀏覽時只需要一個 Tab 停駐點。
+      picker.disabled = false;
+      picker.max = String(days.length - 1);
+      const today = new Date().toISOString().slice(0, 10);
+      picker.value = String(days.findLastIndex((day) => day.date <= today));
+      let selected: Element | undefined;
+      const showDay = (index: number) => {
+        const day = days[index];
+        selected?.removeAttribute("data-selected");
+        selected = grid.children[index];
+        selected.setAttribute("data-selected", "");
+        const count = t("{count} 次貢獻", { count: format.format(day.count) });
+        detail.textContent = `${day.date} · ${count}`;
+        picker.value = String(index);
+        picker.setAttribute("aria-valuetext", detail.textContent);
+      };
+      const clearDay = () => {
+        selected?.removeAttribute("data-selected");
         detail.textContent = period;
+      };
+      showDay(picker.valueAsNumber);
+      clearDay();
+      picker.addEventListener("focus", () => showDay(picker.valueAsNumber));
+      picker.addEventListener("input", () => showDay(picker.valueAsNumber));
+      picker.addEventListener("blur", clearDay);
+      grid.addEventListener("pointerover", (event) => {
+        const index = (event.target as HTMLElement).dataset.index;
+        if (index !== undefined) showDay(Number(index));
+      });
+      grid.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse" && document.activeElement !== picker)
+          clearDay();
       });
     } catch {
       total.textContent = t("暫時無法取得貢獻資料");
@@ -98,3 +140,20 @@ const levels = [
   }
   void loadContributions();
 </script>
+
+<style>
+  [data-heatmap] :global([data-selected]) {
+    outline: 2px solid var(--color-stone-50);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-heatmap][data-visible] :global(span) {
+      animation: light-up 300ms ease-out backwards;
+    }
+  }
+  @keyframes light-up {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+</style>

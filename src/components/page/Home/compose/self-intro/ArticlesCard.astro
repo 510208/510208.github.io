@@ -18,7 +18,7 @@ const { excerpts } = config.home;
     data-next-excerpt
     variant="ghost"
     aria-label="換一段摘句"
-    class="absolute top-4 right-4 text-stone-400"
+    class="absolute top-4 right-4 text-stone-400 motion-safe:[&_svg]:transition-transform motion-safe:hover:[&_svg]:rotate-180"
   >
     <RefreshCw aria-hidden="true" />
   </IconButton>
@@ -55,13 +55,27 @@ const { excerpts } = config.home;
 </Card>
 
 <script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const excerpts = document.querySelectorAll<HTMLElement>("[data-excerpt]");
   let index = 0;
   document
     .querySelector("[data-next-excerpt]")
     ?.addEventListener("click", () => {
-      excerpts[index].hidden = true;
+      if (excerpts.length < 2) return;
+      const previous = excerpts[index];
+      previous.hidden = true;
       index = (index + 1) % excerpts.length;
-      excerpts[index].hidden = false;
+      const current = excerpts[index];
+      current.hidden = false;
+      if (reduced.matches) return;
+
+      current.getAnimations().forEach((animation) => animation.cancel());
+      current.animate(
+        [
+          { opacity: 0, translate: "0 0.75rem" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        { duration: 340, easing: "ease-out" },
+      );
     });
 </script>
