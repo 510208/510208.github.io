@@ -8,13 +8,12 @@ import { ArrowRight, FolderBookmark, UsersRound, Gauge } from "@lucide/astro";
 import { Image } from "astro:assets";
 
 import CharacterImage from "@/assets/pages/home/misana-character_long.png";
-import BGGrid from "@/assets/pages/home/dark_bg-grid.svg";
 import RTBracket from "@/assets/pages/home/quote-right_top-brackets.svg";
 import LBBracket from "@/assets/pages/home/quote-left_bottom-brackets.svg";
 
 const optimizedImage = await getImage({
   src: CharacterImage,
-  width: 540,
+  width: 920,
   format: "webp",
   quality: 80,
 });
@@ -28,7 +27,10 @@ const optimizedImage = await getImage({
         var(--hero-enter-delay, 0ms) backwards;
     }
 
-    #sh-welcome-animation:not([hidden]) ~ div #sh-hero-mf-left > [data-hero-enter] {
+    #sh-welcome-animation:not([hidden])
+      ~ div
+      #sh-hero-mf-left
+      > [data-hero-enter] {
       animation-name: none;
       opacity: 0;
     }
@@ -49,32 +51,26 @@ const optimizedImage = await getImage({
 
 <section
   id="sh-hero-section"
-  class="hero-section relative h-svh overflow-hidden bg-white/7"
+  class="hero-section relative isolate h-svh min-h-160 overflow-hidden bg-stone-900"
 >
   <div class="relative flex h-full w-full items-center justify-center">
     <!-- 背景互動元件 -->
-    <div
-      class="absolute top-45 -z-10 h-[200px] w-[120%] rotate-20 bg-cover bg-center lg:rotate-0"
-      aria-hidden="true"
-    >
+    <div class="absolute top-1/8 -z-10 w-full" aria-hidden="true">
       <AnimateTitle />
     </div>
 
-    <!-- 背景網格 -->
     <div
-      class="absolute bottom-0 left-1/2 -z-20 -translate-x-1/2 opacity-60"
+      class="pointer-events-none absolute top-2/3 left-1/2 -z-10 size-80 -translate-1/2 rounded-full bg-linear-to-tr from-lime-500 via-teal-400 to-indigo-500 opacity-20 blur-3xl lg:size-120"
       aria-hidden="true"
     >
-      <Image src={BGGrid} alt="" />
     </div>
 
     <!-- 立繪 -->
     <div
-      class="absolute -bottom-6 left-0 flex h-full flex-col items-end justify-end lg:left-1/2 lg:-translate-x-1/2"
+      class="absolute top-1/6 left-1/2 flex -translate-x-1/2 flex-col items-center lg:top-1/4 lg:ml-8"
       id="sh-hero-tachie"
     >
       <div class="relative -mb-4 flex w-full items-center justify-center">
-        <div class="w-10"></div>
         <StatusBadge class="hidden lg:flex" />
       </div>
 
@@ -84,18 +80,21 @@ const optimizedImage = await getImage({
         height={optimizedImage.attributes.height}
         fetchpriority="high"
         alt="個人角色立繪"
-        class="sh-don_t_ctxmenu h-[90vh] w-auto max-w-none lg:h-[80vh]"
+        class="sh-don_t_ctxmenu h-svh min-h-160 w-auto max-w-none lg:max-h-330"
       />
     </div>
 
     <!-- 主框架 -->
     <div
-      class="absolute bottom-0 left-1/2 flex w-full max-w-[1246px] -translate-x-1/2 items-end justify-between px-8 pb-16 lg:bottom-30 lg:bg-none! lg:pb-0 xl:items-start xl:px-0"
+      class="absolute bottom-0 left-1/2 flex w-full max-w-7xl -translate-x-1/2 items-end justify-between px-5 pb-16 sm:px-8 lg:bottom-1/9 lg:items-start lg:bg-none! lg:pb-0 xl:px-0"
       id="sh-hero-mainframe"
     >
       <!-- 左區段 -->
-      <div class="flex max-w-110 flex-col gap-5 lg:gap-15" id="sh-hero-mf-left">
-        <div class="relative flex lg:-mb-10" data-hero-enter>
+      <div
+        class="flex max-w-110 flex-col gap-5 lg:max-w-2/5 lg:gap-10 xl:max-w-110 2xl:gap-15"
+        id="sh-hero-mf-left"
+      >
+        <div class="relative flex lg:hidden" data-hero-enter>
           <StatusBadge class="flex lg:hidden" />
         </div>
 
@@ -104,7 +103,7 @@ const optimizedImage = await getImage({
 
         <!-- 主標題 -->
         <div
-          class="h1-visual text-6xl font-black text-stone-200 lg:text-[96px]/[120%]"
+          class="h1-visual text-6xl font-black text-stone-50 lg:text-8xl lg:leading-[1.2]"
           aria-hidden="true"
           data-hero-enter
           style="--hero-enter-delay: 100ms"
@@ -113,7 +112,7 @@ const optimizedImage = await getImage({
         </div>
 
         <p
-          class="text-lg text-stone-300"
+          class="text-base text-stone-300 xl:text-lg"
           data-hero-enter
           style="--hero-enter-delay: 200ms"
         >
@@ -124,7 +123,7 @@ const optimizedImage = await getImage({
 
         <!-- 按鈕連結容器 -->
         <div
-          class="flex gap-2.5"
+          class="flex gap-1 sm:gap-4 max-sm:[&_a]:min-w-10 max-sm:[&_a]:px-2"
           data-hero-enter
           style="--hero-enter-delay: 300ms"
         >
@@ -164,7 +163,7 @@ const optimizedImage = await getImage({
 
       <!-- 右區段 -->
       <div
-        class="gsap-reveal relative mt-10 hidden max-h-[150px] min-h-[150px] w-full max-w-100 items-center justify-center lg:flex"
+        class="gsap-reveal relative hidden h-37.5 w-1/3 max-w-100 items-center justify-center lg:flex"
         id="sh-hero-mf-right"
       >
         <Image
@@ -183,7 +182,7 @@ const optimizedImage = await getImage({
         />
 
         <p
-          class="gsap-reveal text-center font-funny text-3xl text-stone-300"
+          class="gsap-reveal text-center font-funny text-3xl leading-12 text-stone-300"
           id="sh-hero-mf-quote"
           aria-hidden="true"
         >
@@ -198,8 +197,12 @@ const optimizedImage = await getImage({
 <style>
   .hero-section {
     --hero-corner-progress: 0;
-    border-bottom-left-radius: calc(var(--radius-3xl) * var(--hero-corner-progress));
-    border-bottom-right-radius: calc(var(--radius-3xl) * var(--hero-corner-progress));
+    border-bottom-left-radius: calc(
+      min(4rem, 8vw) * var(--hero-corner-progress)
+    );
+    border-bottom-right-radius: calc(
+      min(4rem, 8vw) * var(--hero-corner-progress)
+    );
   }
 
   #sh-hero-mainframe {
@@ -234,7 +237,7 @@ const optimizedImage = await getImage({
     const hero = document.getElementById("sh-hero-section");
     if (!hero) return;
 
-    // 圓角獨立於進場動畫，捲動前段逐漸恢復原本的 3xl，回頂端時還原直角。
+    // 捲動前段拉開首屏圓角，回到頂端時還原直角。
     cornerTween = gsap.fromTo(
       hero,
       { "--hero-corner-progress": 0 },
@@ -279,10 +282,10 @@ const optimizedImage = await getImage({
       .from(quoteSplit.chars, {
         duration: 1.2,
         opacity: 0,
-        x: (index, target, targets) => {
+        x: (index, _target, targets) => {
           return index < targets.length / 2 ? -200 : 200;
         },
-        rotation: (index, target, targets) => {
+        rotation: (index, _target, targets) => {
           return index < targets.length / 2 ? -15 : 15;
         },
         ease: "power3.out",
@@ -317,7 +320,6 @@ const optimizedImage = await getImage({
       );
 
     function beginParallaxScroll() {
-      console.log("Parallax scroll enabled");
       ScrollTrigger.refresh();
 
       const parallaxTl = gsap.timeline({
@@ -350,6 +352,12 @@ const optimizedImage = await getImage({
 
   // 排程邏輯
   function setupTrigger() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set("#sh-hero-mf-right, #sh-hero-mf-right .gsap-reveal", {
+        autoAlpha: 1,
+      });
+      return;
+    }
     setupHeroCorners();
 
     if (!document.querySelector(".welcome-animation:not([hidden])")) {

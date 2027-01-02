@@ -10,7 +10,7 @@ const {
   textOutside = "SamHacker",
   textInside = "御坂糸紗奈",
   radius = 150,
-  bgColor = "#111111", // 預設為原本的深色背景
+  bgColor = "var(--color-stone-900)", // 預設為原本的深色背景
 } = Astro.props;
 ---
 
@@ -24,7 +24,7 @@ const {
     class="sh-text-layer sh-layer-outside relative top-0 left-0 z-[1] flex w-full items-center justify-center overflow-hidden py-10 select-none"
   >
     <span
-      class="sh-split-target sh-text-stroke font-inter m-0 text-[128px] leading-none font-black tracking-[2px] text-nowrap text-transparent uppercase md:text-[300px]"
+      class="sh-split-target m-0 text-[min(12.5vw,20rem)] leading-tight font-black text-nowrap text-stone-800 uppercase"
     >
       {textOutside}
     </span>
@@ -35,7 +35,7 @@ const {
     style={`background-color: ${bgColor};`}
   >
     <span
-      class="sh-split-target m-0 text-[128px] leading-none font-black tracking-[2px] text-nowrap text-stone-200/60 uppercase md:text-[250px]"
+      class="sh-split-target m-0 text-[min(12vw,16rem)] leading-none font-black text-nowrap text-stone-200/60 uppercase"
     >
       {textInside}
     </span>
@@ -60,10 +60,6 @@ const {
 
   .sh-pointer-dot {
     transform: translate(-50%, -50%) scale(0);
-  }
-
-  .sh-text-stroke {
-    -webkit-text-stroke: 4px #99999920;
   }
 
   .sh-gradient-overlay {
@@ -92,7 +88,6 @@ const {
   const container = document.getElementById("textContainer");
   const insideLayer = document.querySelector(".sh-layer-inside");
   const pointerDot = document.getElementById("pointerDot");
-  console.log("AnimateTitle mounted:", { container, insideLayer, pointerDot });
 
   const splitOutside = new SplitText(".sh-layer-outside .sh-split-target", {
     type: "chars",
@@ -240,6 +235,10 @@ const {
 
   // 初始化函式：設定動畫並決定何時播放
   function setupTrigger() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(container, { autoAlpha: 1 });
+      return;
+    }
     initHeroAnimations();
 
     if (!document.querySelector(".welcome-animation:not([hidden])")) {
