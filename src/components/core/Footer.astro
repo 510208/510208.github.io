@@ -11,212 +11,205 @@ import NowPlaying from "./footer/NowPlaying.astro";
 const year = new Date().getFullYear();
 ---
 
-<FooterMarquee />
-
 <footer
-  class="site-footer relative min-h-100 w-full overflow-hidden bg-stone-950 px-8 pt-4 max-[480px]:px-6 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
+  class="site-footer relative isolate flex min-h-[min(100svh,62.5rem)] w-full flex-col overflow-clip bg-stone-900 motion-safe:sticky motion-safe:bottom-0 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
   transition:name="footer"
   data-site-footer
 >
-  <div
-    data-footer-rays
-    class="pointer-events-none absolute -inset-x-10 -inset-y-32 z-0 will-change-transform"
-    aria-hidden="true"
-  >
-    <LightRays
-      className="absolute inset-0"
-      raysOrigin="bottom-center"
-      raysColor="#ffffff"
-      raysSpeed={1}
-      lightSpread={0.5}
-      rayLength={0.5}
-      glow={0.75}
-      atmosphere={1}
-      fadeDistance={0.3}
-      haze={0.1}
-      intensity={0.7}
-      followMouse={true}
-      mouseInfluence={0.1}
-    />
-  </div>
-
-  <!-- 頁尾主內容 -->
-  <div data-footer-content class="relative z-10 mx-auto max-w-7xl py-12">
+  <FooterMarquee />
+  <div class="relative flex-1 overflow-clip px-6 pt-4 sm:px-8">
     <div
-      class="grid grid-cols-[minmax(0,1fr)_200px_200px] gap-8 pb-10 max-[900px]:grid-cols-2 max-[480px]:gap-x-4 max-[480px]:gap-y-6 [&_h2]:border-b [&_h2]:border-stone-600 [&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold"
+      data-footer-rays
+      class="pointer-events-none absolute inset-x-0 -top-1/4 bottom-0 -z-10 mix-blend-lighten"
+      aria-hidden="true"
     >
-      <div class="max-[900px]:col-span-full">
-        <a
-          href="/"
-          class="block w-full max-w-100 [&_svg]:h-auto [&_svg]:w-full"
-          aria-label="SamHacker，首頁"
-        >
-          <Logo data-logo-draw="scroll" aria-hidden="true" />
-        </a>
-        <p
-          class="mt-5 font-lxgw text-2xl leading-[1.8] text-stone-300 max-[480px]:text-xl"
-        >
-          正因為曾經淋過雨，<br />才會想為他人撐一把傘。
-        </p>
+      <LightRays
+        className="absolute inset-0"
+        raysOrigin="bottom-center"
+        raysColor="#ffffff"
+        raysSpeed={1}
+        lightSpread={0.5}
+        rayLength={0.5}
+        glow={0.75}
+        atmosphere={1}
+        fadeDistance={0.3}
+        haze={0.1}
+        intensity={0.7}
+        followMouse={true}
+        mouseInfluence={0.1}
+      />
+    </div>
 
-        <div class="mt-2">
-          <NowPlaying />
+    <!-- 頁尾主內容 -->
+    <div
+      data-footer-content
+      class="relative mx-auto max-w-7xl pt-6 pb-30 lg:pt-12 lg:pb-56"
+    >
+      <div
+        class="grid grid-cols-[minmax(0,1fr)_200px_200px] gap-8 pb-10 max-[900px]:grid-cols-2 max-[480px]:gap-x-4 max-[480px]:gap-y-6 [&_h2]:border-b [&_h2]:border-stone-600 [&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold"
+      >
+        <div class="max-[900px]:col-span-full">
+          <a
+            href="/"
+            class="block w-full max-w-100 [&_svg]:h-auto [&_svg]:w-full"
+            aria-label="SamHacker，首頁"
+          >
+            <Logo aria-hidden="true" />
+          </a>
+          <p
+            class="mt-5 font-lxgw text-2xl leading-[1.8] text-stone-300 max-[480px]:text-xl"
+          >
+            正因為曾經淋過雨，<br />才會想為他人撐一把傘。
+          </p>
+
+          <div class="mt-2">
+            <NowPlaying />
+          </div>
         </div>
-      </div>
-      <!-- 站內導覽 -->
-      <nav aria-labelledby="footer-links-title">
-        <h2 id="footer-links-title">本站連結</h2>
-        <div
-          class="flex flex-col gap-2 pt-4 [&_a]:flex [&_a]:min-h-6 [&_a]:items-center [&_a]:gap-2 [&_a]:text-stone-400"
-        >
-          {
-            navigationLinks.map((link) => (
-              <a
-                href={link.href}
-                aria-current={
-                  isCurrentPage(Astro.url.pathname, link.href)
-                    ? "page"
-                    : undefined
-                }
-              >
-                <link.icon size={16} aria-hidden="true" />
-                <>
-                  <span lang="en">{link.title}</span>
-                  <span class="sr-only">（{link.alt}）</span>
-                </>
-              </a>
-            ))
-          }
-        </div>
-      </nav>
-      <!-- 社群與聯絡方式 -->
-      <nav aria-labelledby="footer-social-title">
-        <h2 id="footer-social-title">聯絡我</h2>
-        <div
-          class="grid grid-cols-[repeat(4,26px)] gap-2 pt-4 max-[480px]:grid-cols-[repeat(3,26px)] [&_a]:flex [&_a]:min-h-[26px] [&_a]:min-w-[26px] [&_a]:items-center [&_a]:justify-center [&_a]:text-stone-400"
-        >
-          {
-            config.socialLinks.map((link) => (
-              <Tooltip>
-                <a slot="trigger" href={link.href} aria-label={link.title}>
-                  <link.icon size={22} aria-hidden="true" />
+        <!-- 站內導覽 -->
+        <nav aria-labelledby="footer-links-title">
+          <h2 id="footer-links-title">本站連結</h2>
+          <div
+            class="flex flex-col gap-2 pt-4 [&_a]:flex [&_a]:min-h-6 [&_a]:items-center [&_a]:gap-2 [&_a]:text-stone-400"
+          >
+            {
+              navigationLinks.map((link) => (
+                <a
+                  href={link.href}
+                  aria-current={
+                    isCurrentPage(Astro.url.pathname, link.href)
+                      ? "page"
+                      : undefined
+                  }
+                >
+                  <link.icon size={16} aria-hidden="true" />
+                  <>
+                    <span lang="en">{link.title}</span>
+                    <span class="sr-only">（{link.alt}）</span>
+                  </>
                 </a>
-                {link.title}
-              </Tooltip>
-            ))
-          }
+              ))
+            }
+          </div>
+        </nav>
+        <!-- 社群與聯絡方式 -->
+        <nav aria-labelledby="footer-social-title">
+          <h2 id="footer-social-title">聯絡我</h2>
+          <div
+            class="grid grid-cols-[repeat(4,26px)] gap-2 pt-4 max-[480px]:grid-cols-[repeat(3,26px)] [&_a]:flex [&_a]:min-h-[26px] [&_a]:min-w-[26px] [&_a]:items-center [&_a]:justify-center [&_a]:text-stone-400"
+          >
+            {
+              config.socialLinks.map((link) => (
+                <Tooltip>
+                  <a slot="trigger" href={link.href} aria-label={link.title}>
+                    <link.icon size={22} aria-hidden="true" />
+                  </a>
+                  {link.title}
+                </Tooltip>
+              ))
+            }
+          </div>
+        </nav>
+      </div>
+      <!-- 版權與無障礙標章 -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-6 pt-10 pr-20 max-[480px]:pr-12 xl:pr-0"
+      >
+        <div>
+          <p class="text-sm text-gray-400">
+            &copy; {year} SamHacker. All rights reserved.
+          </p>
+          <a
+            href="https://icp.gov.moe/20269810.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1 inline-block min-h-6"
+          >
+            萌ICP備20269810號<span class="sr-only">（另開新視窗）</span>
+          </a>
         </div>
-      </nav>
-    </div>
-    <!-- 版權與無障礙標章 -->
-    <div
-      class="flex flex-wrap items-center justify-between gap-6 border-t border-stone-600 pt-10 pr-20 max-[480px]:pr-12 xl:pr-0"
-    >
-      <div>
-        <p class="text-sm text-gray-400">
-          &copy; {year} SamHacker. All rights reserved.
-        </p>
-        <a
-          href="https://icp.gov.moe/20269810.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-1 inline-block min-h-6"
-        >
-          萌ICP備20269810號<span class="sr-only">（另開新視窗）</span>
-        </a>
-      </div>
-      <div class="flex justify-center gap-2">
-        <a
-          href="/sitemap"
-          class="text-stone-400 underline underline-offset-2 transition-colors"
-          >網站地圖 (Sitemap)
-        </a>
+        <div class="flex justify-center gap-2">
+          <a
+            href="/sitemap"
+            class="text-stone-50 underline underline-offset-2 transition-colors"
+            >網站地圖 (Sitemap)
+          </a>
 
-        <a
-          href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
-          class="shrink-0"
-        >
-          <img
-            src={a11yBadge}
-            width="89"
-            height="31"
-            alt="通過 AA 無障礙網頁檢測，查看認證資訊"
-          />
-        </a>
+          <a
+            href="https://accessibility.moda.gov.tw/Applications/Detail?category=20260728155925"
+            class="shrink-0"
+          >
+            <img
+              src={a11yBadge}
+              width="89"
+              height="31"
+              alt="通過 AA 無障礙網頁檢測，查看認證資訊"
+            />
+          </a>
+        </div>
       </div>
     </div>
+    <Logo
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-auto w-full max-w-7xl -translate-x-1/2 translate-y-1/5 opacity-10"
+    />
   </div>
 </footer>
 
 <script>
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  const curtain = document.querySelector<HTMLElement>("[data-curtain]");
+  const footer = document.querySelector<HTMLElement>("[data-site-footer]");
+  const rays = footer?.querySelector<HTMLElement>("[data-footer-rays]");
 
-  gsap.registerPlugin(ScrollTrigger);
+  if (curtain && footer && rays) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let distance = 0;
 
-  let animationContext: gsap.Context | undefined;
+    function reveal() {
+      const exposed = innerHeight - curtain!.getBoundingClientRect().bottom;
+      const progress = Math.min(1, Math.max(0, exposed / distance));
+      const radius = reduced.matches
+        ? 0
+        : progress * Math.min(64, innerWidth / 12);
+      curtain!.style.setProperty("--curtain-radius", `${radius}px`);
+      // 讓 LightRays 的可見性偵測在主內容蓋住頁尾時暫停繪製。
+      rays!.hidden = progress === 0;
+    }
 
-  function initializeFooterAnimation() {
-    const footer = document.querySelector<HTMLElement>("[data-site-footer]");
+    function measure() {
+      const height = footer!.offsetHeight;
+      distance = Math.min(height, innerHeight);
+      // 高度超過視窗時先固定頁尾上緣，完全揭示後再讓剩餘內容隨頁面捲動。
+      footer!.style.bottom = `${Math.min(0, innerHeight - height)}px`;
+      reveal();
+    }
 
-    const rays = footer?.querySelector<HTMLElement>("[data-footer-rays]");
-
-    if (!footer || !rays) return;
-
-    animationContext?.revert();
-
-    animationContext = gsap.context(() => {
-      const media = gsap.matchMedia();
-
-      media.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          desktop: "(min-width: 768px)",
-          mobile: "(max-width: 767px)",
-        },
-        (context) => {
-          const { reduceMotion, mobile } = context.conditions as {
-            reduceMotion: boolean;
-            desktop: boolean;
-            mobile: boolean;
-          };
-
-          if (reduceMotion) return;
-
-          const distance = 100;
-
-          // 數值 scrub 會讓動畫位置稍晚追上捲軸，形成有重量感的視差。
-          gsap.fromTo(
-            rays,
-            {
-              y: distance,
-            },
-            {
-              y: -distance,
-              ease: "none",
-              scrollTrigger: {
-                trigger: footer,
-                start: "top bottom",
-                end: "bottom bottom",
-                scrub: mobile ? 0.6 : 1.1,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        },
-      );
-
-      return () => media.revert();
-    }, footer);
+    footer.addEventListener("focusin", (event) => {
+      const target = event.target as HTMLElement;
+      const top = target.getBoundingClientRect().top;
+      if (top < curtain.getBoundingClientRect().bottom) {
+        window.scrollBy({
+          top: curtain.getBoundingClientRect().bottom - top + 16,
+          behavior: "instant",
+        });
+      }
+    });
+    const observer = new ResizeObserver(measure);
+    observer.observe(footer);
+    observer.observe(curtain);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", reveal, { passive: true });
+    reduced.addEventListener("change", measure);
+    measure();
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        observer.disconnect();
+        window.removeEventListener("resize", measure);
+        window.removeEventListener("scroll", reveal);
+        reduced.removeEventListener("change", measure);
+      },
+      { once: true },
+    );
   }
-
-  function cleanupFooterAnimation() {
-    animationContext?.revert();
-    animationContext = undefined;
-  }
-
-  initializeFooterAnimation();
-
-  document.addEventListener("astro:page-load", initializeFooterAnimation);
-  document.addEventListener("astro:before-swap", cleanupFooterAnimation);
 </script>
