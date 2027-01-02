@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer
-  class="site-footer relative isolate flex min-h-[min(100svh,62.5rem)] w-full flex-col overflow-clip bg-stone-900 pt-20 max-height-too-small:pt-0 motion-safe:sticky motion-safe:bottom-0 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
+  class="site-footer relative isolate flex min-h-[min(100svh,62.5rem)] w-full flex-col overflow-clip bg-stone-900 pt-20 motion-safe:sticky motion-safe:bottom-0 max-height-too-small:pt-0 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
   transition:name="footer"
   data-site-footer
 >
@@ -20,13 +20,15 @@ const year = new Date().getFullYear();
   <div class="relative flex-1 overflow-clip px-6 pt-4 sm:px-8">
     <div
       data-footer-rays
-      class="pointer-events-none absolute inset-x-0 -top-1/4 bottom-0 -z-10 mix-blend-lighten"
+      hidden
+      class="pointer-events-none absolute inset-x-0 -top-1/4 bottom-0 -z-10 opacity-0 mix-blend-lighten data-lit:opacity-100 motion-safe:transition-opacity motion-safe:duration-800"
       aria-hidden="true"
     >
       <LightRays
         className="absolute inset-0"
         raysOrigin="bottom-center"
         raysColor="#ffffff"
+        intro={false}
         raysSpeed={1}
         lightSpread={0.5}
         rayLength={0.5}
@@ -161,32 +163,65 @@ const year = new Date().getFullYear();
   const footer = document.querySelector<HTMLElement>("[data-site-footer]");
   const rays = footer?.querySelector<HTMLElement>("[data-footer-rays]");
 
-  if (curtain && footer && rays) {
+  if (curtain && footer && rays) initFooter(curtain, footer, rays);
+
+  function initFooter(
+    curtain: HTMLElement,
+    footer: HTMLElement,
+    rays: HTMLElement,
+  ) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let distance = 0;
+    let distance = 1;
+    let illuminated = false;
+
+    function lightUp(active: boolean) {
+      if (illuminated === active) return;
+      illuminated = active;
+      if (active) {
+        rays.hidden = false;
+        // 恢復尺寸後再亮起，讓 WebGL 先取得正確的畫布大小。
+        requestAnimationFrame(() => {
+          if (illuminated) rays.setAttribute("data-lit", "");
+        });
+      } else {
+        rays.removeAttribute("data-lit");
+        if (reduced.matches || !rays.getAnimations().length) rays.hidden = true;
+      }
+    }
+
+    rays.addEventListener("transitionend", () => {
+      if (!illuminated) rays.hidden = true;
+    });
 
     function reveal() {
-      const exposed = innerHeight - curtain!.getBoundingClientRect().bottom;
+      const exposed = innerHeight - curtain.getBoundingClientRect().bottom;
       const progress = Math.min(1, Math.max(0, exposed / distance));
       const radius = reduced.matches
         ? 0
         : progress * Math.min(64, innerWidth / 12);
-      curtain!.style.setProperty("--curtain-radius", `${radius}px`);
-      // 讓 LightRays 的可見性偵測在主內容蓋住頁尾時暫停繪製。
-      rays!.hidden = progress === 0;
+      curtain.style.setProperty("--curtain-radius", `${radius}px`);
+      // 捲動位置可能有小數像素，底部容許一個像素的誤差。
+      lightUp(!reduced.matches && exposed >= distance - 1);
+      if (progress === 0 || reduced.matches) rays.hidden = true;
     }
 
     function measure() {
-      const height = footer!.offsetHeight;
+      const height = footer.getBoundingClientRect().height;
       distance = Math.min(height, innerHeight);
       // 高度超過視窗時先固定頁尾上緣，完全揭示後再讓剩餘內容隨頁面捲動。
-      footer!.style.bottom = `${Math.min(0, innerHeight - height)}px`;
+      footer.style.bottom = reduced.matches
+        ? ""
+        : `${Math.min(0, innerHeight - height)}px`;
       reveal();
     }
 
     footer.addEventListener("focusin", (event) => {
       const target = event.target as HTMLElement;
       const top = target.getBoundingClientRect().top;
+      if (top < 80 && scrollY > 0 && !reduced.matches) {
+        window.scrollBy({ top: top - 96, behavior: "instant" });
+        return;
+      }
       if (top < curtain.getBoundingClientRect().bottom) {
         window.scrollBy({
           top: curtain.getBoundingClientRect().bottom - top + 16,
@@ -213,3 +248,19 @@ const year = new Date().getFullYear();
     );
   }
 </script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    nav a {
+      transition:
+        translate 200ms,
+        color 200ms;
+    }
+    nav a:is(:hover, :focus-visible) {
+      translate: 0.25rem;
+    }
+    nav[aria-labelledby="footer-social-title"] a:is(:hover, :focus-visible) {
+      translate: 0 -0.2rem;
+    }
+  }
+</style>

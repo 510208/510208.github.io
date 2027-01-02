@@ -3,8 +3,6 @@ import { Music2 } from "@lucide/astro";
 ---
 
 <a
-  href="#"
-  target="_blank"
   rel="noopener noreferrer"
   class="flex min-w-0 items-center gap-2"
   data-now-playing
@@ -42,7 +40,7 @@ import { Music2 } from "@lucide/astro";
   </div>
 
   <p
-    class="min-w-0 truncate text-base leading-normal text-[color:var(--neutral-600,#57534d)]"
+    class="min-w-0 truncate text-base leading-normal text-stone-400"
     data-status-text
   >
     等我看看她有沒有在聽歌......
@@ -51,6 +49,8 @@ import { Music2 } from "@lucide/astro";
 
 <script>
   import { gsap } from "gsap";
+  import { browserTranslator } from "@/i18n/runtime";
+  const { t } = browserTranslator();
 
   type NowPlayingData = {
     isPlaying: boolean;
@@ -68,8 +68,6 @@ import { Music2 } from "@lucide/astro";
   function initNowPlaying() {
     const root =
       document.querySelector<HTMLAnchorElement>("[data-now-playing]");
-
-    const link = root;
 
     if (!root || root.dataset.initialized === "true") {
       return;
@@ -127,15 +125,15 @@ import { Music2 } from "@lucide/astro";
 
     function render(data: NowPlayingData) {
       if (!data.title && !data.artist) {
-        elements.statusText.textContent = "她沒在聽歌吧？";
+        elements.statusText.textContent = t("她沒在聽歌吧？");
         elements.link.removeAttribute("href");
         elements.link.removeAttribute("target");
         setCover(null);
         return;
       }
 
-      const prefix = data.isPlaying ? "她正在聽" : "之前在聽";
-      const title = data.title ?? "未知曲目";
+      const prefix = t(data.isPlaying ? "她正在聽" : "之前在聽");
+      const title = data.title ?? t("未知曲目");
       const artist = data.artist ? ` (${data.artist})` : "";
 
       elements.statusText.textContent = `${prefix} - ${title}${artist}`;
@@ -169,7 +167,7 @@ import { Music2 } from "@lucide/astro";
         render(data);
       } catch (error) {
         console.error("[NowPlaying] Failed to fetch:", error);
-        elements.statusText.textContent = "搞不到她聽啥呢？";
+        elements.statusText.textContent = t("搞不到她聽啥呢？");
         setCover(null);
       }
     }
@@ -179,6 +177,7 @@ import { Music2 } from "@lucide/astro";
     function startCoverRotation() {
       coverRotation?.kill();
 
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       coverRotation = gsap.to(elements.disc, {
         rotation: 360,
         duration: 12,
