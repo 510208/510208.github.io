@@ -22,13 +22,13 @@ const { excerpts } = config.home;
   >
     <RefreshCw aria-hidden="true" />
   </IconButton>
-  <div aria-live="polite" class="[&>[hidden]]:hidden">
+  <div aria-live="polite" class="grid items-end [&>[hidden]]:hidden">
     {
       excerpts.map(({ quote, title, href, action }, index) => (
         <figure
           data-excerpt
           hidden={index !== 0}
-          class="flex flex-col items-start gap-2"
+          class="col-start-1 row-start-1 flex flex-col items-start gap-2"
         >
           <blockquote
             class="font-serif text-2xl leading-snug font-bold whitespace-pre-line"
@@ -63,9 +63,18 @@ const { excerpts } = config.home;
     ?.addEventListener("click", () => {
       if (excerpts.length < 2) return;
       const previous = excerpts[index];
-      previous.hidden = true;
+      previous.inert = true;
+      if (reduced.matches) {
+        previous.hidden = true;
+      } else {
+        const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], 180);
+        fade.onfinish = () => {
+          if (previous.inert) previous.hidden = true;
+        };
+      }
       index = (index + 1) % excerpts.length;
       const current = excerpts[index];
+      current.inert = false;
       current.hidden = false;
       if (reduced.matches) return;
 

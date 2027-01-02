@@ -35,6 +35,7 @@ const levels = [
     disabled
   />
   <div
+    data-levels={JSON.stringify(levels)}
     data-heatmap
     class="grid grid-flow-col grid-rows-7 gap-0.5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-stone-50"
     aria-hidden="true"
@@ -46,7 +47,7 @@ const levels = [
       少
       {
         levels.map((color) => (
-          <span data-level class:list={[color, "size-2 rounded-xs"]} />
+          <span class:list={[color, "size-2 rounded-xs"]} />
         ))
       }
       多
@@ -68,7 +69,7 @@ const levels = [
     const picker =
       document.querySelector<HTMLInputElement>("[data-day-picker]");
     if (!grid || !total || !detail || !picker) return;
-    const legend = document.querySelectorAll<HTMLElement>("[data-level]");
+    const levels: string[] = JSON.parse(grid.dataset.levels ?? "[]");
     const period = detail.textContent;
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
@@ -84,7 +85,7 @@ const levels = [
       const cells = document.createDocumentFragment();
       days.forEach((day, index) => {
         const cell = document.createElement("span");
-        cell.className = `${legend[day.level].className} size-auto! aspect-square`;
+        cell.className = `${levels[day.level] ?? levels[0]} rounded-xs aspect-square`;
         if (index === 0) cell.style.gridRowStart = String(offset + 1);
         cell.dataset.index = String(index);
         cell.style.animationDelay = `${Math.floor(index / 7) * 9}ms`;

@@ -181,7 +181,9 @@ const year = new Date().getFullYear();
         rays.hidden = false;
         // 恢復尺寸後再亮起，讓 WebGL 先取得正確的畫布大小。
         requestAnimationFrame(() => {
-          if (illuminated) rays.setAttribute("data-lit", "");
+          requestAnimationFrame(() => {
+            if (illuminated) rays.setAttribute("data-lit", "");
+          });
         });
       } else {
         rays.removeAttribute("data-lit");
@@ -218,7 +220,7 @@ const year = new Date().getFullYear();
     footer.addEventListener("focusin", (event) => {
       const target = event.target as HTMLElement;
       const top = target.getBoundingClientRect().top;
-      if (top < 80 && scrollY > 0 && !reduced.matches) {
+      if (top < 80 && scrollY > 0 && innerHeight > 500) {
         window.scrollBy({ top: top - 96, behavior: "instant" });
         return;
       }
@@ -256,10 +258,12 @@ const year = new Date().getFullYear();
         translate 200ms,
         color 200ms;
     }
-    nav a:is(:hover, :focus-visible) {
+    nav a:hover,
+    nav a:focus-visible {
       translate: 0.25rem;
     }
-    nav[aria-labelledby="footer-social-title"] a:is(:hover, :focus-visible) {
+    nav[aria-labelledby="footer-social-title"] a:hover,
+    nav[aria-labelledby="footer-social-title"] a:focus-visible {
       translate: 0 -0.2rem;
     }
   }

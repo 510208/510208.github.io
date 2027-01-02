@@ -12,7 +12,7 @@ import Card from "@/components/ui/astro/card/Card.astro";
   <MotionToggle label="暫停地球自轉" class="absolute top-4 right-4" />
   <canvas
     data-globe
-    class="pointer-events-none absolute top-1/2 left-1/6 -z-10 size-137.5 -translate-y-1/2"
+    class="pointer-events-none absolute top-1/2 left-0 -z-10 size-120 -translate-y-1/2"
     aria-hidden="true"></canvas>
   <h2 class="flex items-center gap-2 font-bold">
     <MapPin size={20} stroke-width={3} aria-hidden="true" />臺中市，臺灣
@@ -35,7 +35,7 @@ import Card from "@/components/ui/astro/card/Card.astro";
       toggle.setAttribute("aria-pressed", String(paused));
     });
     const dpr = Math.min(devicePixelRatio, 2);
-    let phi = 1.1;
+    let phi = 2.05;
     let speed = 0.005;
     const globe = createGlobe(canvas, {
       devicePixelRatio: dpr,
@@ -43,14 +43,15 @@ import Card from "@/components/ui/astro/card/Card.astro";
       height: canvas.clientHeight * dpr,
       phi,
       theta: 0,
-      dark: 1,
-      diffuse: 2,
+      dark: 0.94,
+      diffuse: 1.2,
       mapSamples: 16000,
-      mapBrightness: 2,
+      mapBrightness: 5,
+      mapBaseBrightness: 0.06,
       baseColor: [0.8, 0.8, 0.8],
-      markerColor: [1, 1, 1],
+      markerColor: [0.25, 0.95, 0.8],
       glowColor: [0.5, 0.5, 0.5],
-      markers: [{ location: [24.11, 120.69], size: 0.1 }],
+      markers: [{ location: [24.11, 120.69], size: 0.065 }],
       scale: 1.05,
       opacity: 0.9,
       onRender(state) {
@@ -60,9 +61,18 @@ import Card from "@/components/ui/astro/card/Card.astro";
         state.phi = phi;
       },
     });
-    document.addEventListener("astro:before-swap", () => globe.destroy(), {
-      once: true,
+    const viewport = new IntersectionObserver(([entry]) => {
+      globe.toggle(entry.isIntersecting);
     });
+    viewport.observe(canvas);
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        viewport.disconnect();
+        globe.destroy();
+      },
+      { once: true },
+    );
   }
 
   const canvas = document.querySelector<HTMLCanvasElement>("[data-globe]");

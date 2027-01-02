@@ -12,6 +12,14 @@ const durations = [24, 30, 27, 33];
     class="absolute -top-14 -right-5 -z-10 size-40 rounded-full bg-linear-to-tr from-orange-500 to-red-500 opacity-20 blur-3xl"
   >
   </div>
+  <p class="sr-only">
+    {
+      columns
+        .flat()
+        .map((skill) => skill.name)
+        .join(", ")
+    }
+  </p>
   <div class="flex items-center justify-between">
     <p
       class="flex w-1/2 justify-center gap-2 font-lxgw text-2xl tracking-wider sm:text-3xl sm:tracking-widest"
@@ -38,7 +46,7 @@ const durations = [24, 30, 27, 33];
                     <Icon
                       fill="currentColor"
                       style={{ "--brand": color }}
-                      class="size-5 hover:text-(--brand) motion-safe:transition-[scale,color] motion-safe:hover:scale-125 sm:size-8"
+                      class="size-5 motion-safe:transition-[scale,color] sm:size-8"
                     />
                   ))}
                 </div>
@@ -53,7 +61,13 @@ const durations = [24, 30, 27, 33];
 </Card>
 
 <style>
+  .skill-track :global(svg:hover) {
+    color: var(--brand);
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .skill-track :global(svg:hover) {
+      scale: 1.25;
+    }
     :global(html:not(.no-js)) .skill-track {
       animation: scroll-icons var(--period) linear infinite;
     }

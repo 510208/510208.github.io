@@ -12,7 +12,7 @@ export function setupProjects(intro: HTMLElement) {
   let visible = initial;
   let highlighted = false;
   let onScreen = false;
-  let paused = false;
+  let paused = toggle.getAttribute("aria-pressed") === "true";
   let timer: number | undefined;
   const events = new AbortController();
   const options = { signal: events.signal };
@@ -20,7 +20,7 @@ export function setupProjects(intro: HTMLElement) {
   const replace = (pair: HTMLAnchorElement[]) => {
     visible = pair;
     const hidden = projects.filter((link) => !pair.includes(link));
-    for (const link of projects) link.hidden = hidden.includes(link);
+    for (const link of projects) link.hidden = !pair.includes(link);
     // 直接移動完整連結，確保圖示、目的地與讀屏名稱永遠一致。
     logos.replaceChildren(...pair, ...hidden);
   };

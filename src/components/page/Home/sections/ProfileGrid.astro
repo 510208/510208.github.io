@@ -45,11 +45,12 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
     [data-profile-grid] :global([data-next] svg) {
       transition: translate 200ms ease;
     }
-    [data-profile-grid]
-      :global(:is(a, [data-next]):is(:hover, :focus-visible) svg) {
+    [data-profile-grid] :global(:is(a, [data-next]):hover svg),
+    [data-profile-grid] :global(:is(a, [data-next]):focus-visible svg) {
       translate: 0.2rem;
     }
-    [data-profile-grid] :global([data-prev]:is(:hover, :focus-visible) svg) {
+    [data-profile-grid] :global([data-prev]:hover svg),
+    [data-profile-grid] :global([data-prev]:focus-visible svg) {
       translate: -0.2rem;
     }
   }
@@ -65,6 +66,7 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
     const cards = document.querySelectorAll<HTMLElement>(
       "[data-profile-grid] > [data-slot=card]",
     );
+    const events = new AbortController();
     cards.forEach((card) => {
       const entrance = gsap.timeline({
         defaults: {
@@ -93,7 +95,7 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
           { y: (index) => (index % 2 ? -48 : 48), stagger: 0.07 },
           0.1,
         );
-        entrance.from(card.querySelector("p"), { opacity: 0 }, 0.2);
+        entrance.from(card.querySelector("p[lang]"), { opacity: 0 }, 0.2);
       }
       if (globe) entrance.from(globe, { x: 48, y: 32, scale: 0.85 }, 0.1);
       if (excerpt)
@@ -111,7 +113,9 @@ import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
         );
       card.addEventListener("focusin", () => entrance.progress(1), {
         once: true,
+        signal: events.signal,
       });
     });
+    return () => events.abort();
   });
 </script>

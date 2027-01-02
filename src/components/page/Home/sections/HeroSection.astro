@@ -57,16 +57,20 @@ const optimizedImage = await getImage({
         rotate 250ms,
         scale 250ms;
     }
-    .hero-actions :global(a:first-child:is(:hover, :focus-visible) svg) {
+    .hero-actions :global(a:first-child:hover svg),
+    .hero-actions :global(a:first-child:focus-visible svg) {
       translate: 0.25rem;
     }
-    .hero-actions :global(a:nth-child(2):is(:hover, :focus-visible) svg) {
+    .hero-actions :global(a:nth-child(2):hover svg),
+    .hero-actions :global(a:nth-child(2):focus-visible svg) {
       rotate: -12deg;
     }
-    .hero-actions :global(a:nth-child(3):is(:hover, :focus-visible) svg) {
+    .hero-actions :global(a:nth-child(3):hover svg),
+    .hero-actions :global(a:nth-child(3):focus-visible svg) {
       scale: 1.15;
     }
-    .hero-actions :global(a:nth-child(4):is(:hover, :focus-visible) svg) {
+    .hero-actions :global(a:nth-child(4):hover svg),
+    .hero-actions :global(a:nth-child(4):focus-visible svg) {
       rotate: 18deg;
     }
   }

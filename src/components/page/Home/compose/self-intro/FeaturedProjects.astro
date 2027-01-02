@@ -51,7 +51,8 @@ const projects = PROJECTS.filter((project) => project.logo);
   .project-link:not(:first-child) {
     width: clamp(7rem, 34vw, 15.5rem);
   }
-  .project-link:is(:hover, :focus-visible) {
+  .project-link:hover,
+  .project-link:focus-visible {
     filter: drop-shadow(
       0 0 0.5rem color-mix(in srgb, currentColor 35%, transparent)
     );
@@ -62,7 +63,8 @@ const projects = PROJECTS.filter((project) => project.logo);
         scale 200ms,
         filter 200ms;
     }
-    .project-link:is(:hover, :focus-visible) {
+    .project-link:hover,
+    .project-link:focus-visible {
       scale: 1.05;
     }
   }

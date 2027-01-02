@@ -1,6 +1,9 @@
 ---
+import { pageI18n } from "@/i18n/server";
 import FeaturedProjects from "../compose/self-intro/FeaturedProjects.astro";
 import SkillPreview from "../compose/self-intro/SkillPreview.astro";
+
+const { locale } = pageI18n(Astro);
 ---
 
 <section id="intro" class="py-16 lg:py-30" aria-label="關於我">
@@ -38,7 +41,7 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
       /><span data-copy> 也寫 </span><SkillPreview
         label="手機 APP"
         category="mobile"
-      /><span data-copy>。</span>
+      /><span data-copy>{locale === "en" ? "." : "。"}</span>
     </p>
     <p data-copy>我相信二類也可以很文藝，所以有空也會寫寫小說和一些文章。</p>
     <p data-copy>
@@ -48,7 +51,7 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
       <span data-copy
         >很高興認識你/妳，希望在我的網站玩得開心！如果有其他想法的話也歡迎
       </span><a class="contact-link" data-copy href="mailto:xux510208@gmail.com"
-        >聯絡我</a
+        >{locale === "en" ? "contact me" : "聯絡我"}</a
       ><span data-copy>喔！</span>
     </p>
   </div>
@@ -62,7 +65,8 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
       var(--color-stone-500)
     );
   }
-  [data-intro] :global(:is(a, button):is(:hover, :focus-visible) .intro-char) {
+  [data-intro] :global(:is(a, button):hover .intro-char),
+  [data-intro] :global(:is(a, button):focus-visible .intro-char) {
     color: var(--color-stone-50);
   }
   [data-intro] :global(:is(a, button):focus-visible) {
@@ -89,10 +93,12 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
     font-size: 0.61em;
     opacity: 0;
   }
-  .pen-name:is(:hover, :focus-visible) [lang="ja"] {
+  .pen-name:hover [lang="ja"],
+  .pen-name:focus-visible [lang="ja"] {
     opacity: 1;
   }
-  .pen-name:is(:hover, :focus-visible) [data-copy] {
+  .pen-name:hover [data-copy],
+  .pen-name:focus-visible [data-copy] {
     opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -106,11 +112,13 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
         translate 300ms;
       text-decoration: none;
     }
-    .name-link:is(:hover, :focus-visible) {
+    .name-link:hover,
+    .name-link:focus-visible {
       scale: 1.04 1;
       background-size: 100% 0.07em;
     }
-    .contact-link:is(:hover, :focus-visible) {
+    .contact-link:hover,
+    .contact-link:focus-visible {
       translate: 0 -0.1em;
       background-size: 100% 0.07em;
     }
@@ -120,10 +128,15 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
         opacity 250ms;
       clip-path: inset(0);
     }
-    .pen-name:not(:hover, :focus-visible) [lang="ja"] {
+    .pen-name [lang="ja"] {
       clip-path: inset(0 100% 0 0);
     }
-    .pen-name:is(:hover, :focus-visible) [data-copy] {
+    .pen-name:hover [lang="ja"],
+    .pen-name:focus-visible [lang="ja"] {
+      clip-path: inset(0);
+    }
+    .pen-name:hover [data-copy],
+    .pen-name:focus-visible [data-copy] {
       clip-path: inset(0 0 0 100%);
     }
   }
@@ -152,25 +165,28 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
     const logoIndex = targets.findIndex((target) =>
       target.hasAttribute("data-highlight"),
     );
+    const stagger = 0.05;
+    const duration = 0.3;
+    const projectsStart = logoIndex * stagger + duration;
     const highlight = gsap.fromTo(
       targets,
       { "--light": 0 },
       {
         "--light": 1,
         ease: "none",
-        stagger: 0.05,
-        duration: 0.3,
+        stagger,
+        duration,
         paused: true,
         onUpdate() {
-          projects?.setHighlighted(this.time() >= logoIndex * 0.05 + 0.3);
+          projects?.setHighlighted(this.time() >= projectsStart);
         },
       },
     );
 
     // 字型或縮放改變行數時，只有在整段文字能避開頁首時才固定。
     let trigger: ScrollTrigger | undefined;
-    function positionIntro() {
-      const fits = intro!.offsetHeight + 160 <= innerHeight;
+    const positionIntro = () => {
+      const fits = intro.offsetHeight + 160 <= innerHeight;
       if (trigger && Boolean(trigger.pin) === fits) return;
       trigger?.kill(true, true);
       trigger = ScrollTrigger.create({
@@ -185,7 +201,7 @@ import SkillPreview from "../compose/self-intro/SkillPreview.astro";
         refreshPriority: 1,
       });
       ScrollTrigger.refresh();
-    }
+    };
     positionIntro();
     const observer = new ResizeObserver(positionIntro);
     observer.observe(intro);

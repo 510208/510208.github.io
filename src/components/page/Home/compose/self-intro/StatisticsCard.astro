@@ -61,12 +61,12 @@ const metrics = [
       const digits = target.querySelector("[aria-hidden]");
       if (!digits || reduced.matches) continue;
       const start = performance.now();
-      function countUp(now: number) {
+      const countUp = (now: number) => {
         const progress = Math.min(1, Math.max(0, (now - start) / 750));
         const eased = 1 - (1 - progress) ** 3;
-        digits!.textContent = format.format(Math.round(value * eased));
+        digits.textContent = format.format(Math.round(value * eased));
         if (progress < 1) requestAnimationFrame(countUp);
-      }
+      };
       requestAnimationFrame(countUp);
     }
   });
@@ -76,16 +76,17 @@ const metrics = [
     const element = document.querySelector<HTMLElement>(
       `[data-metric="${id}"]`,
     );
-    if (!element) continue;
+    const label = element?.querySelector(".sr-only");
+    const digits = element?.querySelector("[aria-hidden]");
+    if (!element || !label || !digits) continue;
     fetchValue().then((count) => {
       if (typeof count !== "number" || !Number.isFinite(count)) {
         element.textContent = "N/A";
         return;
       }
       element.dataset.count = String(count);
-      element.querySelector(".sr-only")!.textContent = format.format(count);
-      element.querySelector("[aria-hidden]")!.textContent =
-        format.format(count);
+      label.textContent = format.format(count);
+      digits.textContent = label.textContent;
       observer.observe(element);
     });
   }
