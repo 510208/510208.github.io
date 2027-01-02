@@ -12,12 +12,12 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #. js-lingui-id: _Okcrf
-#: src/components/page/Home/sections/SelfIntroSection.astro:29
+#: src/components/page/Home/sections/SelfIntroSection.astro:27
 msgid "，一個超級支持開放原始碼的台灣高中生。我開發"
 msgstr "，一個超級支持開放原始碼的台灣高中生。我開發"
 
 #. js-lingui-id: N3wLPi
-#: src/components/page/Home/sections/SelfIntroSection.astro:26
+#: src/components/page/Home/sections/SelfIntroSection.astro:19
 msgid "，或者可以叫我"
 msgstr "，或者可以叫我"
 
@@ -26,8 +26,14 @@ msgstr "，或者可以叫我"
 msgid "，收錄於 {0}"
 msgstr "，收錄於 {0}"
 
+#. js-lingui-id: ovQs3v
+#: src/components/page/Home/sections/SelfIntroSection.astro:35
+#: src/components/page/Home/sections/SelfIntroSection.astro:38
+msgid "、寫"
+msgstr "、寫"
+
 #. js-lingui-id: 5eVXlZ
-#: src/components/core/Footer.astro:128
+#: src/components/core/Footer.astro:130
 #: src/components/page/About/GameListClient.tsx:84
 #: src/components/page/sitemap/LinkCard.astro:48
 #: src/lib/projects/links.ts:16
@@ -116,8 +122,8 @@ msgid "{count} 個儲存庫"
 msgstr "{count} 個儲存庫"
 
 #. js-lingui-id: 6L-gZG
-#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:84
-#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:90
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:95
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:116
 msgid "{count} 次貢獻"
 msgstr "{count} 次貢獻"
 
@@ -127,17 +133,17 @@ msgid "《{0}》封面"
 msgstr "《{0}》封面"
 
 #. js-lingui-id: HD6-ld
-#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:11
+#: shsite.config.ts:245
 msgid "《宮城難得的主動》─SamHacker 2027跨年特別篇"
 msgstr "《宮城難得的主動》─SamHacker 2027跨年特別篇"
 
 #. js-lingui-id: IxKPjE
-#: shsite.projects.ts:66
+#: shsite.projects.ts:72
 msgid "0.7.0版本更新的新Body類型"
 msgstr "0.7.0版本更新的新Body類型"
 
 #. js-lingui-id: b3AXnt
-#: shsite.config.ts:278
+#: shsite.config.ts:479
 msgid "101995462599988（好友代碼）"
 msgstr "101995462599988（好友代碼）"
 
@@ -147,7 +153,7 @@ msgid "404 找不到"
 msgstr "404 找不到"
 
 #. js-lingui-id: 84a0wO
-#: shsite.projects.ts:160
+#: shsite.projects.ts:167
 msgid "Astro主題列表"
 msgstr "Astro主題列表"
 
@@ -188,54 +194,54 @@ msgid "GitHub 關注者"
 msgstr "GitHub 關注者"
 
 #. js-lingui-id: OzWU5j
-#: shsite.projects.ts:56
+#: shsite.projects.ts:62
 msgid "LigHTTP是一款開源的HTTP請求工具，目的是成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。"
 msgstr "LigHTTP是一款開源的HTTP請求工具，目的是成為Postman的輕量替代方案，提供簡單且高效的HTTP請求體驗。"
 
 #. js-lingui-id: rnVsdD
-#: shsite.projects.ts:70
+#: shsite.projects.ts:76
 msgid "LigHTTP的Cookie管理器，預設儲存在記憶體中並在關閉時銷毀"
 msgstr "LigHTTP的Cookie管理器，預設儲存在記憶體中並在關閉時銷毀"
 
 #. js-lingui-id: GvZW7j
-#: shsite.config.ts:276
+#: shsite.config.ts:477
 msgid "maimai DX，通稱ARGB投幣式電競滾筒洗衣機，除了一道三十貴到靠北以外真的很讚。還是要在自己的網站上抱怨一下，雙押我恨你...淦╰（‵□′）╯\n"
 "喔對，不要問我為甚麼明明已經更新到CiRCLE了我圖還是放Prism Plus的，找不到咩你要幫我做嗎？"
 msgstr "maimai DX，通稱ARGB投幣式電競滾筒洗衣機，除了一道三十貴到靠北以外真的很讚。還是要在自己的網站上抱怨一下，雙押我恨你...淦╰（‵□′）╯\n"
 "喔對，不要問我為甚麼明明已經更新到CiRCLE了我圖還是放Prism Plus的，找不到咩你要幫我做嗎？"
 
 #. js-lingui-id: 2kwOMk
-#: shsite.projects.ts:280
+#: shsite.projects.ts:288
 msgid "MD5Hashing (重製版)"
 msgstr "MD5Hashing (重製版)"
 
 #. js-lingui-id: 7jr8Ee
-#: shsite.projects.ts:283
+#: shsite.projects.ts:291
 msgid "MD5Hashing的最新版介面，用簡單的UI擄獲许多使用者愛用的心"
 msgstr "MD5Hashing的最新版介面，用簡單的UI擄獲许多使用者愛用的心"
 
 #. js-lingui-id: xgTYf2
-#: shsite.config.ts:366
+#: shsite.config.ts:567
 msgid "Minecraft不只是剪片軟體、遊戲引擎，還是建模工具。你說它是遊戲？才怪，我看你完全是不懂喔。"
 msgstr "Minecraft不只是剪片軟體、遊戲引擎，還是建模工具。你說它是遊戲？才怪，我看你完全是不懂喔。"
 
 #. js-lingui-id: KeSFoV
-#: shsite.projects.ts:402
+#: shsite.projects.ts:411
 msgid "MinePlayer 是一款簡單的模組，可以提供使用者解析Minecraft玩家的資訊，例如UUID、名稱歷史等。"
 msgstr "MinePlayer 是一款簡單的模組，可以提供使用者解析Minecraft玩家的資訊，例如UUID、名稱歷史等。"
 
 #. js-lingui-id: DiYQA2
-#: shsite.projects.ts:444
+#: shsite.projects.ts:453
 msgid "mpTranslate 是一個用於翻譯 Minecraft 語言檔案的工具，支援多種語言和格式。"
 msgstr "mpTranslate 是一個用於翻譯 Minecraft 語言檔案的工具，支援多種語言和格式。"
 
 #. js-lingui-id: l-uZMQ
-#: shsite.projects.ts:423
+#: shsite.projects.ts:432
 msgid "Nether（原名 ObsidianCraftCoreBot）是一個提供給Minecraft社群使用的Discord機器人。目前已經由CFBot取代並終止開發"
 msgstr "Nether（原名 ObsidianCraftCoreBot）是一個提供給Minecraft社群使用的Discord機器人。目前已經由CFBot取代並終止開發"
 
 #. js-lingui-id: gHNJei
-#: shsite.config.ts:258
+#: shsite.config.ts:459
 msgid "Phigros，俗稱屁股肉，是一款判定線患有嚴重過動症的音遊。重點是，完全免費啊你各位，每張譜都能享受到譜師的用（惡）心（意）。雖然我不是鴿遊，但這聽起來很不錯對吧（是在M幾點）"
 msgstr "Phigros，俗稱屁股肉，是一款判定線患有嚴重過動症的音遊。重點是，完全免費啊你各位，每張譜都能享受到譜師的用（惡）心（意）。雖然我不是鴿遊，但這聽起來很不錯對吧（是在M幾點）"
 
@@ -245,7 +251,7 @@ msgid "SamHacker / 御坂糸紗奈"
 msgstr "SamHacker / 御坂糸紗奈"
 
 #. js-lingui-id: DArG4N
-#: shsite.projects.ts:262
+#: shsite.projects.ts:270
 msgid "SamHacker 的瀏覽器首頁"
 msgstr "SamHacker 的瀏覽器首頁"
 
@@ -255,23 +261,23 @@ msgid "SamHacker 的隨想"
 msgstr "SamHacker 的隨想"
 
 #. js-lingui-id: jP1_RB
-#: src/components/core/Footer.astro:55
+#: src/components/core/Footer.astro:57
 #: src/components/core/Header.astro:21
 msgid "SamHacker，首頁"
 msgstr "SamHacker，首頁"
 
 #. js-lingui-id: L17KeO
-#: shsite.config.ts:136
+#: shsite.config.ts:337
 msgid "Scratch應用 國中創意設計 甲組"
 msgstr "Scratch應用 國中創意設計 甲組"
 
 #. js-lingui-id: au0Y6x
-#: shsite.config.ts:124
+#: shsite.config.ts:325
 msgid "Scratch應用 國中程式設計 甲組"
 msgstr "Scratch應用 國中程式設計 甲組"
 
 #. js-lingui-id: 36Xq1R
-#: shsite.projects.ts:119
+#: shsite.projects.ts:126
 msgid "SHBlog Next的封面"
 msgstr "SHBlog Next的封面"
 
@@ -281,42 +287,42 @@ msgid "Threads 關注者"
 msgstr "Threads 關注者"
 
 #. js-lingui-id: Rh6IlF
-#: shsite.projects.ts:173
+#: shsite.projects.ts:180
 msgid "一個作業系統風格的網站，專為一中數創打造，由SamHacker主刀設計並與野蘑菇聯手繪圖，是台灣學生社團少有的佳作！"
 msgstr "一個作業系統風格的網站，專為一中數創打造，由SamHacker主刀設計並與野蘑菇聯手繪圖，是台灣學生社團少有的佳作！"
 
 #. js-lingui-id: nKU3R3
-#: shsite.projects.ts:518
+#: shsite.projects.ts:527
 msgid "一個使用純HTML、CSS和JavaScript製作的自訂瀏覽器新分頁，目前已由「SamHacker 的瀏覽器首頁」取代並終止開發。"
 msgstr "一個使用純HTML、CSS和JavaScript製作的自訂瀏覽器新分頁，目前已由「SamHacker 的瀏覽器首頁」取代並終止開發。"
 
 #. js-lingui-id: 5XlqT6
-#: shsite.projects.ts:343
+#: shsite.projects.ts:351
 msgid "一個用於生成微國家諾瓦雷克斯帝國虛構身分證的工具，支援多種格式和自訂選項。"
 msgstr "一個用於生成微國家諾瓦雷克斯帝國虛構身分證的工具，支援多種格式和自訂選項。"
 
 #. js-lingui-id: FdQPRK
-#: shsite.projects.ts:377
+#: shsite.projects.ts:385
 msgid "一個用於計算國中教育會考的計算機，幫助學生快速計算分數和成績。"
 msgstr "一個用於計算國中教育會考的計算機，幫助學生快速計算分數和成績。"
 
 #. js-lingui-id: pGccKW
-#: shsite.projects.ts:553
+#: shsite.projects.ts:562
 msgid "一個用於選擇顏色的簡單工具，支援多種顏色格式和自訂選項，目前已封存並終止開發。"
 msgstr "一個用於選擇顏色的簡單工具，支援多種顏色格式和自訂選項，目前已封存並終止開發。"
 
 #. js-lingui-id: 0XEv1V
-#: shsite.projects.ts:266
+#: shsite.projects.ts:274
 msgid "一個簡單且高度可自訂的瀏覽器首頁，提供快速存取常用網站和搜尋引擎的功能。"
 msgstr "一個簡單且高度可自訂的瀏覽器首頁，提供快速存取常用網站和搜尋引擎的功能。"
 
 #. js-lingui-id: THggfp
-#: shsite.projects.ts:248
+#: shsite.projects.ts:256
 msgid "一個開箱即用的瀏覽器首頁，把舊版Browser Homepage的界面改的更美觀，並加入更多資訊，包含天氣、裝置狀態與各種小工具"
 msgstr "一個開箱即用的瀏覽器首頁，把舊版Browser Homepage的界面改的更美觀，並加入更多資訊，包含天氣、裝置狀態與各種小工具"
 
 #. js-lingui-id: Bt5rgl
-#: shsite.projects.ts:358
+#: shsite.projects.ts:366
 msgid "一個非常簡單土炮的 MRZ 產生器，用來產生符合「微國國際民航組織（MSICAO）」Doc 01 規定的微國護照可機讀區（MRZ）格式。並獲得MSICAO官方認可。"
 msgstr "一個非常簡單土炮的 MRZ 產生器，用來產生符合「微國國際民航組織（MSICAO）」Doc 01 規定的微國護照可機讀區（MRZ）格式。並獲得MSICAO官方認可。"
 
@@ -327,7 +333,7 @@ msgid "一句"
 msgstr "一句"
 
 #. js-lingui-id: m1MkGn
-#: shsite.projects.ts:112
+#: shsite.projects.ts:119
 msgid "一款簡潔輕巧、專為亞洲語系內容打造的Astro個人部落格模板，高度可客製化，適合個人部落格使用。"
 msgstr "一款簡潔輕巧、專為亞洲語系內容打造的Astro個人部落格模板，高度可客製化，適合個人部落格使用。"
 
@@ -357,7 +363,7 @@ msgid "下一頁"
 msgstr "下一頁"
 
 #. js-lingui-id: 8AQIxy
-#: shsite.projects.ts:93
+#: shsite.projects.ts:99
 msgid "下載體驗"
 msgstr "下載體驗"
 
@@ -367,7 +373,7 @@ msgid "不好意思，這個頁面因為有些朋友的資訊不想被複製，�
 msgstr "不好意思，這個頁面因為有些朋友的資訊不想被複製，所以禁止右鍵選單。請尊重大家，不要破解右鍵，謝謝。"
 
 #. js-lingui-id: S4E3qS
-#: src/components/page/Home/compose/self-intro/ProjectsCard.astro:28
+#: src/components/page/Home/compose/self-intro/ProjectsCard.astro:26
 msgid "不是廣告不可關閉"
 msgstr "不是廣告不可關閉"
 
@@ -377,17 +383,17 @@ msgid "不要來打擾我，在專心啦！"
 msgstr "不要來打擾我，在專心啦！"
 
 #. js-lingui-id: Kjyzoz
-#: shsite.config.ts:264
+#: shsite.config.ts:465
 msgid "世界計畫"
 msgstr "世界計畫"
 
 #. js-lingui-id: 4wpYpS
-#: shsite.config.ts:267
+#: shsite.config.ts:468
 msgid "世界計畫，或稱斷觸計畫（對真的會斷觸），一款咪哭只是附加的音遊。不過我其實不是很喜歡就是了，世畫的判定真的有夠機歪www，會去玩主要只是去聽歌的。順便說一下我打台服的"
 msgstr "世界計畫，或稱斷觸計畫（對真的會斷觸），一款咪哭只是附加的音遊。不過我其實不是很喜歡就是了，世畫的判定真的有夠機歪www，會去玩主要只是去聽歌的。順便說一下我打台服的"
 
 #. js-lingui-id: _3R6Qz
-#: shsite.projects.ts:171
+#: shsite.projects.ts:178
 msgid "中一中數位創作研習社社網"
 msgstr "中一中數位創作研習社社網"
 
@@ -402,17 +408,22 @@ msgid "主要頁面"
 msgstr "主要頁面"
 
 #. js-lingui-id: E_YQM-
-#: shsite.projects.ts:78
+#: shsite.projects.ts:84
 msgid "主題功能的介紹圖"
 msgstr "主題功能的介紹圖"
 
 #. js-lingui-id: pZc8Dm
-#: src/components/core/footer/NowPlaying.astro:137
+#: src/components/core/footer/NowPlaying.astro:135
 msgid "之前在聽"
 msgstr "之前在聽"
 
+#. js-lingui-id: uT08nJ
+#: src/components/page/Home/sections/SelfIntroSection.astro:41
+msgid "也寫"
+msgstr "也寫"
+
 #. js-lingui-id: hBxSDr
-#: src/components/page/Home/compose/self-intro/ProjectsCard.astro:61
+#: src/components/page/Home/compose/self-intro/ProjectsCard.astro:60
 msgid "了解更多"
 msgstr "了解更多"
 
@@ -422,7 +433,7 @@ msgstr "了解更多"
 #~ msgstr "二中電資指南網站"
 
 #. js-lingui-id: 3TlZBQ
-#: shsite.projects.ts:62
+#: shsite.projects.ts:68
 msgid "介紹與請求操作畫面"
 msgstr "介紹與請求操作畫面"
 
@@ -448,7 +459,7 @@ msgid "你可以在這些地方找到我："
 msgstr "你可以在這些地方找到我："
 
 #. js-lingui-id: PfnhU9
-#: src/components/page/Home/compose/self-intro/LocationCard.astro:18
+#: src/components/page/Home/compose/self-intro/LocationCard.astro:20
 msgid "你可能不知道台灣在哪裡，看看這張圖吧！"
 msgstr "你可能不知道台灣在哪裡，看看這張圖吧！"
 
@@ -462,36 +473,41 @@ msgstr "你必須啟用 JavaScript 才能使用此網站。"
 #~ msgid "你有想法嗎？或許可以聯絡我聊聊喔！"
 #~ msgstr "你有想法嗎？或許可以聯絡我聊聊喔！"
 
+#. js-lingui-id: YNYl7a
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:32
+msgid "依日期查閱 GitHub 貢獻"
+msgstr "依日期查閱 GitHub 貢獻"
+
 #. js-lingui-id: ORETFi
-#: shsite.projects.ts:326
+#: shsite.projects.ts:334
 #: src/pages/friends.astro:32
 msgid "個人網站"
 msgstr "個人網站"
 
 #. js-lingui-id: EVxIOL
-#: src/components/page/Home/sections/HeroSection.astro:82
+#: src/components/page/Home/sections/HeroSection.astro:109
 msgid "個人角色立繪"
 msgstr "個人角色立繪"
 
 #. js-lingui-id: PtWUfn
-#: src/components/page/Home/sections/ProfileGrid.astro:14
+#: src/components/page/Home/sections/ProfileGrid.astro:15
 msgid "個人資訊"
 msgstr "個人資訊"
 
 #. js-lingui-id: -M3p5q
-#: shsite.config.ts:359
+#: shsite.config.ts:560
 msgid "做介面用的軟體，技術太爛寫不出個什麼我畫個圖做夢還不行嗎？"
 msgstr "做介面用的軟體，技術太爛寫不出個什麼我畫個圖做夢還不行嗎？"
 
 #. js-lingui-id: dRbnA3
-#: shsite.config.ts:98
-#: src/components/page/Home/sections/HeroSection.astro:155
+#: shsite.config.ts:299
+#: src/components/page/Home/sections/HeroSection.astro:182
 #: src/pages/dashboard.astro:9
 msgid "儀表板"
 msgstr "儀表板"
 
 #. js-lingui-id: LlAO5Z
-#: shsite.config.ts:138
+#: shsite.config.ts:339
 msgid "優等"
 msgstr "優等"
 
@@ -506,7 +522,7 @@ msgid "內容"
 msgstr "內容"
 
 #. js-lingui-id: 86pN68
-#: shsite.config.ts:373
+#: shsite.config.ts:574
 msgid "全球最大交友社...不對，是全球最大開源社區（不過說是交友平台也不是不行就是了）"
 msgstr "全球最大交友社...不對，是全球最大開源社區（不過說是交友平台也不是不行就是了）"
 
@@ -542,6 +558,11 @@ msgstr "前往 SamHacker 部落格"
 msgid "前往{0}，{1}"
 msgstr "前往{0}，{1}"
 
+#. js-lingui-id: oykzvW
+#: src/components/page/Home/sections/SelfIntroSection.astro:33
+msgid "前端"
+msgstr "前端"
+
 #. js-lingui-id: N1nnZW
 #: src/components/page/Home/sections/SelfIntroSection.astro:56
 #~ msgid "前端可能還算可以，但做後端就真的完全不行。 說是這樣說啦，不過這也不代表我只會做網頁。不過C++看起來真的是天書......"
@@ -553,9 +574,9 @@ msgstr "前往{0}，{1}"
 #~ msgstr "加入我的 Discord 伺服器"
 
 #. js-lingui-id: OhiSr9
-#: shsite.projects.ts:99
-#: shsite.projects.ts:148
-#: shsite.projects.ts:213
+#: shsite.projects.ts:105
+#: shsite.projects.ts:155
+#: shsite.projects.ts:220
 msgid "原始碼"
 msgstr "原始碼"
 
@@ -575,7 +596,7 @@ msgid "吃豆人出沒注意！"
 msgstr "吃豆人出沒注意！"
 
 #. js-lingui-id: fIUfEj
-#: shsite.projects.ts:188
+#: shsite.projects.ts:195
 msgid "各主要頁面一覽"
 msgstr "各主要頁面一覽"
 
@@ -597,7 +618,7 @@ msgid "啊哦，你要找的頁面不見了！請確認網址是否正確，或�
 msgstr "啊哦，你要找的頁面不見了！請確認網址是否正確，或者回到首頁看看其他內容吧！"
 
 #. js-lingui-id: bsdrPj
-#: src/components/page/Home/sections/SelfIntroSection.astro:76
+#: src/components/page/Home/sections/SelfIntroSection.astro:55
 msgid "喔！"
 msgstr "喔！"
 
@@ -607,7 +628,7 @@ msgstr "喔！"
 #~ msgstr "嗨！我是 SamHacker，一個熱愛 Coding 的高中生。"
 
 #. js-lingui-id: f7qj6t
-#: src/components/page/Home/sections/SelfIntroSection.astro:25
+#: src/components/page/Home/sections/SelfIntroSection.astro:15
 msgid "嗨嗨！我是"
 msgstr "嗨嗨！我是"
 
@@ -628,7 +649,7 @@ msgid "回到頁面頂端"
 msgstr "回到頁面頂端"
 
 #. js-lingui-id: IreEWS
-#: shsite.config.ts:154
+#: shsite.config.ts:355
 msgid "國立臺灣師範大學資訊工程學系"
 msgstr "國立臺灣師範大學資訊工程學系"
 
@@ -653,22 +674,22 @@ msgid "在掛機，八成在追番或偷懶之類的"
 msgstr "在掛機，八成在追番或偷懶之類的"
 
 #. js-lingui-id: BBMnpj
-#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:43
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:52
 msgid "多"
 msgstr "多"
 
 #. js-lingui-id: oqffzD
-#: shsite.config.ts:149
+#: shsite.config.ts:350
 msgid "大學程式設計先修檢測"
 msgstr "大學程式設計先修檢測"
 
 #. js-lingui-id: 9tchrT
-#: src/components/core/footer/NowPlaying.astro:137
+#: src/components/core/footer/NowPlaying.astro:135
 msgid "她正在聽"
 msgstr "她正在聽"
 
 #. js-lingui-id: oLxgQM
-#: src/components/core/footer/NowPlaying.astro:130
+#: src/components/core/footer/NowPlaying.astro:128
 msgid "她沒在聽歌吧？"
 msgstr "她沒在聽歌吧？"
 
@@ -683,7 +704,7 @@ msgid "好吧，看起來你要找的東西目前還不在這裡..."
 msgstr "好吧，看起來你要找的東西目前還不在這裡..."
 
 #. js-lingui-id: kheR4h
-#: shsite.config.ts:285
+#: shsite.config.ts:486
 msgid "好啦這也算遊戲對不對www，那我還是好好介紹一下：這是由微軟工作室推出的模擬類遊戲，擁有近乎無限的開放性、支援各國語言（我說程式），並且有不亞於Minecraft的龐大社群。重點是，它是免費的！（我到底在公三小）"
 msgstr "好啦這也算遊戲對不對www，那我還是好好介紹一下：這是由微軟工作室推出的模擬類遊戲，擁有近乎無限的開放性、支援各國語言（我說程式），並且有不亞於Minecraft的龐大社群。重點是，它是免費的！（我到底在公三小）"
 
@@ -698,19 +719,19 @@ msgstr "好啦這也算遊戲對不對www，那我還是好好介紹一下：這
 #~ msgstr "如果你也想成為我的朋友，歡迎透過以下方式聯絡我："
 
 #. js-lingui-id: 0w6rOE
-#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:10
+#: shsite.config.ts:244
 msgid "如果可以，\n"
 "我心中或許希望著仙台同學可以再次耍任性，硬是把約定往後推移吧？"
 msgstr "如果可以，\n"
 "我心中或許希望著仙台同學可以再次耍任性，硬是把約定往後推移吧？"
 
 #. js-lingui-id: TH8bfg
-#: src/components/page/Home/sections/ProfileGrid.astro:30
+#: src/components/page/Home/sections/ProfileGrid.astro:32
 msgid "學校"
 msgstr "學校"
 
 #. js-lingui-id: P4H_Ag
-#: shsite.config.ts:353
+#: shsite.config.ts:554
 msgid "它是開發工具...是吧...邊聊天邊打Code很正常啊（？才怪勒）"
 msgstr "它是開發工具...是吧...邊聊天邊打Code很正常啊（？才怪勒）"
 
@@ -725,18 +746,18 @@ msgid "寄信聯絡我"
 msgstr "寄信聯絡我"
 
 #. js-lingui-id: KHnYXJ
-#: shsite.config.ts:75
+#: shsite.config.ts:276
 #: src/pages/projects/index.astro:33
 msgid "專案"
 msgstr "專案"
 
 #. js-lingui-id: ASrej8
 #: src/components/page/Home/sections/SelfIntroSection.astro:50
-msgid "專案介紹"
-msgstr "專案介紹"
+#~ msgid "專案介紹"
+#~ msgstr "專案介紹"
 
 #. js-lingui-id: 6xin1x
-#: src/components/page/Home/sections/HeroSection.astro:137
+#: src/components/page/Home/sections/HeroSection.astro:164
 msgid "專案列表"
 msgstr "專案列表"
 
@@ -751,27 +772,27 @@ msgid "專案資訊與操作"
 msgstr "專案資訊與操作"
 
 #. js-lingui-id: TD_-Ea
-#: src/components/page/Home/compose/self-intro/ProjectsCard.astro:30
+#: src/components/page/Home/compose/self-intro/ProjectsCard.astro:28
 msgid "專案輪播"
 msgstr "專案輪播"
 
 #. js-lingui-id: n1_EnD
-#: shsite.config.ts:340
+#: shsite.config.ts:541
 msgid "專業的JavaScript IDE，提供強大的代碼輔助功能，因為GitHub學生開發包有免費授權，所以用一下"
 msgstr "專業的JavaScript IDE，提供強大的代碼輔助功能，因為GitHub學生開發包有免費授權，所以用一下"
 
 #. js-lingui-id: hY5BKK
-#: shsite.config.ts:333
+#: shsite.config.ts:534
 msgid "專業的Python IDE，提供強大的代碼輔助功能，但我不是很熟就是了ww"
 msgstr "專業的Python IDE，提供強大的代碼輔助功能，但我不是很熟就是了ww"
 
 #. js-lingui-id: PGtLlH
-#: src/components/page/Home/sections/HeroSection.astro:119
+#: src/components/page/Home/sections/HeroSection.astro:146
 msgid "專注於 Minecraft 開服、網站建設、開源軟體等領域。"
 msgstr "專注於 Minecraft 開服、網站建設、開源軟體等領域。"
 
 #. js-lingui-id: jfdQXp
-#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:37
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:46
 msgid "少"
 msgstr "少"
 
@@ -818,7 +839,7 @@ msgid "建立日期"
 msgstr "建立日期"
 
 #. js-lingui-id: d-I5h9
-#: src/components/page/Home/sections/SelfIntroSection.astro:74
+#: src/components/page/Home/sections/SelfIntroSection.astro:52
 msgid "很高興認識你/妳，希望在我的網站玩得開心！如果有其他想法的話也歡迎"
 msgstr "很高興認識你/妳，希望在我的網站玩得開心！如果有其他想法的話也歡迎"
 
@@ -827,37 +848,41 @@ msgstr "很高興認識你/妳，希望在我的網站玩得開心！如果有�
 #~ msgid "後台管理員面板"
 #~ msgstr "後台管理員面板"
 
+#. js-lingui-id: 8T_V-a
+#: src/components/page/Home/sections/SelfIntroSection.astro:36
+msgid "後端"
+msgstr "後端"
+
 #. js-lingui-id: QP7zJN
 #: src/pages/index.astro:81
 #~ msgid "得獎經歷"
 #~ msgstr "得獎經歷"
 
 #. js-lingui-id: okZ1Tm
-#: shsite.config.ts:252
+#: shsite.config.ts:453
 #: src/components/page/Home/compose/hero/AnimateTitle.astro:11
-#: src/components/page/Home/sections/SelfIntroSection.astro:28
 #: src/pages/friends.astro:21
 msgid "御坂糸紗奈"
 msgstr "御坂糸紗奈"
 
 #. js-lingui-id: zu3ncS
-#: shsite.projects.ts:346
-#: shsite.projects.ts:365
+#: shsite.projects.ts:354
+#: shsite.projects.ts:373
 msgid "微國"
 msgstr "微國"
 
 #. js-lingui-id: wTOyrZ
-#: shsite.projects.ts:365
+#: shsite.projects.ts:373
 msgid "微國護照"
 msgstr "微國護照"
 
 #. js-lingui-id: QxZtFy
-#: shsite.config.ts:282
+#: shsite.config.ts:483
 msgid "微軟大戰代碼"
 msgstr "微軟大戰代碼"
 
 #. js-lingui-id: RO4YPT
-#: shsite.config.ts:319
+#: shsite.config.ts:520
 msgid "微軟推出的開源程式碼編輯器，擴充性與可自訂性都是數一數二的"
 msgstr "微軟推出的開源程式碼編輯器，擴充性與可自訂性都是數一數二的"
 
@@ -896,10 +921,15 @@ msgstr "我不是沒有失敗，只是沒有被失敗打敗而已"
 msgid "我個人認為義大利麵要拌四十二號混凝土"
 msgstr "我個人認為義大利麵要拌四十二號混凝土"
 
+#. js-lingui-id: lM5Lay
+#: src/components/page/Home/sections/SelfIntroSection.astro:32
+msgid "我寫"
+msgstr "我寫"
+
 #. js-lingui-id: fHFY60
 #: src/components/page/Home/sections/SelfIntroSection.astro:67
-msgid "我寫前端、寫後端、寫桌面軟體也寫手機App。"
-msgstr "我寫前端、寫後端、寫桌面軟體也寫手機App。"
+#~ msgid "我寫前端、寫後端、寫桌面軟體也寫手機App。"
+#~ msgstr "我寫前端、寫後端、寫桌面軟體也寫手機App。"
 
 #. js-lingui-id: 1g58eS
 #: src/pages/equipments.astro:26
@@ -907,23 +937,23 @@ msgid "我平常使用的設備與工具。如果你有興趣的話，可以參�
 msgstr "我平常使用的設備與工具。如果你有興趣的話，可以參考看看。"
 
 #. js-lingui-id: 9CZs6U
-#: src/components/page/Home/sections/HeroSection.astro:118
+#: src/components/page/Home/sections/HeroSection.astro:145
 msgid "我是一個熱愛分享技術的高中生，"
 msgstr "我是一個熱愛分享技術的高中生，"
 
 #. js-lingui-id: 9MP0AR
-#: src/pages/projects/index.astro:91
+#: src/pages/projects/index.astro:90
 msgid "我的GitHub頁面"
 msgstr "我的GitHub頁面"
 
 #. js-lingui-id: qYSdYB
-#: src/pages/projects/index.astro:90
-#: src/pages/projects/index.astro:92
+#: src/pages/projects/index.astro:89
+#: src/pages/projects/index.astro:91
 msgid "我的GitHub頁面（另開新視窗）"
 msgstr "我的GitHub頁面（另開新視窗）"
 
 #. js-lingui-id: VGUMD1
-#: shsite.projects.ts:329
+#: shsite.projects.ts:337
 msgid "我的個人網站，展示我的專案作品集、技能和友好連結。"
 msgstr "我的個人網站，展示我的專案作品集、技能和友好連結。"
 
@@ -938,7 +968,7 @@ msgid "我的朋友們"
 msgstr "我的朋友們"
 
 #. js-lingui-id: VkqblS
-#: src/components/page/Home/sections/HeroSection.astro:120
+#: src/components/page/Home/sections/HeroSection.astro:147
 msgid "我的目標是讓更多人能夠輕鬆學習和應用技術。"
 msgstr "我的目標是讓更多人能夠輕鬆學習和應用技術。"
 
@@ -948,17 +978,17 @@ msgstr "我的目標是讓更多人能夠輕鬆學習和應用技術。"
 #~ msgstr "我的能力"
 
 #. js-lingui-id: D2_VkJ
-#: shsite.projects.ts:154
+#: shsite.projects.ts:161
 msgid "我的部落格"
 msgstr "我的部落格"
 
 #. js-lingui-id: FdQH3S
-#: src/components/page/Home/sections/SelfIntroSection.astro:68
+#: src/components/page/Home/sections/SelfIntroSection.astro:46
 msgid "我相信二類也可以很文藝，所以有空也會寫寫小說和一些文章。"
 msgstr "我相信二類也可以很文藝，所以有空也會寫寫小說和一些文章。"
 
 #. js-lingui-id: j2nEox
-#: src/components/page/Home/sections/SelfIntroSection.astro:69
+#: src/components/page/Home/sections/SelfIntroSection.astro:47
 msgid "我相信新技術帶來的可能性，但還是不因此放棄初衷、帶著獨立思考能力加入。"
 msgstr "我相信新技術帶來的可能性，但還是不因此放棄初衷、帶著獨立思考能力加入。"
 
@@ -979,15 +1009,20 @@ msgid "所有專案"
 msgstr "所有專案"
 
 #. js-lingui-id: ZBMDDN
-#: shsite.config.ts:238
-#: shsite.config.ts:256
-#: shsite.config.ts:265
+#: shsite.config.ts:439
+#: shsite.config.ts:457
+#: shsite.config.ts:466
 msgid "手機"
 msgstr "手機"
 
+#. js-lingui-id: zB8lML
+#: src/components/page/Home/sections/SelfIntroSection.astro:42
+msgid "手機 APP"
+msgstr "手機 APP"
+
 #. js-lingui-id: 46OfvL
-#: src/components/core/Footer.astro:62
-#: src/components/page/Home/sections/HeroSection.astro:189
+#: src/components/core/Footer.astro:64
+#: src/components/page/Home/sections/HeroSection.astro:216
 msgid "才會想為他人撐一把傘。"
 msgstr "才會想為他人撐一把傘。"
 
@@ -1002,12 +1037,12 @@ msgid "授權條款"
 msgstr "授權條款"
 
 #. js-lingui-id: qi0jcz
-#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:33
+#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:20
 msgid "換一段摘句"
 msgstr "換一段摘句"
 
 #. js-lingui-id: P_rGc7
-#: src/components/core/footer/NowPlaying.astro:172
+#: src/components/core/footer/NowPlaying.astro:170
 msgid "搞不到她聽啥呢？"
 msgstr "搞不到她聽啥呢？"
 
@@ -1022,7 +1057,7 @@ msgid "播放跑馬燈"
 msgstr "播放跑馬燈"
 
 #. js-lingui-id: VfN433
-#: shsite.config.ts:394
+#: shsite.config.ts:595
 msgid "據老外說是比VSCode還好的編輯器，還搭載人肉ESLint（？）有人試過嗎？"
 msgstr "據老外說是比VSCode還好的編輯器，還搭載人肉ESLint（？）有人試過嗎？"
 
@@ -1032,7 +1067,7 @@ msgid "收合網站導覽"
 msgstr "收合網站導覽"
 
 #. js-lingui-id: 0aRm7V
-#: shsite.config.ts:90
+#: shsite.config.ts:291
 msgid "收藏"
 msgstr "收藏"
 
@@ -1042,7 +1077,7 @@ msgid "收藏作品"
 msgstr "收藏作品"
 
 #. js-lingui-id: EvQQtK
-#: shsite.projects.ts:74
+#: shsite.projects.ts:80
 msgid "改善的GUI界面設計"
 msgstr "改善的GUI界面設計"
 
@@ -1062,7 +1097,7 @@ msgid "放大檢視圖片"
 msgstr "放大檢視圖片"
 
 #. js-lingui-id: HVPqEg
-#: shsite.projects.ts:180
+#: shsite.projects.ts:187
 msgid "數創社網發布的主視覺設計"
 msgstr "數創社網發布的主視覺設計"
 
@@ -1087,12 +1122,12 @@ msgid "文章載入中..."
 msgstr "文章載入中..."
 
 #. js-lingui-id: _gPTJQ
-#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:17
+#: shsite.config.ts:251
 msgid "既然都學到了一個新框架，基本上以我的習性不寫個專案我是不可能會接受的。"
 msgstr "既然都學到了一個新框架，基本上以我的習性不寫個專案我是不可能會接受的。"
 
 #. js-lingui-id: da8XfF
-#: shsite.config.ts:246
+#: shsite.config.ts:447
 msgid "明日方舟：終末地"
 msgstr "明日方舟：終末地"
 
@@ -1101,8 +1136,23 @@ msgstr "明日方舟：終末地"
 msgid "暫停 3D 圖示旋轉動畫"
 msgstr "暫停 3D 圖示旋轉動畫"
 
+#. js-lingui-id: m3phTA
+#: src/components/page/Home/compose/self-intro/LocationCard.astro:12
+msgid "暫停地球自轉"
+msgstr "暫停地球自轉"
+
+#. js-lingui-id: naYbmI
+#: src/components/page/Home/compose/self-intro/FeaturedProjects.astro:39
+msgid "暫停專案輪播"
+msgstr "暫停專案輪播"
+
+#. js-lingui-id: RPH-9G
+#: src/components/page/Home/compose/self-intro/SkillsCard.astro:60
+msgid "暫停技術圖示跑馬燈"
+msgstr "暫停技術圖示跑馬燈"
+
 #. js-lingui-id: Gw-GTk
-#: src/components/core/footer/Marquee.astro:48
+#: src/components/core/footer/Marquee.astro:47
 #: src/scripts/navigation/footer-marquee.ts:29
 msgid "暫停跑馬燈"
 msgstr "暫停跑馬燈"
@@ -1118,12 +1168,12 @@ msgid "暫時無法取得狀態..."
 msgstr "暫時無法取得狀態..."
 
 #. js-lingui-id: piMnql
-#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:96
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:139
 msgid "暫時無法取得貢獻資料"
 msgstr "暫時無法取得貢獻資料"
 
 #. js-lingui-id: I-9LnK
-#: shsite.config.ts:313
+#: shsite.config.ts:514
 msgid "有ANC主動降噪，又便宜，邊打Code邊聽音樂真的很爽"
 msgstr "有ANC主動降噪，又便宜，邊打Code邊聽音樂真的很爽"
 
@@ -1133,23 +1183,23 @@ msgid "有時候，其實你只需要一張地圖"
 msgstr "有時候，其實你只需要一張地圖"
 
 #. js-lingui-id: BmYXKS
-#: shsite.config.ts:307
+#: shsite.config.ts:508
 msgid "有線機械鍵盤，打起來很爽，現在用來取代K380當主要鍵盤了，機械鍵盤大法好w"
 msgstr "有線機械鍵盤，打起來很爽，現在用來取代K380當主要鍵盤了，機械鍵盤大法好w"
 
 #. js-lingui-id: hT96ub
-#: shsite.config.ts:68
+#: shsite.config.ts:269
 #: src/pages/friends.astro:49
 msgid "朋友"
 msgstr "朋友"
 
 #. js-lingui-id: hn7iie
-#: src/components/page/Home/sections/HeroSection.astro:146
+#: src/components/page/Home/sections/HeroSection.astro:173
 msgid "朋友列表"
 msgstr "朋友列表"
 
 #. js-lingui-id: ExFruF
-#: src/components/core/footer/NowPlaying.astro:138
+#: src/components/core/footer/NowPlaying.astro:136
 msgid "未知曲目"
 msgstr "未知曲目"
 
@@ -1159,7 +1209,7 @@ msgid "未知語言"
 msgstr "未知語言"
 
 #. js-lingui-id: 14cqRm
-#: shsite.projects.ts:310
+#: shsite.projects.ts:318
 msgid "本專案以 Cloudflare Workers 實作 API 路由，支援個人資訊查詢與 WakaTime API 代理。"
 msgstr "本專案以 Cloudflare Workers 實作 API 路由，支援個人資訊查詢與 WakaTime API 代理。"
 
@@ -1169,7 +1219,7 @@ msgid "本站並未提供站內搜尋功能，所有頁面皆可從頁首導覽�
 msgstr "本站並未提供站內搜尋功能，所有頁面皆可從頁首導覽列、本頁面或頁尾選單中前往"
 
 #. js-lingui-id: gNDsGp
-#: src/components/core/Footer.astro:71
+#: src/components/core/Footer.astro:73
 msgid "本站連結"
 msgstr "本站連結"
 
@@ -1189,27 +1239,32 @@ msgid "查看《{0}》的收藏心得"
 msgstr "查看《{0}》的收藏心得"
 
 #. js-lingui-id: rzEL2C
-#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:13
+#: shsite.config.ts:247
 msgid "查看作品"
 msgstr "查看作品"
 
 #. js-lingui-id: B9vQh4
-#: src/pages/projects/index.astro:94
+#: src/pages/projects/index.astro:93
 msgid "查看更多內容！"
 msgstr "查看更多內容！"
 
 #. js-lingui-id: N24DHL
-#: src/pages/projects/index.astro:99
+#: src/pages/projects/index.astro:98
 msgid "查看更多專案"
 msgstr "查看更多專案"
 
 #. js-lingui-id: iJbzIe
-#: src/components/core/footer/NowPlaying.astro:13
+#: src/components/core/footer/NowPlaying.astro:11
 msgid "查看目前播放的歌曲"
 msgstr "查看目前播放的歌曲"
 
+#. js-lingui-id: DPiXVg
+#: src/components/page/Home/sections/SelfIntroSection.astro:39
+msgid "桌面軟體"
+msgstr "桌面軟體"
+
 #. js-lingui-id: 3tdEU4
-#: shsite.config.ts:150
+#: shsite.config.ts:351
 msgid "概念3級分 / 實作3級分"
 msgstr "概念3級分 / 實作3級分"
 
@@ -1219,8 +1274,8 @@ msgid "歡迎大家來與我拉友鏈～如果你想要的話，可以先把我�
 msgstr "歡迎大家來與我拉友鏈～如果你想要的話，可以先把我的網站加進你的友情連結裡面，然後告訴我。我會再把你加進來喔～"
 
 #. js-lingui-id: IMgPtz
-#: src/components/core/Footer.astro:61
-#: src/components/page/Home/sections/HeroSection.astro:188
+#: src/components/core/Footer.astro:63
+#: src/components/page/Home/sections/HeroSection.astro:215
 msgid "正因為曾經淋過雨，"
 msgstr "正因為曾經淋過雨，"
 
@@ -1270,13 +1325,13 @@ msgid "正在觀看"
 msgstr "正在觀看"
 
 #. js-lingui-id: hvYWy1
-#: shsite.config.ts:78
+#: shsite.config.ts:279
 msgid "此頁面以卡片形式介紹我較為重要值得推薦的一些專案"
 msgstr "此頁面以卡片形式介紹我較為重要值得推薦的一些專案"
 
 #. js-lingui-id: KMCnHq
-#: shsite.config.ts:86
-#: shsite.config.ts:94
+#: shsite.config.ts:287
+#: shsite.config.ts:295
 msgid "此頁面列出我目前使用的電腦與相關周邊、以及開發過程中使用的軟體等，非商業推廣"
 msgstr "此頁面列出我目前使用的電腦與相關周邊、以及開發過程中使用的軟體等，非商業推廣"
 
@@ -1291,17 +1346,17 @@ msgid "此頁面提供卡片形式的個人資訊概覽、專案Logo、得獎經
 msgstr "此頁面提供卡片形式的個人資訊概覽、專案Logo、得獎經歷等資訊"
 
 #. js-lingui-id: hWivVX
-#: shsite.config.ts:71
+#: shsite.config.ts:272
 msgid "此頁面提供類似於友情連結的功能，介紹我的朋友們"
 msgstr "此頁面提供類似於友情連結的功能，介紹我的朋友們"
 
 #. js-lingui-id: vxPq2F
-#: shsite.config.ts:102
+#: shsite.config.ts:303
 msgid "此頁面會動態更新，提供我的各種統計。如開發總時長、YouTube訂閱、GitHub等"
 msgstr "此頁面會動態更新，提供我的各種統計。如開發總時長、YouTube訂閱、GitHub等"
 
 #. js-lingui-id: wsi1Ce
-#: shsite.config.ts:64
+#: shsite.config.ts:265
 msgid "此頁面透過純文字方式介紹此網站與開發者之相關資訊"
 msgstr "此頁面透過純文字方式介紹此網站與開發者之相關資訊"
 
@@ -1363,12 +1418,12 @@ msgstr "物品就像一面明鏡，反映出使用者的狀態"
 #~ msgstr "現年（2025 年）"
 
 #. js-lingui-id: 95rNpq
-#: shsite.config.ts:387
+#: shsite.config.ts:588
 msgid "由我自行開發的HTTP請求客戶端，使用Rust編寫，支援HTTP/1.1與HTTP/2協議，用來取代繁雜的Postman。"
 msgstr "由我自行開發的HTTP請求客戶端，使用Rust編寫，支援HTTP/1.1與HTTP/2協議，用來取代繁雜的Postman。"
 
 #. js-lingui-id: vVvjDy
-#: shsite.config.ts:126
+#: shsite.config.ts:327
 msgid "甲等"
 msgstr "甲等"
 
@@ -1388,7 +1443,7 @@ msgstr "甲等"
 #~ msgstr "目前頁面。此頁面列出當前本網站所有頁面的整理，以符合a11y要求"
 
 #. js-lingui-id: VB2T9u
-#: shsite.projects.ts:184
+#: shsite.projects.ts:191
 msgid "社網各元件拆開的介紹"
 msgstr "社網各元件拆開的介紹"
 
@@ -1398,7 +1453,7 @@ msgstr "社網各元件拆開的介紹"
 #~ msgstr "社群媒體"
 
 #. js-lingui-id: m1u64o
-#: shsite.projects.ts:207
+#: shsite.projects.ts:214
 msgid "立即造訪"
 msgstr "立即造訪"
 
@@ -1413,12 +1468,12 @@ msgid "第 {0} 張：{1}"
 msgstr "第 {0} 張：{1}"
 
 #. js-lingui-id: J_kXkj
-#: src/components/core/footer/NowPlaying.astro:47
+#: src/components/core/footer/NowPlaying.astro:45
 msgid "等我看看她有沒有在聽歌......"
 msgstr "等我看看她有沒有在聽歌......"
 
 #. js-lingui-id: 4H2XqS
-#: shsite.projects.ts:142
+#: shsite.projects.ts:149
 msgid "範例網站"
 msgstr "範例網站"
 
@@ -1431,14 +1486,14 @@ msgid "粉絲人數"
 msgstr "粉絲人數"
 
 #. js-lingui-id: Y1taO0
-#: shsite.config.ts:249
+#: shsite.config.ts:450
 msgid "終末地，a.k.a.電工模擬器（X\n"
 "明日方舟我是沒玩過啦，會入坑主要只是因為小陳很可愛（被揍），放心好了我不會移情別戀的ww，害我現在養成寒假每天都要上線拉電線的習慣www"
 msgstr "終末地，a.k.a.電工模擬器（X\n"
 "明日方舟我是沒玩過啦，會入坑主要只是因為小陳很可愛（被揍），放心好了我不會移情別戀的ww，害我現在養成寒假每天都要上線拉電線的習慣www"
 
 #. js-lingui-id: Jn-Cr7
-#: shsite.config.ts:326
+#: shsite.config.ts:527
 msgid "終端打Code的工具，雖然還在學習中，但高效與輕量是它獨一無二的優勢"
 msgstr "終端打Code的工具，雖然還在學習中，但高效與輕量是它獨一無二的優勢"
 
@@ -1454,12 +1509,12 @@ msgid "網址"
 msgstr "網址"
 
 #. js-lingui-id: AkW-tV
-#: shsite.projects.ts:127
+#: shsite.projects.ts:134
 msgid "網站各主要頁面一覽"
 msgstr "網站各主要頁面一覽"
 
 #. js-lingui-id: QH56MK
-#: src/components/core/Footer.astro:135
+#: src/components/core/Footer.astro:137
 msgid "網站地圖 (Sitemap)"
 msgstr "網站地圖 (Sitemap)"
 
@@ -1475,7 +1530,7 @@ msgid "網站瀏覽次數"
 msgstr "網站瀏覽次數"
 
 #. js-lingui-id: TbppMh
-#: shsite.projects.ts:123
+#: shsite.projects.ts:130
 msgid "網站的部分構成元件設計一覽"
 msgstr "網站的部分構成元件設計一覽"
 
@@ -1506,8 +1561,8 @@ msgid "翻譯錯誤"
 msgstr "翻譯錯誤"
 
 #. js-lingui-id: g21A3I
-#: src/components/core/Footer.astro:97
-#: src/components/page/Home/sections/SelfIntroSection.astro:75
+#: src/components/core/Footer.astro:99
+#: src/components/page/Home/sections/SelfIntroSection.astro:54
 msgid "聯絡我"
 msgstr "聯絡我"
 
@@ -1533,39 +1588,39 @@ msgstr "自訂狀態"
 #~ msgstr "臺中一中數位創作研習社 社網"
 
 #. js-lingui-id: TCKmdo
-#: src/components/page/Home/compose/self-intro/LocationCard.astro:16
+#: src/components/page/Home/compose/self-intro/LocationCard.astro:18
 msgid "臺中市，臺灣"
 msgstr "臺中市，臺灣"
 
 #. js-lingui-id: gjLPHP
-#: shsite.config.ts:125
-#: shsite.config.ts:137
+#: shsite.config.ts:326
+#: shsite.config.ts:338
 msgid "臺中市中小學資訊網路應用競賽"
 msgstr "臺中市中小學資訊網路應用競賽"
 
 #. js-lingui-id: JoBjjc
-#: shsite.config.ts:130
-#: shsite.config.ts:142
+#: shsite.config.ts:331
+#: shsite.config.ts:343
 msgid "臺中市政府教育局"
 msgstr "臺中市政府教育局"
 
 #. js-lingui-id: qTLH3e
-#: src/components/page/Home/sections/ProfileGrid.astro:32
+#: src/components/page/Home/sections/ProfileGrid.astro:34
 msgid "臺中市立臺中第一高級中學"
 msgstr "臺中市立臺中第一高級中學"
 
 #. js-lingui-id: 5UyTXJ
-#: src/components/page/Home/sections/SelfIntroSection.astro:65
+#: src/components/page/Home/sections/SelfIntroSection.astro:29
 msgid "與各種專案。"
 msgstr "與各種專案。"
 
 #. js-lingui-id: iyBPss
-#: src/components/core/Footer.astro:127
+#: src/components/core/Footer.astro:129
 msgid "萌ICP備20269810號"
 msgstr "萌ICP備20269810號"
 
 #. js-lingui-id: DLq8JZ
-#: shsite.config.ts:300
+#: shsite.config.ts:501
 msgid "藍牙鍵盤，跟筆電內建的鍵盤換著用，筆電鍵盤才能用久一點"
 msgstr "藍牙鍵盤，跟筆電內建的鍵盤換著用，筆電鍵盤才能用久一點"
 
@@ -1575,7 +1630,7 @@ msgid "行動版網站導覽"
 msgstr "行動版網站導覽"
 
 #. js-lingui-id: qv_dGL
-#: shsite.config.ts:274
+#: shsite.config.ts:475
 msgid "街機"
 msgstr "街機"
 
@@ -1612,17 +1667,17 @@ msgid "訂閱人數"
 msgstr "訂閱人數"
 
 #. js-lingui-id: Fa87Wl
-#: shsite.projects.ts:535
+#: shsite.projects.ts:544
 msgid "訪客只要到了你的網站，就會直接被瑞克搖！"
 msgstr "訪客只要到了你的網站，就會直接被瑞克搖！"
 
 #. js-lingui-id: 7tigzj
-#: shsite.config.ts:82
+#: shsite.config.ts:283
 msgid "設備"
 msgstr "設備"
 
 #. js-lingui-id: hPuysI
-#: shsite.projects.ts:219
+#: shsite.projects.ts:226
 msgid "設計文件"
 msgstr "設計文件"
 
@@ -1642,12 +1697,12 @@ msgid "請啟用 JavaScript 後重新載入頁面。"
 msgstr "請啟用 JavaScript 後重新載入頁面。"
 
 #. js-lingui-id: Mrbi2_
-#: shsite.projects.ts:339
+#: shsite.projects.ts:347
 msgid "諾瓦雷克斯帝國 身分證產生器"
 msgstr "諾瓦雷克斯帝國 身分證產生器"
 
 #. js-lingui-id: h0rcY3
-#: shsite.projects.ts:365
+#: shsite.projects.ts:373
 msgid "護照"
 msgstr "護照"
 
@@ -1679,7 +1734,7 @@ msgid "這個網站已經根據無障礙網頁設計原則來建置、並嘗試�
 msgstr "這個網站已經根據無障礙網頁設計原則來建置、並嘗試向數位發展部無障礙網頁空間服務網申請無障礙標章中。此網站的主要內容分為上方功能區塊（頁首）、中央內容區塊、下方功能區塊（頁尾）。"
 
 #. js-lingui-id: Ru_wOh
-#: shsite.config.ts:347
+#: shsite.config.ts:548
 msgid "這個網站有一部份是它幫我的，教育版真的好棒（我有自己寫啦 (>///<) 放心）"
 msgstr "這個網站有一部份是它幫我的，教育版真的好棒（我有自己寫啦 (>///<) 放心）"
 
@@ -1694,37 +1749,37 @@ msgid "這個頁面禁止複製"
 msgstr "這個頁面禁止複製"
 
 #. js-lingui-id: fTGtST
-#: shsite.projects.ts:503
+#: shsite.projects.ts:512
 msgid "這是SafeCheck的WordPress外掛版本，但使用者需要額外部署SafeCheck來實現完整功能。目前已封存並終止開發。"
 msgstr "這是SafeCheck的WordPress外掛版本，但使用者需要額外部署SafeCheck來實現完整功能。目前已封存並終止開發。"
 
 #. js-lingui-id: Hov_Uk
-#: shsite.projects.ts:606
+#: shsite.projects.ts:615
 msgid "這是一個使用pygame編寫的2048遊戲，讓玩家可以在終端機或視窗中體驗這款經典遊戲。"
 msgstr "這是一個使用pygame編寫的2048遊戲，讓玩家可以在終端機或視窗中體驗這款經典遊戲。"
 
 #. js-lingui-id: 1XG1N_
-#: shsite.projects.ts:567
+#: shsite.projects.ts:576
 msgid "這是一個簡單的工具，可以幫助使用者從指定範圍內隨機選取數字，適用於各種場合，如抽獎、遊戲等。"
 msgstr "這是一個簡單的工具，可以幫助使用者從指定範圍內隨機選取數字，適用於各種場合，如抽獎、遊戲等。"
 
 #. js-lingui-id: Z0hMrG
-#: shsite.projects.ts:586
+#: shsite.projects.ts:595
 msgid "這是一個簡單的工具，可以幫助使用者生成隨機密碼，支援多種選項和自訂設定，以提高密碼的安全性。"
 msgstr "這是一個簡單的工具，可以幫助使用者生成隨機密碼，支援多種選項和自訂設定，以提高密碼的安全性。"
 
 #. js-lingui-id: jovurL
-#: shsite.projects.ts:234
+#: shsite.projects.ts:242
 msgid "這是一個高度可客製化、功能強大且完整的Discord機器人，專為Minecraft社群設計，提供多種實用功能和指令。"
 msgstr "這是一個高度可客製化、功能強大且完整的Discord機器人，專為Minecraft社群設計，提供多種實用功能和指令。"
 
 #. js-lingui-id: eRa1gt
-#: shsite.projects.ts:463
+#: shsite.projects.ts:472
 msgid "這是一款參考Forge平台的WorldHandler模組設計的Minecraft指令GUI版的輔助模組。它為有權限的玩家提供了一個方便的GUI介面來快速執行各種指令。"
 msgstr "這是一款參考Forge平台的WorldHandler模組設計的Minecraft指令GUI版的輔助模組。它為有權限的玩家提供了一個方便的GUI介面來快速執行各種指令。"
 
 #. js-lingui-id: tiweoW
-#: shsite.projects.ts:483
+#: shsite.projects.ts:492
 msgid "這是一款外連網址通知工具，它會自動將網站中的外部連結標記並在使用者點擊時發出通知，以提高網站的安全性和用戶體驗。"
 msgstr "這是一款外連網址通知工具，它會自動將網站中的外部連結標記並在使用者點擊時發出通知，以提高網站的安全性和用戶體驗。"
 
@@ -1770,12 +1825,12 @@ msgid "這麼臭的404有存在的必要嗎（悲"
 msgstr "這麼臭的404有存在的必要嗎（悲"
 
 #. js-lingui-id: 2jEdDy
-#: shsite.config.ts:161
+#: shsite.config.ts:362
 msgid "通過"
 msgstr "通過"
 
 #. js-lingui-id: mL5kYo
-#: src/components/core/Footer.astro:146
+#: src/components/core/Footer.astro:148
 msgid "通過 AA 無障礙網頁檢測，查看認證資訊"
 msgstr "通過 AA 無障礙網頁檢測，查看認證資訊"
 
@@ -1785,7 +1840,7 @@ msgid "連結列表"
 msgstr "連結列表"
 
 #. js-lingui-id: j9YHdS
-#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:36
+#: src/components/page/Home/compose/self-intro/ContributionsCard.astro:45
 msgid "過去一年"
 msgstr "過去一年"
 
@@ -1836,12 +1891,12 @@ msgid "開發時間"
 msgstr "開發時間"
 
 #. js-lingui-id: joB8xR
-#: src/components/page/Home/compose/self-intro/ArticlesCard.astro:20
+#: shsite.config.ts:254
 msgid "閱讀全文"
 msgstr "閱讀全文"
 
 #. js-lingui-id: qxsZD7
-#: shsite.config.ts:61
+#: shsite.config.ts:262
 msgid "關於"
 msgstr "關於"
 
@@ -1852,9 +1907,9 @@ msgstr "關於 {0} 這款遊戲的資訊（另開新視窗）"
 
 #. js-lingui-id: 3cHrBD
 #: src/components/core/Header.astro:73
-#: src/components/page/Home/sections/HeroSection.astro:130
-#: src/components/page/Home/sections/HeroSection.astro:130
-#: src/components/page/Home/sections/SelfIntroSection.astro:19
+#: src/components/page/Home/sections/HeroSection.astro:157
+#: src/components/page/Home/sections/HeroSection.astro:157
+#: src/components/page/Home/sections/SelfIntroSection.astro:9
 #: src/pages/about.astro:15
 msgid "關於我"
 msgstr "關於我"
@@ -1870,7 +1925,7 @@ msgid "關於這款遊戲"
 msgstr "關於這款遊戲"
 
 #. js-lingui-id: jA1AKT
-#: shsite.projects.ts:192
+#: shsite.projects.ts:199
 msgid "關於開源授權與使用許可"
 msgstr "關於開源授權與使用許可"
 
@@ -1912,22 +1967,22 @@ msgstr "關閉收藏心得"
 #~ msgstr "除了寫程式之外，我也喜歡玩遊戲、聽音樂和閱讀科技相關的文章。 另外有些時候會去Penana之類的網站上寫一些文章，如果大家有興趣的話也可以去逛逛看。"
 
 #. js-lingui-id: yy-7Ue
-#: shsite.projects.ts:583
+#: shsite.projects.ts:592
 msgid "隨機密碼產生器"
 msgstr "隨機密碼產生器"
 
 #. js-lingui-id: ut92Vv
-#: shsite.projects.ts:564
+#: shsite.projects.ts:573
 msgid "隨機選號器"
 msgstr "隨機選號器"
 
 #. js-lingui-id: rc6es6
-#: shsite.config.ts:380
+#: shsite.config.ts:581
 msgid "集成在VSCode中的API測試工具，雖然Postman更好用，但我懶得開Postman了有夠麻煩"
 msgstr "集成在VSCode中的API測試工具，雖然Postman更好用，但我懶得開Postman了有夠麻煩"
 
 #. js-lingui-id: 8wSIb3
-#: shsite.config.ts:294
+#: shsite.config.ts:495
 msgid "雖然沒在打電競，反正人家送了就用嘛awa"
 msgstr "雖然沒在打電競，反正人家送了就用嘛awa"
 
@@ -1937,9 +1992,9 @@ msgstr "雖然沒在打電競，反正人家送了就用嘛awa"
 #~ msgstr "電子郵件："
 
 #. js-lingui-id: 5nYuE2
-#: shsite.config.ts:238
-#: shsite.config.ts:247
-#: shsite.config.ts:283
+#: shsite.config.ts:439
+#: shsite.config.ts:448
+#: shsite.config.ts:484
 msgid "電腦"
 msgstr "電腦"
 
@@ -1968,7 +2023,7 @@ msgid "首頁"
 msgstr "首頁"
 
 #. js-lingui-id: 0ZQw64
-#: shsite.config.ts:240
+#: shsite.config.ts:441
 msgid "麥塊，一個潛力被嚴重低估的遊戲。雖然說建築是真的很難，不過至少我還會玩紅石電路（應該玩得不差吧？）\n"
 "另外，我也很喜歡玩各種模組，像是工業模組、魔法模組之類的，學Java也有很大部分是因為想要自己寫模組來玩玩看。"
 msgstr "麥塊，一個潛力被嚴重低估的遊戲。雖然說建築是真的很難，不過至少我還會玩紅石電路（應該玩得不差吧？）\n"
