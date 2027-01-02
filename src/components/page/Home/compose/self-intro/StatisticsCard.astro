@@ -1,0 +1,63 @@
+---
+import { Github, Threads, Googleanalytics } from "simple-icons-astro";
+import Card from "@/components/ui/astro/card/Card.astro";
+import Carousel from "./Carousel.astro";
+
+const metrics = [
+  { id: "github", name: "GitHub 關注者", icon: Github },
+  { id: "threads", name: "Threads 關注者", icon: Threads },
+  { id: "website", name: "網站瀏覽次數", icon: Googleanalytics },
+];
+---
+
+<Card class="min-h-50 px-3 sm:px-4">
+  <div
+    class="absolute -top-14 -right-5 -z-10 size-40 rounded-full bg-linear-to-tr from-green-400 via-blue-500 to-purple-600 opacity-20 blur-3xl"
+  >
+  </div>
+  <Carousel label="數據統計" items={metrics}>
+    {
+      metrics.map(({ name, id }, index) => (
+        <div
+          data-slide
+          hidden={index !== 0}
+          class="flex flex-col items-center justify-center gap-2 px-8 pb-4 text-center"
+        >
+          <span
+            data-metric={id}
+            class="text-3xl font-bold tabular-nums xl:text-4xl"
+          >
+            …
+          </span>
+          <h2 class="text-stone-400">{name}</h2>
+        </div>
+      ))
+    }
+  </Carousel>
+</Card>
+
+<script>
+  import { fetchGitHubData } from "@/lib/dashboard/github";
+  import { fetchThreadsData } from "@/lib/dashboard/threads";
+  import { fetchWebsiteData } from "@/lib/dashboard/website";
+
+  const format = new Intl.NumberFormat(document.documentElement.lang);
+  const sources = {
+    github: async () => (await fetchGitHubData())?.followers,
+    threads: async () =>
+      (await fetchThreadsData())?.data?.[0]?.total_value?.value,
+    website: async () => (await fetchWebsiteData())?.data?.totalViews,
+  };
+
+  // 沿用 Dashboard 的五分鐘快取，每個來源完成後即可單獨顯示。
+  for (const [id, fetchValue] of Object.entries(sources)) {
+    const element = document.querySelector<HTMLElement>(
+      `[data-metric="${id}"]`,
+    );
+    if (!element) continue;
+    fetchValue().then((count) => {
+      element.textContent =
+        typeof count === "number" ? format.format(count) : "N/A";
+    });
+  }
+</script>

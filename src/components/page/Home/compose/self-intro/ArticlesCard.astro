@@ -1,0 +1,80 @@
+---
+import { ArrowRight, RefreshCw } from "@lucide/astro";
+import Card from "@/components/ui/astro/card/Card.astro";
+import Button from "@/components/ui/astro/button/Button.astro";
+import IconButton from "@/components/ui/astro/button/IconButton.astro";
+
+const excerpts = [
+  {
+    quote:
+      "如果可以，\n我心中或許希望著仙台同學可以再次耍任性，硬是把約定往後推移吧？",
+    title: "《宮城難得的主動》─SamHacker 2027跨年特別篇",
+    href: "https://www.penana.com/user/234799/samhacker",
+    action: "查看作品",
+  },
+  {
+    quote:
+      "既然都學到了一個新框架，基本上以我的習性不寫個專案我是不可能會接受的。",
+    title: "《SHBlog Next》",
+    href: "/projects/sh-blog-next",
+    action: "閱讀全文",
+  },
+];
+---
+
+<Card class="min-h-85 justify-end px-4 sm:min-h-105">
+  <div
+    class="absolute -right-32 -bottom-20 -z-10 size-60 rounded-full bg-linear-to-tr from-emerald-500 via-teal-500 to-cyan-500 opacity-20 blur-3xl"
+  >
+  </div>
+  <IconButton
+    data-next-excerpt
+    variant="ghost"
+    aria-label="換一段摘句"
+    class="absolute top-4 right-4 text-stone-400"
+  >
+    <RefreshCw aria-hidden="true" />
+  </IconButton>
+  <div aria-live="polite" class="[&>[hidden]]:hidden">
+    {
+      excerpts.map(({ quote, title, href, action }, index) => (
+        <figure
+          data-excerpt
+          hidden={index !== 0}
+          class="flex flex-col items-start gap-2"
+        >
+          <blockquote
+            class="font-serif text-2xl leading-snug font-bold whitespace-pre-line"
+            lang="zh-Hant"
+            translate="no"
+          >
+            {quote}
+          </blockquote>
+          <figcaption
+            class="text-sm leading-tight text-stone-400"
+            lang="zh-Hant"
+            translate="no"
+          >
+            {title}
+          </figcaption>
+          <Button variant="outline" size="sm" class="text-xs" href={href}>
+            <ArrowRight aria-hidden="true" />
+            {action}
+          </Button>
+        </figure>
+      ))
+    }
+  </div>
+</Card>
+
+<script>
+  const excerpts = document.querySelectorAll<HTMLElement>("[data-excerpt]");
+  let index = 0;
+  document
+    .querySelector("[data-next-excerpt]")
+    ?.addEventListener("click", () => {
+      excerpts[index].hidden = true;
+      index = (index + 1) % excerpts.length;
+      excerpts[index].hidden = false;
+    });
+</script>

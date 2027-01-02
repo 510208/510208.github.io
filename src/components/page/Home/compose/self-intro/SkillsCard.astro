@@ -1,0 +1,75 @@
+---
+import Card from "@/components/ui/astro/card/Card.astro";
+import {
+  Anaconda,
+  Archlinux,
+  Astro as AstroIcon,
+  C,
+  Cloudflare,
+  Cloudflarepages,
+  Cloudflareworkers,
+  Cplusplus,
+  Css,
+  Curseforge,
+  Docker,
+  Dotnet,
+  Fedora,
+  Figma,
+  Git,
+  Github,
+  Gsap,
+  Html5,
+  Javascript,
+  Krita,
+  Linux,
+  Nodedotjs,
+  Python,
+  React,
+  Spigotmc,
+  Unity,
+  Vscodium,
+  Vuedotjs,
+} from "simple-icons-astro";
+
+const columns = [
+  [Vscodium, Krita, Anaconda, Docker, Vuedotjs, Linux, Fedora],
+  [Figma, Git, Github, Gsap, Html5, Javascript, Nodedotjs],
+  [Dotnet, Archlinux, AstroIcon, C, Cplusplus, Cloudflare, Cloudflarepages],
+  [Cloudflareworkers, Css, Python, React, Curseforge, Spigotmc, Unity],
+];
+---
+
+<Card flush class="min-h-105 justify-center sm:col-span-2">
+  <div
+    class="absolute -top-14 -right-5 -z-10 size-40 rounded-full bg-linear-to-tr from-orange-500 to-red-500 opacity-20 blur-3xl"
+  >
+  </div>
+  <div class="flex items-center justify-between">
+    <p
+      class="flex flex-1 justify-center gap-2 font-lxgw text-2xl tracking-wider sm:text-3xl sm:tracking-widest"
+      lang="zh-Hant"
+      translate="no"
+    >
+      <span class="[writing-mode:vertical-rl]">正因為曾經淋過雨，</span>
+      <span class="[writing-mode:vertical-rl]">才會想為他人撐一把傘。</span>
+    </p>
+    <div
+      class="grid h-0 w-1/2 max-w-64 grid-cols-4 content-center justify-items-center"
+    >
+      {
+        columns.map((icons) => (
+          <div class="flex flex-col gap-8 odd:-translate-y-2 even:translate-y-2 sm:even:translate-y-6">
+            {icons.map((Icon) => (
+              <Icon
+                class:list={[
+                  Icon === Github && "fill-stone-50",
+                  "size-5 hover:scale-125 motion-safe:transition-transform sm:size-8",
+                ]}
+              />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Card>

@@ -1,0 +1,72 @@
+---
+import { MapPin } from "@lucide/astro";
+import Card from "@/components/ui/astro/card/Card.astro";
+---
+
+<Card class="min-h-85 justify-between px-5 py-6 sm:min-h-105">
+  <div
+    class="absolute -top-14 -left-15 -z-10 size-40 rounded-full bg-linear-to-tr from-indigo-500 via-violet-500 to-purple-500 opacity-20 blur-3xl"
+  >
+  </div>
+  <canvas
+    data-globe
+    class="pointer-events-none absolute top-1/2 left-1/6 -z-10 size-137.5 -translate-y-1/2"
+    aria-hidden="true"></canvas>
+  <h2 class="flex items-center gap-2 font-bold">
+    <MapPin size={20} stroke-width={3} aria-hidden="true" />臺中市，臺灣
+  </h2>
+  <p class="max-w-56 text-shadow-md">你可能不知道台灣在哪裡，看看這張圖吧！</p>
+</Card>
+
+<script>
+  async function showGlobe(canvas: HTMLCanvasElement) {
+    if (!canvas.getContext("webgl2") && !canvas.getContext("webgl")) return;
+    const { default: createGlobe } = await import("cobe");
+    if (!canvas.isConnected) return;
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const dpr = Math.min(devicePixelRatio, 2);
+    let phi = 1.1;
+    let speed = 0.005;
+    const globe = createGlobe(canvas, {
+      devicePixelRatio: dpr,
+      width: canvas.clientWidth * dpr,
+      height: canvas.clientHeight * dpr,
+      phi,
+      theta: 0,
+      dark: 1,
+      diffuse: 2,
+      mapSamples: 16000,
+      mapBrightness: 2,
+      baseColor: [0.8, 0.8, 0.8],
+      markerColor: [1, 1, 1],
+      glowColor: [0.5, 0.5, 0.5],
+      markers: [{ location: [24.11, 120.69], size: 0.1 }],
+      scale: 1.05,
+      opacity: 0.9,
+      onRender(state) {
+        const target = canvas.parentElement?.matches(":hover") ? 0.001 : 0.005;
+        speed += (target - speed) * 0.05;
+        if (!reduced.matches) phi += speed;
+        state.phi = phi;
+      },
+    });
+    document.addEventListener("astro:before-swap", () => globe.destroy(), {
+      once: true,
+    });
+  }
+
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-globe]");
+  if (canvas) {
+    // 接近卡片才下載地圖資料，避免首屏同時初始化兩個 WebGL 場景。
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void showGlobe(canvas);
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(canvas);
+  }
+</script>

@@ -1,0 +1,100 @@
+---
+import { Github } from "simple-icons-astro";
+import Card from "@/components/ui/astro/card/Card.astro";
+const levels = [
+  "bg-stone-700",
+  "bg-emerald-900",
+  "bg-emerald-700",
+  "bg-emerald-500",
+  "bg-emerald-300",
+];
+---
+
+<Card class="min-h-50 justify-between gap-2 p-4 sm:col-span-2">
+  <div
+    class="absolute -top-14 -right-5 -z-10 size-60 rounded-full bg-linear-to-tr from-emerald-500 via-teal-500 to-cyan-500 opacity-20 blur-3xl"
+  >
+  </div>
+  <h2 class="flex flex-wrap items-center justify-between gap-1 font-bold">
+    <a
+      href="https://github.com/510208"
+      class="flex items-center gap-2 hover:underline"
+    >
+      <Github fill="currentColor" size={20} aria-hidden="true" />GitHub 貢獻
+    </a>
+    <span class="text-sm font-normal text-stone-300" data-total role="status"
+      >載入中…</span
+    >
+  </h2>
+  <div
+    data-heatmap
+    class="grid grid-flow-col grid-rows-7 gap-0.5"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="flex items-center justify-between gap-2 text-xs text-stone-400">
+    <span data-day>過去一年</span>
+    <div class="flex items-center gap-1" aria-hidden="true">
+      少
+      {
+        levels.map((color) => (
+          <span data-level class:list={[color, "size-2 rounded-xs"]} />
+        ))
+      }
+      多
+    </div>
+  </div>
+</Card>
+
+<script>
+  import { browserTranslator } from "@/i18n/runtime";
+  const { t, locale } = browserTranslator();
+  type Day = { date: string; count: number; level: number };
+  const url = "https://github-contributions-api.jogruber.de/v4/510208?y=last";
+  const format = new Intl.NumberFormat(locale);
+
+  async function loadContributions() {
+    const grid = document.querySelector<HTMLElement>("[data-heatmap]");
+    const total = document.querySelector<HTMLElement>("[data-total]");
+    const detail = document.querySelector<HTMLElement>("[data-day]");
+    if (!grid || !total || !detail) return;
+    const legend = document.querySelectorAll<HTMLElement>("[data-level]");
+    const period = detail.textContent;
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error(response.statusText);
+      const data: { contributions: Day[]; total: { lastYear: number } } =
+        await response.json();
+      const days = data.contributions;
+      if (!days.length || !Number.isFinite(data.total.lastYear))
+        throw new Error("Invalid contributions");
+
+      // API 日期為 UTC 日曆日，第一列從星期日開始，避免跨時區後錯位。
+      const offset = new Date(days[0].date).getUTCDay();
+      const cells = document.createDocumentFragment();
+      for (const day of days) {
+        const cell = document.createElement("span");
+        cell.className = `${legend[day.level].className} size-auto! aspect-square hover:outline hover:outline-white`;
+        if (day === days[0]) cell.style.gridRowStart = String(offset + 1);
+        cell.dataset.date = day.date;
+        cell.dataset.count = format.format(day.count);
+        cells.append(cell);
+      }
+      grid.replaceChildren(cells);
+      total.textContent = t("{count} 次貢獻", {
+        count: format.format(data.total.lastYear),
+      });
+      grid.addEventListener("pointerover", (event) => {
+        const { date, count } = (event.target as HTMLElement).dataset;
+        if (date)
+          detail.textContent = `${date} · ${t("{count} 次貢獻", { count })}`;
+      });
+      grid.addEventListener("pointerleave", () => {
+        detail.textContent = period;
+      });
+    } catch {
+      total.textContent = t("暫時無法取得貢獻資料");
+    }
+  }
+  void loadContributions();
+</script>

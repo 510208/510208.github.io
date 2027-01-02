@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight, Megaphone } from "@lucide/astro";
+import { PROJECTS } from "@shProjects";
+import { projectLink } from "@/lib/projects/links";
+import { pageI18n } from "@/i18n/server";
+import Lighttp from "@/assets/pages/projects/logos/lighttp.svg";
+import SHBlog from "@/assets/pages/projects/logos/shblog-next.svg";
+import Card from "@/components/ui/astro/card/Card.astro";
+import Badge from "@/components/ui/astro/badge/Badge.astro";
+import Button from "@/components/ui/astro/button/Button.astro";
+import Carousel from "./Carousel.astro";
+
+const { locale } = pageI18n(Astro);
+const projects = PROJECTS.filter((project) => project.type === "internal").sort(
+  (a, b) => Number(b.slug === "lighttp") - Number(a.slug === "lighttp"),
+);
+---
+
+<Card
+  class="min-h-105 px-3 sm:col-span-2 sm:px-4 lg:col-start-3 lg:row-span-2 lg:row-start-2"
+>
+  <div
+    class="absolute -top-14 -left-15 -z-10 size-60 rounded-full bg-linear-to-tr from-purple-500 via-pink-500 to-red-500 opacity-20 blur-3xl"
+  >
+  </div>
+  <Badge variant="outline" class="absolute top-4 right-4 text-stone-400">
+    <Megaphone aria-hidden="true" />不是廣告不可關閉
+  </Badge>
+  <Carousel label="專案輪播" items={projects}>
+    {
+      projects.map((project, index) => {
+        const cover = project.images[0]?.src ?? project.opengraphImageUrl;
+        return (
+          <article
+            data-slide
+            hidden={index !== 0}
+            class="mx-auto flex w-full max-w-103 flex-col items-center gap-3 px-9 pt-13 text-center sm:px-0"
+          >
+            <h2
+              class="flex min-h-12 items-center justify-center text-xl font-bold sm:text-2xl"
+              aria-label={project.name}
+            >
+              {project.slug === "lighttp" ? (
+                <Lighttp class="h-auto w-45 max-w-full" aria-hidden="true" />
+              ) : project.slug === "sh-blog-next" ? (
+                <SHBlog class="h-auto w-62 max-w-full" aria-hidden="true" />
+              ) : (
+                project.name
+              )}
+            </h2>
+            <p class="max-w-85 text-sm leading-5 text-balance sm:text-base sm:leading-5">
+              {project.description}
+            </p>
+            <Button
+              {...projectLink(project, locale)}
+              variant="outline"
+              size="sm"
+              class="text-xs"
+            >
+              <ArrowRight aria-hidden="true" />
+              了解更多
+            </Button>
+            <div class="relative -mb-4 min-h-32 w-full flex-1 overflow-hidden rounded-t-lg">
+              {typeof cover === "string" ? (
+                <img
+                  src={cover}
+                  loading="lazy"
+                  alt=""
+                  class="absolute inset-0 size-full object-cover object-top"
+                />
+              ) : (
+                <Image
+                  src={cover}
+                  width={824}
+                  alt=""
+                  class="absolute inset-0 size-full object-cover object-top"
+                />
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </Carousel>
+</Card>

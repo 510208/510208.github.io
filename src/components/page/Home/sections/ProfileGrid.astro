@@ -1,0 +1,37 @@
+---
+import { School } from "@lucide/astro";
+import Card from "@/components/ui/astro/card/Card.astro";
+import SchoolBuilding from "@/assets/pages/home/tcfsh-stroke.svg";
+import SkillsCard from "../compose/self-intro/SkillsCard.astro";
+import LocationCard from "../compose/self-intro/LocationCard.astro";
+import ArticlesCard from "../compose/self-intro/ArticlesCard.astro";
+import StatisticsCard from "../compose/self-intro/StatisticsCard.astro";
+import ContributionsCard from "../compose/self-intro/ContributionsCard.astro";
+import ProjectsCard from "../compose/self-intro/ProjectsCard.astro";
+---
+
+<section
+  aria-label="個人資訊"
+  class="grid grid-cols-1 gap-5 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-30 [&>[data-slot=card]]:isolate [&>[data-slot=card]]:overflow-clip"
+>
+  <SkillsCard />
+  <LocationCard />
+  <ArticlesCard />
+  <Card class="group min-h-50 gap-4 px-5 pt-6">
+    <div
+      class="absolute -top-14 -right-5 -z-10 size-40 rounded-full bg-linear-to-tr from-green-400 via-blue-500 to-purple-600 opacity-20 blur-3xl"
+    >
+    </div>
+    <SchoolBuilding
+      class="pointer-events-none absolute -bottom-5 left-1/2 -z-10 h-auto w-4/5 max-w-60 -translate-x-1/2 text-stone-400 opacity-10 transition-opacity group-hover:opacity-20"
+      aria-hidden="true"
+    />
+    <h2 class="flex items-center gap-2 font-bold">
+      <School size={20} stroke-width={3} aria-hidden="true" />學校
+    </h2>
+    <p class="text-center">臺中市立臺中第一高級中學</p>
+  </Card>
+  <StatisticsCard />
+  <ContributionsCard />
+  <ProjectsCard />
+</section>

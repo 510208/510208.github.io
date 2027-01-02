@@ -1,0 +1,115 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import IconButton from "@/components/ui/astro/button/IconButton.astro";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+
+interface Props {
+  label: string;
+  items: { name: string; icon?: AstroComponentFactory }[];
+}
+const { label, items } = Astro.props;
+---
+
+<home-carousel
+  role="region"
+  aria-label={label}
+  class="relative flex flex-1 flex-col"
+>
+  <div
+    aria-live="polite"
+    aria-atomic="true"
+    class="grid flex-1 grid-cols-1 [&>[hidden]]:hidden"
+  >
+    <slot />
+  </div>
+  {
+    items.length > 1 && (
+      <>
+        <IconButton
+          data-prev
+          variant="ghost"
+          aria-label="上一頁"
+          class="absolute top-1/2 left-0 -translate-y-1/2"
+        >
+          <ChevronLeft aria-hidden="true" />
+        </IconButton>
+        <IconButton
+          data-next
+          variant="ghost"
+          aria-label="下一頁"
+          class="absolute top-1/2 right-0 -translate-y-1/2"
+        >
+          <ChevronRight aria-hidden="true" />
+        </IconButton>
+        <div class="absolute bottom-0 left-1/2 flex -translate-x-1/2 rounded-full bg-stone-900/80">
+          {items.map(({ name, icon: Icon }, index) => (
+            <button
+              type="button"
+              data-indicator
+              aria-label={name}
+              aria-pressed={index === 0 ? "true" : "false"}
+              class="grid size-6 cursor-pointer place-items-center rounded-full text-stone-500 hover:text-stone-300 focus-visible:outline-2 focus-visible:outline-stone-50 aria-pressed:text-stone-50"
+            >
+              {Icon ? (
+                <Icon fill="currentColor" size={14} aria-hidden="true" />
+              ) : (
+                <span class="size-2 rounded-full bg-current" />
+              )}
+            </button>
+          ))}
+        </div>
+      </>
+    )
+  }
+</home-carousel>
+
+<script>
+  class HomeCarousel extends HTMLElement {
+    connectedCallback() {
+      const slides = this.querySelectorAll<HTMLElement>("[data-slide]");
+      const indicators =
+        this.querySelectorAll<HTMLButtonElement>("[data-indicator]");
+      if (slides.length < 2) return;
+
+      let current = 0;
+      const show = (target: number) => {
+        const next = (target + slides.length) % slides.length;
+        if (next === current) return;
+
+        // 先移除舊投影片的焦點，再播放新內容，連續切換時只保留最新動畫。
+        slides[current].hidden = true;
+        indicators[current].setAttribute("aria-pressed", "false");
+        const slide = slides[next];
+        slide.hidden = false;
+        indicators[next].setAttribute("aria-pressed", "true");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          slide.getAnimations().forEach((animation) => animation.cancel());
+          const distance = target > current ? "12%" : "-12%";
+          slide.animate(
+            [
+              { opacity: 0, translate: distance },
+              { opacity: 1, translate: "0%" },
+            ],
+            { duration: 400, easing: "ease-out" },
+          );
+        }
+        current = next;
+      };
+
+      this.querySelector<HTMLButtonElement>("[data-prev]")!.onclick = () =>
+        show(current - 1);
+      this.querySelector<HTMLButtonElement>("[data-next]")!.onclick = () =>
+        show(current + 1);
+      indicators.forEach((button, index) => {
+        button.onclick = () => show(index);
+      });
+      this.onkeydown = (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        show(current + (event.key === "ArrowRight" ? 1 : -1));
+        indicators[current].focus({ preventScroll: true });
+      };
+    }
+  }
+  customElements.define("home-carousel", HomeCarousel);
+</script>
