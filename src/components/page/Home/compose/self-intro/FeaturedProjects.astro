@@ -1,0 +1,69 @@
+---
+import { PROJECTS } from "@shProjects";
+import { projectLink } from "@/lib/projects/links";
+import { pageI18n } from "@/i18n/server";
+import MotionToggle from "./MotionToggle.astro";
+
+const { locale } = pageI18n(Astro);
+const projects = PROJECTS.filter((project) => project.logo);
+---
+
+<span data-featured class="inline-flex max-w-full items-center align-middle">
+  <span
+    data-highlight
+    data-logos
+    class="inline-flex min-w-0 items-center gap-1 sm:gap-2"
+  >
+    {
+      projects.map((project, index) => {
+        const Logo = project.logo;
+        if (!Logo) return null;
+        return (
+          <a
+            {...projectLink(project, locale)}
+            hidden={index > 1}
+            class="project-link flex h-9 min-w-0 items-center justify-center sm:h-12"
+          >
+            {typeof Logo === "string" ? (
+              <img src={Logo} alt="" class="size-full object-contain" />
+            ) : (
+              <Logo class="size-full!" aria-hidden="true" />
+            )}
+          </a>
+        );
+      })
+    }
+  </span>
+  {
+    projects.length > 2 && (
+      <MotionToggle label="暫停專案輪播" class="ml-1 shrink-0" />
+    )
+  }
+</span>
+
+<style>
+  [data-logos] {
+    opacity: calc(0.55 + var(--light, 1) * 0.45);
+  }
+  .project-link:first-child {
+    width: clamp(6rem, 28vw, 11.25rem);
+  }
+  .project-link:not(:first-child) {
+    width: clamp(7rem, 34vw, 15.5rem);
+  }
+  .project-link:is(:hover, :focus-visible) {
+    filter: drop-shadow(
+      0 0 0.5rem color-mix(in srgb, currentColor 35%, transparent)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .project-link {
+      transition:
+        scale 200ms,
+        filter 200ms;
+    }
+    .project-link:is(:hover, :focus-visible) {
+      scale: 1.05;
+    }
+  }
+</style>

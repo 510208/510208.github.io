@@ -12,6 +12,7 @@ interface Props {
   align?: "start" | "center" | "end";
   sideOffset?: number;
   openDelay?: number;
+  openOnClick?: boolean;
   closeDelay?: number;
   arrow?: boolean;
   label?: string;
@@ -43,6 +44,7 @@ const ContentTag = kind === "tooltip" ? "span" : "div";
   data-align={align}
   data-offset={sideOffset}
   data-open-delay={openDelay}
+  data-open-on-click={Astro.props.openOnClick || undefined}
   data-close-delay={closeDelay}
 >
   {

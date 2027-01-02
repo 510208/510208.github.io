@@ -1,119 +1,201 @@
 ---
-import { ChevronDown } from "@lucide/astro";
-import { PROJECTS } from "@shProjects";
-import Lighttp from "@/assets/pages/projects/logos/lighttp.svg";
-import SHBlog from "@/assets/pages/projects/logos/shblog-next.svg";
-import {
-  Dropdown,
-  DropdownTrigger,
-  DropdownContent,
-  DropdownItem,
-} from "@/components/ui/astro/dropdown";
-
-const featured = [
-  { slug: "lighttp", Logo: Lighttp, size: "w-28 sm:w-45" },
-  { slug: "sh-blog-next", Logo: SHBlog, size: "w-36 sm:w-62" },
-];
+import FeaturedProjects from "../compose/self-intro/FeaturedProjects.astro";
+import SkillPreview from "../compose/self-intro/SkillPreview.astro";
 ---
 
 <section id="intro" class="py-16 lg:py-30" aria-label="關於我">
   <div
     data-intro
-    class="text-2xl leading-snug font-bold text-stone-50 sm:text-4xl sm:leading-tight lg:text-5xl lg:leading-[1.2] [&_a]:underline [&_a]:underline-offset-4"
+    class="text-2xl leading-snug font-bold text-stone-50 sm:text-4xl sm:leading-tight lg:text-5xl lg:leading-tight"
   >
     <p>
-      <span data-copy>嗨嗨！我是 </span><a data-copy href="/about">SamHacker</a
-      ><span data-copy>，或者可以叫我 </span><a
+      <span data-copy>嗨嗨！我是 </span><a
+        class="name-link"
         data-copy
-        href="https://www.penana.com/user/234799/samhacker">御坂糸紗奈</a
-      ><span data-copy>，一個超級支持開放原始碼的台灣高中生。我開發</span>
-    </p>
-    <div class="flex flex-wrap items-center gap-y-2 max-sm:py-2">
-      {
-        featured.map(({ slug, Logo, size }, index) => {
-          const project = PROJECTS.find((item) => item.slug === slug);
-          if (project?.type !== "internal") return null;
-          return (
-            <div class="inline-flex items-center">
-              <Dropdown>
-                <DropdownTrigger
-                  variant="ghost"
-                  aria-label={project.name}
-                  class="gap-2 rounded-full p-0 pr-2 [&_svg]:size-auto"
-                >
-                  <span class={size}>
-                    <Logo class="block h-auto! w-full!" aria-hidden="true" />
-                  </span>
-                  <ChevronDown class="size-4!" aria-hidden="true" />
-                </DropdownTrigger>
-                <DropdownContent class="max-w-xs text-base font-normal">
-                  <DropdownItem href={`/projects/${project.slug}`}>
-                    專案介紹
-                  </DropdownItem>
-                  {project.actions.map((action) => (
-                    <DropdownItem href={action.href}>
-                      {action.label}
-                    </DropdownItem>
-                  ))}
-                </DropdownContent>
-              </Dropdown>
-              {index === 0 && <span data-copy>、</span>}
-            </div>
-          );
-        })
-      }
+        href="/about">SamHacker</a
+      ><span data-copy>，或者可以叫我 </span><a
+        class="pen-name"
+        href="https://www.penana.com/user/234799/samhacker"
+        translate="no"
+        ><span data-copy>御坂糸紗奈</span><span lang="ja"
+          >みさか​　いとさな</span
+        ></a
+      ><span data-copy
+        >，一個超級支持開放原始碼的台灣高中生。我開發
+      </span><FeaturedProjects />
       <span data-copy>與各種專案。</span>
-    </div>
-    <p data-copy>我寫前端、寫後端、寫桌面軟體也寫手機App。</p>
+    </p>
+    <p>
+      <span data-copy>我寫 </span><SkillPreview
+        label="前端"
+        category="frontend"
+      /><span data-copy>、寫 </span><SkillPreview
+        label="後端"
+        category="backend"
+      /><span data-copy>、寫 </span><SkillPreview
+        label="桌面軟體"
+        category="desktop"
+      /><span data-copy> 也寫 </span><SkillPreview
+        label="手機 APP"
+        category="mobile"
+      /><span data-copy>。</span>
+    </p>
     <p data-copy>我相信二類也可以很文藝，所以有空也會寫寫小說和一些文章。</p>
     <p data-copy>
       我相信新技術帶來的可能性，但還是不因此放棄初衷、帶著獨立思考能力加入。
     </p>
     <p>
       <span data-copy
-        >很高興認識你/妳，希望在我的網站玩得開心！如果有其他想法的話也歡迎</span
-      ><a data-copy href="mailto:xux510208@gmail.com">聯絡我</a><span data-copy
-        >喔！</span
-      >
+        >很高興認識你/妳，希望在我的網站玩得開心！如果有其他想法的話也歡迎
+      </span><a class="contact-link" data-copy href="mailto:xux510208@gmail.com"
+        >聯絡我</a
+      ><span data-copy>喔！</span>
     </p>
   </div>
 </section>
+
+<style>
+  [data-intro] :global(.intro-char) {
+    color: color-mix(
+      in srgb,
+      var(--color-stone-50) calc(var(--light, 1) * 100%),
+      var(--color-stone-500)
+    );
+  }
+  [data-intro] :global(:is(a, button):is(:hover, :focus-visible) .intro-char) {
+    color: var(--color-stone-50);
+  }
+  [data-intro] :global(:is(a, button):focus-visible) {
+    outline: 2px solid var(--color-stone-50);
+    outline-offset: 4px;
+  }
+  a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 0.1em;
+  }
+  .pen-name {
+    position: relative;
+    white-space: nowrap;
+  }
+  .pen-name > span {
+    display: block;
+  }
+  .pen-name [lang="ja"] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    font-size: 0.61em;
+    opacity: 0;
+  }
+  .pen-name:is(:hover, :focus-visible) [lang="ja"] {
+    opacity: 1;
+  }
+  .pen-name:is(:hover, :focus-visible) [data-copy] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .name-link,
+    .contact-link {
+      background: linear-gradient(currentColor, currentColor) bottom left / 30%
+        0.07em no-repeat;
+      transition:
+        background-size 300ms,
+        scale 300ms,
+        translate 300ms;
+      text-decoration: none;
+    }
+    .name-link:is(:hover, :focus-visible) {
+      scale: 1.04 1;
+      background-size: 100% 0.07em;
+    }
+    .contact-link:is(:hover, :focus-visible) {
+      translate: 0 -0.1em;
+      background-size: 100% 0.07em;
+    }
+    .pen-name > span {
+      transition:
+        clip-path 300ms ease,
+        opacity 250ms;
+      clip-path: inset(0);
+    }
+    .pen-name:not(:hover, :focus-visible) [lang="ja"] {
+      clip-path: inset(0 100% 0 0);
+    }
+    .pen-name:is(:hover, :focus-visible) [data-copy] {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+</style>
 
 <script>
   import gsap from "gsap";
   import ScrollTrigger from "gsap/ScrollTrigger";
   import SplitText from "gsap/SplitText";
+  import { setupProjects } from "../compose/self-intro/featured-projects";
 
   gsap.registerPlugin(ScrollTrigger, SplitText);
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", () => {
     const intro = document.querySelector<HTMLElement>("[data-intro]");
     if (!intro) return;
-
-    // 只拆分文案，保留連結和專案選單原有的焦點與操作方式。
+    const projects = setupProjects(intro);
     const split = SplitText.create(intro.querySelectorAll("[data-copy]"), {
       type: "chars",
       tag: "span",
+      charsClass: "intro-char",
     });
-    gsap.fromTo(
-      split.chars,
-      { color: "var(--color-stone-700)" },
+    const targets = Array.from(
+      intro.querySelectorAll(".intro-char, [data-highlight]"),
+    );
+    const logoIndex = targets.findIndex((target) =>
+      target.hasAttribute("data-highlight"),
+    );
+    const highlight = gsap.fromTo(
+      targets,
+      { "--light": 0 },
       {
-        color: "var(--color-stone-50)",
+        "--light": 1,
         ease: "none",
         stagger: 0.05,
         duration: 0.3,
-        scrollTrigger: {
-          trigger: intro,
-          start: "top 75%",
-          end: "bottom 45%",
-          scrub: true,
+        paused: true,
+        onUpdate() {
+          projects?.setHighlighted(this.time() >= logoIndex * 0.05 + 0.3);
         },
       },
     );
-    return () => split.revert();
-  });
-  document.addEventListener("astro:before-swap", () => media.revert(), {
-    once: true,
+
+    // 字型或縮放改變行數時，只有在整段文字能避開頁首時才固定。
+    let trigger: ScrollTrigger | undefined;
+    function positionIntro() {
+      const fits = intro!.offsetHeight + 160 <= innerHeight;
+      if (trigger && Boolean(trigger.pin) === fits) return;
+      trigger?.kill(true, true);
+      trigger = ScrollTrigger.create({
+        trigger: intro,
+        animation: highlight,
+        start: fits ? "center center" : "top 75%",
+        end: fits
+          ? () => `+=${Math.max(innerHeight * 1.5, targets.length * 5)}`
+          : "bottom 50%",
+        pin: fits,
+        scrub: true,
+        refreshPriority: 1,
+      });
+      ScrollTrigger.refresh();
+    }
+    positionIntro();
+    const observer = new ResizeObserver(positionIntro);
+    observer.observe(intro);
+    window.addEventListener("resize", positionIntro);
+    return () => {
+      window.removeEventListener("resize", positionIntro);
+      observer.disconnect();
+      trigger?.kill();
+      projects?.destroy();
+      split.revert();
+    };
   });
 </script>

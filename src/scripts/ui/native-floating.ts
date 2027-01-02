@@ -199,7 +199,10 @@ class NativeFloating extends HTMLElement {
     trigger.addEventListener(
       "click",
       () => {
-        if (tooltip) {
+        if (this.hasAttribute("data-open-on-click")) {
+          dismissed = false;
+          show();
+        } else if (tooltip) {
           dismissed = true;
           hide();
         }

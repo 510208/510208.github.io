@@ -49,6 +49,29 @@ const optimizedImage = await getImage({
   }
 </style>
 
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-actions :global(svg) {
+      transition:
+        translate 250ms,
+        rotate 250ms,
+        scale 250ms;
+    }
+    .hero-actions :global(a:first-child:is(:hover, :focus-visible) svg) {
+      translate: 0.25rem;
+    }
+    .hero-actions :global(a:nth-child(2):is(:hover, :focus-visible) svg) {
+      rotate: -12deg;
+    }
+    .hero-actions :global(a:nth-child(3):is(:hover, :focus-visible) svg) {
+      scale: 1.15;
+    }
+    .hero-actions :global(a:nth-child(4):is(:hover, :focus-visible) svg) {
+      rotate: 18deg;
+    }
+  }
+</style>
+
 <section
   id="sh-hero-section"
   class="hero-section relative isolate h-svh min-h-160 overflow-hidden bg-stone-900"
@@ -123,7 +146,7 @@ const optimizedImage = await getImage({
 
         <!-- 按鈕連結容器 -->
         <div
-          class="flex gap-1 sm:gap-4 max-sm:[&_a]:min-w-10 max-sm:[&_a]:px-2"
+          class="hero-actions flex gap-1 sm:gap-4 max-sm:[&_a]:min-w-10 max-sm:[&_a]:px-2"
           data-hero-enter
           style="--hero-enter-delay: 300ms"
         >
