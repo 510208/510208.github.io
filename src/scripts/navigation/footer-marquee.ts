@@ -83,7 +83,6 @@ function initMarquee() {
     "mouseenter",
     () => {
       hovering = true;
-      root.setAttribute("data-hovered", "");
       sync();
     },
     options,
@@ -93,7 +92,6 @@ function initMarquee() {
     "mouseleave",
     () => {
       hovering = false;
-      root.removeAttribute("data-hovered");
       sync();
     },
     options,

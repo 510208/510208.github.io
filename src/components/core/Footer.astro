@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer
-  class="site-footer relative isolate flex min-h-[min(100svh,62.5rem)] w-full flex-col overflow-clip bg-stone-900 motion-safe:sticky motion-safe:bottom-0 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
+  class="site-footer relative isolate flex min-h-[min(100svh,62.5rem)] w-full flex-col overflow-clip bg-stone-900 pt-20 max-height-too-small:pt-0 motion-safe:sticky motion-safe:bottom-0 [&_a]:underline-offset-4 [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-stone-50 [&_a:hover]:text-stone-50 [&_a[aria-current=page]]:underline"
   transition:name="footer"
   data-site-footer
 >
@@ -46,9 +46,9 @@ const year = new Date().getFullYear();
       class="relative mx-auto max-w-7xl pt-6 pb-30 lg:pt-12 lg:pb-56"
     >
       <div
-        class="grid grid-cols-[minmax(0,1fr)_200px_200px] gap-8 pb-10 max-[900px]:grid-cols-2 max-[480px]:gap-x-4 max-[480px]:gap-y-6 [&_h2]:border-b [&_h2]:border-stone-600 [&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold"
+        class="grid grid-cols-[minmax(0,1fr)_12.5rem_12.5rem] gap-8 pb-10 max-lg:grid-cols-2 max-[480px]:gap-x-4 max-[480px]:gap-y-6 [&_h2]:border-b [&_h2]:border-stone-600 [&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold"
       >
-        <div class="max-[900px]:col-span-full">
+        <div class="max-lg:col-span-full">
           <a
             href="/"
             class="block w-full max-w-100 [&_svg]:h-auto [&_svg]:w-full"
@@ -96,7 +96,7 @@ const year = new Date().getFullYear();
         <nav aria-labelledby="footer-social-title">
           <h2 id="footer-social-title">聯絡我</h2>
           <div
-            class="grid grid-cols-[repeat(4,26px)] gap-2 pt-4 max-[480px]:grid-cols-[repeat(3,26px)] [&_a]:flex [&_a]:min-h-[26px] [&_a]:min-w-[26px] [&_a]:items-center [&_a]:justify-center [&_a]:text-stone-400"
+            class="grid grid-cols-4 gap-2 pt-4 max-[480px]:grid-cols-3 [&_a]:flex [&_a]:min-h-7 [&_a]:min-w-7 [&_a]:items-center [&_a]:justify-center [&_a]:text-stone-400"
           >
             {
               config.socialLinks.map((link) => (
@@ -128,7 +128,7 @@ const year = new Date().getFullYear();
             萌ICP備20269810號<span class="sr-only">（另開新視窗）</span>
           </a>
         </div>
-        <div class="flex justify-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           <a
             href="/sitemap"
             class="text-stone-50 underline underline-offset-2 transition-colors"

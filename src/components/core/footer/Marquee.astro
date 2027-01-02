@@ -30,7 +30,7 @@ const phrases = [
         {
           phrases.map((phrase) => (
             <>
-              <span class="font-lxgw text-2xl leading-12 tracking-[6.4px] whitespace-nowrap text-stone-700 group-data-static/marquee:[overflow-wrap:anywhere] group-data-static/marquee:whitespace-normal sm:text-5xl sm:leading-[67px] sm:tracking-[9.6px] [.no-js_&]:[overflow-wrap:anywhere] [.no-js_&]:whitespace-normal">
+              <span class="font-lxgw text-2xl leading-12 tracking-[6.4px] whitespace-nowrap text-stone-500 group-data-static/marquee:[overflow-wrap:anywhere] group-data-static/marquee:whitespace-normal sm:text-5xl sm:leading-[67px] sm:tracking-[9.6px] [.no-js_&]:[overflow-wrap:anywhere] [.no-js_&]:whitespace-normal">
                 {phrase}
               </span>
               <Separator class="shrink-0" />
@@ -41,9 +41,8 @@ const phrases = [
     </div>
   </div>
 
-  <!-- 滑鼠移入或鍵盤聚焦時顯示操作；保留鍵盤操作。 -->
   <IconButton
-    class="marquee-toggle pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 opacity-0 transition-opacity duration-200 group-focus-within/marquee:pointer-events-auto group-focus-within/marquee:opacity-100 group-data-hovered/marquee:pointer-events-auto group-data-hovered/marquee:opacity-100 motion-reduce:transition-none"
+    class="marquee-toggle absolute top-1/2 right-4 -translate-y-1/2 bg-stone-900"
     variant="outline"
     aria-label="暫停跑馬燈"
     aria-pressed="false"

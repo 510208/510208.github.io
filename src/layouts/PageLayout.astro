@@ -7,7 +7,7 @@ const { title, subtitle, description, ogImage } = Astro.props;
 
 <Layout pageName={title} pageDescription={description} pageOgImage={ogImage}>
   <div
-    class="fixed top-0 left-0 z-[-1] h-svh w-svw overflow-hidden opacity-20"
+    class="pointer-events-none fixed top-0 left-0 -z-1 h-svh w-svw overflow-hidden opacity-20"
     aria-hidden="true"
   >
     <div
@@ -29,11 +29,9 @@ const { title, subtitle, description, ogImage } = Astro.props;
 
   <div>
     <PageHero title={title} subtitle={subtitle} />
-    <!-- <div class="h-16" aria-hidden="true"></div> -->
-    <!-- 留白 -->
     <div
       id="sh-page_layout-content"
-      class="relative mx-6 mb-10 w-auto md:px-10 lg:mx-auto lg:mt-20 lg:w-full lg:max-w-7xl lg:px-14"
+      class="relative mx-6 w-auto md:px-10 lg:mx-auto lg:mt-20 lg:w-full lg:max-w-7xl lg:px-14"
     >
       <slot />
     </div>
@@ -44,17 +42,17 @@ const { title, subtitle, description, ogImage } = Astro.props;
   import { gsap } from "gsap";
 
   document.addEventListener("DOMContentLoaded", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const gradients = document.querySelectorAll(".sh-gradient-animate");
 
     gradients.forEach((el) => {
-      // 1. 初始隨機散落位置
+      // 初始位置先散開，避免三層漸層從同一點移動。
       gsap.set(el, {
         x: "random(-20, 100)vw",
         y: "random(-20, 100)vh",
         scale: "random(1, 2)",
       });
 
-      // 2. 定義一個「不斷尋找下一個隨機點」的函數
       function moveRandomly(target: Element) {
         gsap.to(target, {
           x: "random(-40, 120)vw", // 稍微超出螢幕，邊緣才不會穿幫
@@ -68,7 +66,6 @@ const { title, subtitle, description, ogImage } = Astro.props;
         });
       }
 
-      // 3. 啟動動畫
       moveRandomly(el);
     });
   });
